@@ -1,5 +1,5 @@
 
-name: Deploy Tribus TSG Website
+name: Deploy Tribus TSG Website - Production
 
 on:
   push:
