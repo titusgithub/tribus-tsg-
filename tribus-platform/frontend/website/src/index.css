@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #101C32;
+  --color-brand-gold: #D6A64B;
+  --color-brand-slate: #263449;
+  --color-brand-light: #F3F5F8;
+
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-body);
+  @apply bg-white text-brand-slate antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  @apply bg-brand-gold text-brand-navy;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#approach,
+#contact {
+  scroll-margin-top: 90px;
+}
