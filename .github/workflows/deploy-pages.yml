@@ -37,6 +37,10 @@ jobs:
         working-directory: tribus-platform/frontend/website
         run: npm run build
 
+      - name: Add GitHub Pages SPA fallback
+        working-directory: tribus-platform/frontend/website
+        run: cp dist/index.html dist/404.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
