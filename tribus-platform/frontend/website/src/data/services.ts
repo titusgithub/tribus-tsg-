@@ -145,5 +145,3 @@ export const services: Service[] = [
         icon: Palette,
     },
 ]
-
-export const featuredServices = services.slice(0, 4)

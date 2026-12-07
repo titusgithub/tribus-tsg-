@@ -1,11 +1,20 @@
-import { ArrowRight, ArrowUpRight, Camera, Network, Server, ShieldCheck } from 'lucide-react'
+import {
+    ArrowRight,
+    ArrowUpRight,
+    Factory,
+    GraduationCap,
+    Lightbulb,
+    Network,
+    ShieldCheck,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const capabilities = [
-    { icon: Camera, label: 'CCTV & access control' },
-    { icon: Network, label: 'Networks & cabling' },
-    { icon: Server, label: 'ICT infrastructure' },
-    { icon: ShieldCheck, label: 'Security integration' },
+    { icon: ShieldCheck, label: 'Security systems' },
+    { icon: Network, label: 'Networking & ICT' },
+    { icon: Lightbulb, label: 'Consultancy & assessments' },
+    { icon: GraduationCap, label: 'Training & preparedness' },
+    { icon: Factory, label: 'Branding & manufacturing' },
 ]
 
 export default function Hero() {
@@ -29,18 +38,18 @@ export default function Hero() {
             <div className="mx-auto grid min-h-[690px] max-w-7xl items-center gap-12 px-5 pb-16 pt-32 lg:grid-cols-[minmax(0,1fr)_330px] lg:px-8">
                 <div className="max-w-3xl">
                     <p className="mb-7 inline-flex items-center gap-3 border border-brand-gold/35 bg-white/[0.06] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
-                        Technology / security / ICT
+                        Security / ICT / training / manufacturing
                     </p>
                     <h1 className="font-heading text-[42px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-[68px]">
-                        Secure systems.
+                        Security. Technology.
                         <span className="block text-brand-gold">
-                            Connected operations.
+                            Training. Manufacturing.
                         </span>
                     </h1>
                     <p className="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-                        Tribus TSG delivers security, networking and ICT solutions,
-                        from surveillance and access control to infrastructure,
-                        consultancy and technical support.
+                        From security systems and ICT infrastructure to consultancy,
+                        specialist training, branding and manufacturing, Tribus TSG
+                        brings practical services together for organisational needs.
                     </p>
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                         <Link
@@ -65,7 +74,7 @@ export default function Hero() {
 
                 <aside className="hidden border-l border-brand-gold/40 pl-7 lg:block">
                     <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-gold">
-                        Technical capabilities
+                        Our service range
                     </p>
                     <ul className="mt-5 divide-y divide-white/15 border-y border-white/15">
                         {capabilities.map(({ icon: Icon, label }) => (
@@ -79,8 +88,8 @@ export default function Hero() {
                         ))}
                     </ul>
                     <p className="mt-5 text-xs leading-6 text-slate-300">
-                        Technical services designed around organisational
-                        requirements.
+                        Connected capabilities, from specialist advice and training to
+                        technology systems and manufactured products.
                     </p>
                 </aside>
             </div>

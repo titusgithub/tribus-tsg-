@@ -21,17 +21,19 @@ const approachSteps = [
     {
         number: '02',
         title: 'Plan',
-        description: 'Explore a practical solution for the operating context.',
+        description: 'Shape a suitable system, service, training or product.',
     },
     {
         number: '03',
-        title: 'Integrate',
-        description: 'Coordinate the systems, infrastructure and services.',
+        title: 'Deliver',
+        description:
+            'Implement technology, provide training, or develop branded products.',
     },
     {
         number: '04',
         title: 'Support',
-        description: 'Maintain systems and provide technical support.',
+        description:
+            'Provide maintenance, technical support or follow-up suited to the service.',
     },
 ]
 
@@ -39,8 +41,8 @@ function Home() {
     return (
         <>
             <PageMeta
-                title="Tribus TSG | Technology, Security & ICT Solutions"
-                description="Tribus TSG provides security systems, networking, ICT infrastructure, technical support, IT consultancy and specialist services."
+                title="Tribus TSG | Security, ICT, Training & Manufacturing"
+                description="Explore Tribus TSG security systems, networking and ICT support, consulting, specialist training, branding and manufacturing services."
                 path="/"
             />
             <main id="main-content">
@@ -56,8 +58,9 @@ function Home() {
                                 A social enterprise fostering sustainable value.
                             </h2>
                             <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">
-                                Tribus TSG brings together technology, security and
-                                specialist services to support organisations and the
+                                Tribus TSG brings together security and ICT systems,
+                                consultancy, specialist training, branding and
+                                manufacturing to support organisations and the
                                 communities they serve.
                             </p>
                             <Link
@@ -109,20 +112,23 @@ function Home() {
                                 Why Tribus TSG
                             </p>
                             <h2 className="mt-5 font-heading text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-                                Technology grounded in practical needs.
+                                Capability across systems, skills and products.
                             </h2>
                             <p className="mt-5 text-sm leading-7 text-slate-600">
-                                Tribus TSG describes its technical work in terms of
-                                tailored solutions, quality, reliability and innovation.
+                                Tribus TSG’s portfolio spans technical systems,
+                                specialist learning and manufactured or branded
+                                products, shaped around organisational needs.
                             </p>
                         </div>
 
                         <ul className="divide-y divide-slate-200 border-y border-slate-200">
                             {[
-                                'Tailored security and technology solutions',
-                                'Integrated surveillance, access and network systems',
-                                'Infrastructure, technical support and maintenance',
-                                'Consultancy shaped around organisational requirements',
+                                'Security systems, integration and maintenance',
+                                'Networking, ICT infrastructure and technical support',
+                                'IT and security consulting and assessments',
+                                'Specialist safety and preparedness training',
+                                'Branding, signage and promotional materials',
+                                'Manufacturing of specialist gear and products',
                             ].map((item) => (
                                 <li
                                     key={item}
@@ -143,19 +149,20 @@ function Home() {
                     <div className="mx-auto max-w-7xl px-5 lg:px-8">
                         <div className="max-w-2xl">
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
-                                Technology & solutions
+                                Across the portfolio
                             </p>
                             <h2 className="mt-4 font-heading text-3xl font-bold leading-tight sm:text-4xl">
-                                The systems behind secure, connected operations.
+                                Services spanning systems, skills and production.
                             </h2>
                         </div>
-                        <ul className="mt-9 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-5">
+                        <ul className="mt-9 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
                             {[
-                                'CCTV surveillance',
-                                'Access control',
-                                'Structured cabling',
-                                'Enterprise networks',
-                                'Unified communications',
+                                'CCTV & access control',
+                                'Networks & ICT infrastructure',
+                                'Consultancy & assessments',
+                                'Specialist training',
+                                'Branding & signage',
+                                'Manufacturing & specialist gear',
                             ].map((item) => (
                                 <li
                                     key={item}
@@ -175,11 +182,12 @@ function Home() {
                                 Our approach
                             </p>
                             <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-                                From requirements to ongoing support.
+                                From first discussion to delivery and support.
                             </h2>
                             <p className="mt-4 text-sm leading-7 text-slate-600">
-                                A clear path for discussing needs, planning suitable
-                                technology and supporting the resulting systems.
+                                Depending on the need, work can connect assessment and
+                                planning with implementation, learning, production and
+                                ongoing support.
                             </p>
                         </div>
                         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -210,7 +218,7 @@ function Home() {
                                 Start a conversation
                             </p>
                             <h2 className="mt-4 font-heading text-3xl font-bold leading-tight sm:text-4xl">
-                                Have a security or technology project in mind?
+                                Have a service, product or project in mind?
                             </h2>
                             <p className="mt-4 text-sm leading-7 text-slate-300">
                                 Share your requirements with Tribus TSG through its
