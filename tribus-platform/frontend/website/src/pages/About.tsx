@@ -1,113 +1,139 @@
+import { ArrowUpRight, Compass, HeartHandshake, Lightbulb } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import PageMeta from '../components/PageMeta'
 
-import { Target, Eye, Award, Users } from 'lucide-react'
-
-const values = [
+const principles = [
     {
-        icon: Target,
-        title: 'Our Mission',
+        icon: Compass,
+        title: 'Purpose',
         description:
-            'To deliver practical, reliable solutions that address organisational needs and create meaningful value.',
+            'Tribus TSG describes itself as a social enterprise fostering sustainable value.',
     },
     {
-        icon: Eye,
-        title: 'Our Vision',
+        icon: HeartHandshake,
+        title: 'Long-term aim',
         description:
-            'To be a trusted solutions partner recognised for professionalism, innovation and service excellence.',
+            'The organisation states a target to empower over one million young people by 2030.',
     },
     {
-        icon: Award,
-        title: 'Our Values',
+        icon: Lightbulb,
+        title: 'Service principles',
         description:
-            'Integrity, accountability, collaboration, professionalism and continuous improvement.',
-    },
-    {
-        icon: Users,
-        title: 'Our People',
-        description:
-            'We recognise that capable people and strong working relationships are central to effective service delivery.',
+            'Its technical-services material highlights tailored solutions, quality, reliability and innovation.',
     },
 ]
 
 export default function About() {
     return (
-        <main className="bg-white pt-[82px]">
-            <section className="relative isolate overflow-hidden bg-brand-navy px-5 py-24 text-white lg:px-8 lg:py-32">
-                <div className="pointer-events-none absolute inset-0 -z-10 opacity-15">
-                    <div className="absolute -right-20 -top-40 h-[520px] w-[520px] rounded-full border border-white/40" />
-                    <div className="absolute -right-4 -top-24 h-[370px] w-[370px] rounded-full border border-brand-gold/60" />
-                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/25 to-transparent" />
-                </div>
-                <div className="mx-auto max-w-7xl">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brand-gold">
-                        About Tribus TSG
-                    </p>
-                    <h1 className="mt-6 max-w-3xl font-heading text-5xl font-bold leading-[1.08] tracking-tight md:text-6xl">
-                        Building solutions around people and organisations.
-                    </h1>
-                    <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                        Explore our company, our approach and the principles that guide
-                        our work.
-                    </p>
-                </div>
-            </section>
-
-            <section className="px-5 py-20 lg:px-8 lg:py-28">
-                <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:gap-16">
-                    <div>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
-                            Who we are
+        <>
+            <PageMeta
+                title="About Tribus TSG | Purpose & Approach"
+                description="Learn about Tribus TSG, a social enterprise fostering sustainable value through technology, security and specialist services."
+                path="/about"
+            />
+            <main id="main-content" className="bg-white">
+                <section className="bg-brand-navy px-5 pb-16 pt-36 text-white lg:px-8 lg:pb-20 lg:pt-44">
+                    <div className="mx-auto max-w-7xl">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
+                            About Tribus TSG
                         </p>
-                        <h2 className="mt-5 max-w-xl font-heading text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-4xl">
-                            A solutions-focused organisation.
-                        </h2>
-                    </div>
-                    <div className="space-y-5 text-base leading-8 text-slate-600">
-                        <p>
-                            Tribus TSG brings together expertise across different service
-                            areas to support organisations with their operational needs.
-                        </p>
-                        <p>
-                            Our focus is on understanding each client's requirements and
-                            developing practical approaches that support their objectives.
+                        <h1 className="mt-5 max-w-4xl font-heading text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                            Technology and expertise in service of sustainable value.
+                        </h1>
+                        <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
+                            Tribus TSG is a social enterprise. Its work spans security,
+                            technology, training and other specialist services.
                         </p>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section className="bg-[#f3f5f8] px-5 py-20 lg:px-8 lg:py-28">
-                <div className="mx-auto max-w-7xl">
-                    <div className="mb-12 max-w-2xl">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
-                            What guides us
-                        </p>
-                        <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                            Our purpose and principles.
-                        </h2>
+                <section className="px-5 py-16 lg:px-8 lg:py-24">
+                    <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:gap-16">
+                        <div>
+                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
+                                Who we are
+                            </p>
+                            <h2 className="mt-4 max-w-xl font-heading text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+                                Practical services for organisational needs.
+                            </h2>
+                        </div>
+                        <div className="space-y-5 text-sm leading-7 text-slate-600">
+                            <p>
+                                Tribus TSG’s published portfolio includes CCTV
+                                surveillance, access control, networking and structured
+                                cabling, ICT services, consultancy, specialist training,
+                                and branding.
+                            </p>
+                            <p>
+                                This page uses the organisation’s published description
+                                and public service material. It does not assign formal
+                                mission or values statements that we could not verify.
+                            </p>
+                            <Link
+                                to="/services"
+                                className="group inline-flex items-center gap-2 border-b border-amber-500 pb-2 font-bold text-brand-navy transition hover:text-amber-700"
+                            >
+                                Explore the services
+                                <ArrowUpRight
+                                    size={15}
+                                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                                />
+                            </Link>
+                        </div>
                     </div>
+                </section>
 
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                        {values.map((item) => {
-                            const Icon = item.icon
-                            return (
+                <section className="bg-[#f3f5f8] px-5 py-16 lg:px-8 lg:py-24">
+                    <div className="mx-auto max-w-7xl">
+                        <div className="mb-10 max-w-2xl">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
+                                Purpose & principles
+                            </p>
+                            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                                What Tribus TSG says guides its work.
+                            </h2>
+                        </div>
+                        <div className="grid gap-5 md:grid-cols-3">
+                            {principles.map(({ icon: Icon, title, description }) => (
                                 <article
-                                    key={item.title}
-                                    className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[0_8px_28px_rgba(16,28,50,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(16,28,50,0.08)]"
+                                    key={title}
+                                    className="border border-slate-200 bg-white p-7"
                                 >
-                                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50">
-                                        <Icon size={24} className="text-amber-700" />
+                                    <span className="flex h-11 w-11 items-center justify-center bg-amber-50 text-amber-700">
+                                        <Icon size={21} />
                                     </span>
-                                    <h3 className="mt-6 font-heading text-lg font-bold text-slate-950">
-                                        {item.title}
+                                    <h3 className="mt-5 font-heading text-lg font-bold text-slate-950">
+                                        {title}
                                     </h3>
                                     <p className="mt-3 text-sm leading-7 text-slate-600">
-                                        {item.description}
+                                        {description}
                                     </p>
                                 </article>
-                            )
-                        })}
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
-        </main>
+                </section>
+
+                <section className="bg-white px-5 py-16 lg:px-8 lg:py-20">
+                    <div className="mx-auto flex max-w-7xl flex-col gap-6 border-y border-slate-200 py-8 md:flex-row md:items-center md:justify-between">
+                        <div>
+                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
+                                Work with Tribus TSG
+                            </p>
+                            <h2 className="mt-3 font-heading text-2xl font-bold text-slate-950 sm:text-3xl">
+                                Explore the services or make an enquiry.
+                            </h2>
+                        </div>
+                        <Link
+                            to="/contact"
+                            className="inline-flex w-fit items-center gap-3 bg-brand-navy px-6 py-4 text-sm font-bold text-white transition hover:bg-slate-800"
+                        >
+                            Contact
+                            <ArrowUpRight size={16} />
+                        </Link>
+                    </div>
+                </section>
+            </main>
+        </>
     )
 }

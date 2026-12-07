@@ -1,175 +1,161 @@
-
-import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { Link, useParams } from 'react-router-dom'
+import PageMeta from '../components/PageMeta'
+import ServiceCard from '../components/ServiceCard'
 import { services } from '../data/services'
 
 export default function ServiceDetail() {
     const { slug } = useParams()
-
     const service = services.find((item) => item.slug === slug)
 
     if (!service) {
         return (
-            <main className="flex min-h-[70vh] flex-col items-center justify-center bg-[#F5F4F0] px-6 text-center">
-                <h1 className="text-4xl font-bold text-[#101C32]">
-                    Service not found
-                </h1>
-                <p className="mt-4 text-slate-600">
-                    The service page you are looking for does not exist.
-                </p>
-                <Link
-                    to="/services"
-                    className="mt-7 inline-flex items-center gap-2 bg-[#101C32] px-6 py-3 text-white"
+            <>
+                <PageMeta
+                    title="Service not found | Tribus TSG"
+                    description="The requested service page could not be found."
+                    path="/services"
+                    noindex
+                />
+                <main
+                    id="main-content"
+                    className="flex min-h-[65vh] flex-col items-center justify-center bg-[#f3f5f8] px-5 pt-24 text-center"
                 >
-                    <ArrowLeft size={17} />
-                    View all services
-                </Link>
-            </main>
+                    <h1 className="font-heading text-4xl font-bold text-brand-navy">
+                        Service not found
+                    </h1>
+                    <p className="mt-4 text-sm leading-7 text-slate-600">
+                        The service page may have moved or the address may be
+                        incorrect.
+                    </p>
+                    <Link
+                        to="/services"
+                        className="mt-7 inline-flex items-center gap-2 bg-brand-navy px-5 py-3 text-sm font-bold text-white"
+                    >
+                        <ArrowLeft size={16} />
+                        Browse services
+                    </Link>
+                </main>
+            </>
         )
     }
 
     const Icon = service.icon
+    const relatedServices = services
+        .filter((item) => item.slug !== service.slug)
+        .slice(0, 3)
 
     return (
-        <main className="overflow-hidden bg-[#F5F4F0] text-[#172238]">
-            {/* Hero */}
-            <section className="relative flex min-h-[520px] items-end bg-[#101C32] px-6 pb-16 pt-36 text-white lg:min-h-[620px] lg:px-16 lg:pb-20">
-                <img
-                    src={service.image}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover opacity-35"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-r from-[#101C32] via-[#101C32]/85 to-[#101C32]/35" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101C32]/80 to-transparent" />
-
-                <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-                    <Link
-                        to="/services"
-                        className="mb-12 inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-[#D6A64B]"
-                    >
-                        <ArrowLeft size={16} />
-                        All services
-                    </Link>
-
-                    <div className="mb-6 flex items-center gap-4">
-                        <span className="h-px w-12 bg-[#D6A64B]" />
-                        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#D6A64B]">
-                            Service {service.number}
-                        </span>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                        <div className="rounded-xl border border-[#D6A64B]/40 bg-white/10 p-4">
-                            <Icon size={30} className="text-[#D6A64B]" />
-                        </div>
-
-                        <p className="text-sm font-semibold uppercase tracking-widest text-white/70">
-                            {service.subtitle}
-                        </p>
-                    </div>
-
-                    <h1 className="mt-7 max-w-4xl font-heading text-5xl font-semibold leading-tight sm:text-6xl lg:text-7xl">
-                        {service.title}
-                    </h1>
-
-                    <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
-                        {service.description}
-                    </p>
-                </div>
-            </section>
-
-            {/* Service information */}
-            <section className="px-6 py-20 lg:px-16 lg:py-28">
-                <div className="mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-[1fr_0.8fr]">
-                    <div>
-                        <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#B58A3A]">
-                            What we offer
-                        </span>
-
-                        <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
-                            Practical solutions.
-                            <span className="block text-[#A9874D]">
-                                Meaningful outcomes.
+        <>
+            <PageMeta
+                title={`${service.title} | Tribus TSG`}
+                description={service.description}
+                path={`/services/${service.slug}`}
+            />
+            <main id="main-content" className="bg-white text-slate-900">
+                <section className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-brand-navy px-5 pb-14 pt-36 text-white lg:min-h-[590px] lg:px-8 lg:pb-20">
+                    <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        fetchPriority="high"
+                        decoding="async"
+                        className="absolute inset-0 -z-20 h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy via-brand-navy/85 to-brand-navy/35" />
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy/80 to-transparent" />
+                    <div className="mx-auto w-full max-w-7xl">
+                        <Link
+                            to="/services"
+                            className="mb-10 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-brand-gold"
+                        >
+                            <ArrowLeft size={16} />
+                            All services
+                        </Link>
+                        <div className="flex items-center gap-3 text-brand-gold">
+                            <Icon size={20} />
+                            <span className="text-xs font-bold uppercase tracking-[0.18em]">
+                                Service {service.number}
                             </span>
-                        </h2>
-
-                        <p className="mt-6 max-w-xl leading-8 text-[#687386]">
+                        </div>
+                        <h1 className="mt-5 max-w-4xl font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                            {service.title}
+                        </h1>
+                        <p className="mt-5 max-w-2xl text-base leading-8 text-slate-200">
                             {service.description}
                         </p>
                     </div>
+                </section>
 
-                    <div className="rounded-2xl bg-white p-8 shadow-[0_12px_40px_rgba(16,28,50,0.06)] sm:p-10">
-                        <h3 className="font-heading text-2xl font-semibold text-[#101C32]">
-                            Areas of focus
-                        </h3>
-
-                        <div className="mt-7 space-y-5">
-                            {service.details.map((detail) => (
-                                <div key={detail} className="flex items-start gap-4">
-                                    <span className="mt-0.5 rounded-full bg-[#D6A64B]/15 p-1.5">
-                                        <Check size={15} className="text-[#A9874D]" />
-                                    </span>
-                                    <p className="text-sm leading-6 text-slate-600">
-                                        {detail}
-                                    </p>
-                                </div>
-                            ))}
+                <section className="px-5 py-16 lg:px-8 lg:py-24">
+                    <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+                        <div>
+                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
+                                Service overview
+                            </p>
+                            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-slate-950">
+                                {service.subtitle}
+                            </h2>
+                            <p className="mt-5 text-sm leading-7 text-slate-600">
+                                {service.benefit}
+                            </p>
+                            <Link
+                                to={`/contact?service=${encodeURIComponent(service.title)}`}
+                                className="mt-7 inline-flex items-center gap-3 bg-brand-navy px-5 py-4 text-sm font-bold text-white transition hover:bg-slate-800"
+                            >
+                                Enquire about this service
+                                <ArrowUpRight size={16} />
+                            </Link>
                         </div>
 
-                        <a
-                            href={`mailto:info@tribus-tsg.com?subject=${encodeURIComponent(
-                                `Enquiry about ${service.title}`
-                            )}`}
-                            className="mt-9 inline-flex items-center gap-3 border border-[#101C32] px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#101C32] transition hover:bg-[#101C32] hover:text-white"
-                        >
-                            Enquire about this service
-                            <ArrowUpRight size={16} />
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            {/* Other services */}
-            <section className="bg-white px-6 py-20 lg:px-16">
-                <div className="mx-auto max-w-[1200px]">
-                    <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#B58A3A]">
-                        Explore more
-                    </span>
-
-                    <h2 className="mt-4 font-heading text-3xl font-semibold text-[#101C32]">
-                        Other services
-                    </h2>
-
-                    <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                        {services
-                            .filter((item) => item.slug !== service.slug)
-                            .map((item) => (
-                                <Link
-                                    key={item.slug}
-                                    to={`/services/${item.slug}`}
-                                    className="group rounded-xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:border-[#D6A64B] hover:shadow-lg"
-                                >
-                                    <span className="text-xs font-bold text-[#B58A3A]">
-                                        {item.number}
-                                    </span>
-
-                                    <h3 className="mt-4 font-heading text-lg font-semibold text-[#101C32]">
-                                        {item.title}
-                                    </h3>
-
-                                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A9874D]">
-                                        Explore
-                                        <ArrowRight
-                                            size={14}
-                                            className="transition-transform group-hover:translate-x-1"
+                        <div className="border border-slate-200 bg-[#f8f9fb] p-6 sm:p-8">
+                            <h2 className="font-heading text-xl font-bold text-slate-950">
+                                Areas of focus
+                            </h2>
+                            <ul className="mt-5 divide-y divide-slate-200">
+                                {service.details.map((detail) => (
+                                    <li
+                                        key={detail}
+                                        className="flex items-start gap-3 py-4 text-sm leading-6 text-slate-700"
+                                    >
+                                        <Check
+                                            size={17}
+                                            className="mt-0.5 shrink-0 text-amber-700"
                                         />
-                                    </span>
-                                </Link>
-                            ))}
+                                        {detail}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
-                </div>
-            </section>
-        </main>
+                </section>
+
+                <section className="bg-[#f3f5f8] px-5 py-16 lg:px-8 lg:py-20">
+                    <div className="mx-auto max-w-7xl">
+                        <div className="mb-9 flex items-end justify-between gap-5">
+                            <div>
+                                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
+                                    Explore more
+                                </p>
+                                <h2 className="mt-3 font-heading text-2xl font-bold text-slate-950 sm:text-3xl">
+                                    Related services
+                                </h2>
+                            </div>
+                            <Link
+                                to="/services"
+                                className="hidden items-center gap-2 text-sm font-bold text-brand-navy hover:text-amber-700 sm:inline-flex"
+                            >
+                                All services
+                                <ArrowRight size={16} />
+                            </Link>
+                        </div>
+                        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                            {relatedServices.map((related) => (
+                                <ServiceCard key={related.slug} service={related} />
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </>
     )
 }

@@ -1,91 +1,148 @@
-
 import {
-    ShieldCheck,
-    Building2,
     GraduationCap,
+    Lightbulb,
     Network,
-    Factory,
+    Palette,
+    Server,
+    ShieldCheck,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-export const services = [
+export type Service = {
+    slug: string
+    number: string
+    title: string
+    subtitle: string
+    description: string
+    benefit: string
+    details: string[]
+    image: string
+    imageAlt: string
+    icon: LucideIcon
+}
+
+export const services: Service[] = [
     {
-        slug: 'security-governance',
+        slug: 'security-systems',
         number: '01',
-        title: 'Security & Governance',
-        subtitle: 'Protection. Control. Confidence.',
+        title: 'Security Systems',
+        subtitle: 'CCTV / access control / alarms',
         description:
-            'Integrated security solutions and governance support designed to protect people, assets and business operations.',
+            'Surveillance, alarm and access-control solutions to help organisations monitor facilities and manage entry.',
+        benefit:
+            'A coordinated security setup can support visibility, controlled access and ongoing system operation.',
         details: [
-            'Security systems and surveillance',
-            'Access control solutions',
-            'Risk and operational support',
+            'CCTV surveillance systems',
+            'Intruder alarm systems',
+            'Access control systems',
+            'Security system integration and maintenance',
         ],
         image:
-            'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=85',
+            'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=75',
+        imageAlt: 'Security monitoring equipment in a control room',
         icon: ShieldCheck,
     },
     {
-        slug: 'facilities-hr',
+        slug: 'network-infrastructure',
         number: '02',
-        title: 'Facilities & HR Services',
-        subtitle: 'People and spaces, managed better.',
+        title: 'Networking & Structured Cabling',
+        subtitle: 'Enterprise networks / connectivity',
         description:
-            'Practical facilities and workforce support that helps organisations maintain efficient, organised environments.',
+            'Infrastructure services spanning structured cabling, telecommunications and enterprise network environments.',
+        benefit:
+            'Well-planned cabling and network infrastructure provides a foundation for reliable organisational connectivity.',
         details: [
-            'Facilities management support',
-            'Workforce coordination',
-            'Operational administration',
+            'Structured cabling',
+            'Enterprise wired and wireless networks',
+            'Telecommunications infrastructure',
+            'Unified communications',
         ],
         image:
-            'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85',
-        icon: Building2,
-    },
-    {
-        slug: 'training-development',
-        number: '03',
-        title: 'Training & Development',
-        subtitle: 'Build capability. Create impact.',
-        description:
-            'Learning and development solutions that strengthen individual capabilities and improve organisational performance.',
-        details: [
-            'Professional development',
-            'Technical skills training',
-            'Workplace capacity building',
-        ],
-        image:
-            'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85',
-        icon: GraduationCap,
-    },
-    {
-        slug: 'technical-services',
-        number: '04',
-        title: 'Technical Services',
-        subtitle: 'Technology that keeps you moving.',
-        description:
-            'Technology and infrastructure support to help organisations maintain reliable, secure and efficient operations.',
-        details: [
-            'ICT infrastructure support',
-            'Networking and connectivity',
-            'Security technology systems',
-        ],
-        image:
-            'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85',
+            'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=75',
+        imageAlt: 'Close-up of a circuit board representing network technology',
         icon: Network,
     },
     {
-        slug: 'manufacturing',
-        number: '05',
-        title: 'Manufacturing',
-        subtitle: 'Turning ideas into practical solutions.',
+        slug: 'ict-infrastructure-support',
+        number: '03',
+        title: 'ICT Infrastructure & Technical Support',
+        subtitle: 'Infrastructure / integration / support',
         description:
-            'Manufacturing-related support focused on practical solutions, quality and dependable operational delivery.',
+            'ICT infrastructure and technical support for organisations, including the integration and maintenance of technology systems.',
+        benefit:
+            'Coordinated infrastructure and technical support can help systems work together and remain serviceable.',
         details: [
-            'Production support',
-            'Operational coordination',
-            'Quality-focused processes',
+            'ICT infrastructure',
+            'Technical support',
+            'Security and network systems integration',
+            'Security operations centre and video-wall installation',
         ],
         image:
-            'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85',
-        icon: Factory,
+            'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=75',
+        imageAlt: 'Technology professionals collaborating at a workstation',
+        icon: Server,
+    },
+    {
+        slug: 'it-consulting',
+        number: '04',
+        title: 'IT Consulting & Technology Solutions',
+        subtitle: 'Consultancy / tailored solutions',
+        description:
+            'Technology and security consultancy to help organisations assess requirements and consider practical solutions.',
+        benefit:
+            'Consultancy helps align technology choices with an organisation’s needs and operating context.',
+        details: [
+            'IT consulting and technology solutions',
+            'Security transformation and consultancy',
+            'Technical solution planning',
+            'UI/UX and web development',
+        ],
+        image:
+            'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=75',
+        imageAlt: 'A team discussing technology and project planning',
+        icon: Lightbulb,
+    },
+    {
+        slug: 'edtech-training',
+        number: '05',
+        title: 'EdTech & Specialist Training',
+        subtitle: 'Learning / safety / preparedness',
+        description:
+            'The training portfolio includes specialist safety, security-awareness and preparedness courses.',
+        benefit:
+            'Practical learning can help participants build knowledge for specific safety and operational contexts.',
+        details: [
+            'Defensive driving training',
+            'Safe and Secure Approaches in Field Environments (SSAFE)',
+            'Online Virtual Safety Awareness Training (OVSAT)',
+            'Critical infrastructure and emergency-response training',
+            'HEAT and situational-awareness training',
+        ],
+        image:
+            'https://tribus-tsg.com/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-09-at-4.51.54-PM-900x622.jpeg',
+        imageAlt: 'Participants attending a professional training session',
+        icon: GraduationCap,
+    },
+    {
+        slug: 'branding-manufacturing',
+        number: '06',
+        title: 'Branding & Manufacturing',
+        subtitle: 'Branding / creative / specialist gear',
+        description:
+            'Branding and creative services, promotional materials, signage and outdoor or tactical gear.',
+        benefit:
+            'A connected range of creative and production services supports organisations with branded materials and gear.',
+        details: [
+            'Branding and signage',
+            'Promotional materials and apparel',
+            'Outdoor and tactical gear',
+            'Graphic, logo and digital design',
+        ],
+        image:
+            'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=75',
+        imageAlt: 'Creative team collaborating on branded materials',
+        icon: Palette,
     },
 ]
+
+export const featuredServices = services.slice(0, 4)

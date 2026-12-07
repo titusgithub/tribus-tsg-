@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://titusgithub.github.io/tribus-tsg-/sitemap.xml
