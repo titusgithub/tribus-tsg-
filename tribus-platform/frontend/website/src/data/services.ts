@@ -88,12 +88,13 @@ export const services: Service[] = [
         title: 'IT Consulting & Technology Solutions',
         subtitle: 'Consultancy / tailored solutions',
         description:
-            'Technology and security consultancy to help organisations assess requirements and consider practical solutions.',
+            'Technology, cybersecurity and security consultancy to help organisations assess requirements and consider practical solutions.',
         benefit:
             'Consultancy helps align technology choices with an organisation’s needs and operating context.',
         details: [
             'IT consulting and technology solutions',
             'Security transformation and consultancy',
+            'Security assessments and audits',
             'Technical solution planning',
             'UI/UX and web development',
         ],
