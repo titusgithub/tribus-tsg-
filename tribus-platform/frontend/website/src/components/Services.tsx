@@ -1,7 +1,6 @@
 
 import {
     ShieldCheck,
-    Building2,
     GraduationCap,
     Network,
     Factory,
@@ -25,19 +24,6 @@ const services = [
     },
     {
         number: '02',
-        title: 'Facilities & HR Services',
-        subtitle: 'People and workplaces working better.',
-        description:
-            'People-focused and workplace support services designed to help organisations maintain effective, organised and productive day-to-day operations.',
-        details: [
-            'Facilities and workplace support',
-            'Human resource support services',
-            'Operational coordination',
-        ],
-        icon: Building2,
-    },
-    {
-        number: '03',
         title: 'Training & Development',
         subtitle: 'Building skills. Strengthening capability.',
         description:
@@ -50,7 +36,7 @@ const services = [
         icon: GraduationCap,
     },
     {
-        number: '04',
+        number: '03',
         title: 'Technical Services',
         subtitle: 'Technology that supports operations.',
         description:
@@ -63,7 +49,7 @@ const services = [
         icon: Network,
     },
     {
-        number: '05',
+        number: '04',
         title: 'Manufacturing',
         subtitle: 'Practical solutions through production.',
         description:
@@ -123,19 +109,19 @@ export default function ServicesPage() {
             </section>
 
             {/* Introduction */}
-            <section className="bg-white py-14 lg:py-16">
-                <div className="mx-auto grid max-w-6xl gap-7 px-5 md:grid-cols-2 md:items-center lg:px-8">
+            <section className="bg-white py-20 lg:py-24">
+                <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-2 md:items-center lg:px-8">
                     <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                             Our capabilities
                         </p>
 
-                        <h2 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl">
+                        <h2 className="mt-4 max-w-xl font-heading text-3xl font-bold leading-[1.15] text-brand-navy sm:text-4xl">
                             A connected approach to business solutions.
                         </h2>
                     </div>
 
-                    <p className="text-sm leading-7 text-slate-600">
+                    <p className="text-base leading-8 text-slate-600">
                         Organisations face different operational challenges.
                         Our service portfolio brings together complementary areas
                         of expertise to address a range of business and workplace
@@ -147,7 +133,7 @@ export default function ServicesPage() {
             {/* Compact Floating Service Cards */}
             <section
                 id="service-list"
-                className="relative bg-slate-50 py-14 lg:py-20"
+                className="relative bg-[#f3f5f8] py-20 lg:py-28"
             >
                 {/* Background decoration */}
                 <div className="pointer-events-none absolute -left-32 top-40 h-80 w-80 rounded-full bg-amber-400/5 blur-3xl" />
@@ -156,19 +142,19 @@ export default function ServicesPage() {
                 <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
 
                     {/* Section Heading */}
-                    <div className="mb-10 max-w-2xl">
+                    <div className="mb-12 max-w-2xl">
                         <div className="flex items-center gap-3">
                             <span className="h-[2px] w-9 bg-brand-gold" />
-                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                                 Service portfolio
                             </p>
                         </div>
 
-                        <h2 className="mt-3 text-3xl font-extrabold text-brand-navy sm:text-4xl">
+                        <h2 className="mt-4 font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
                             What we offer
                         </h2>
 
-                        <p className="mt-3 text-sm leading-6 text-slate-500">
+                        <p className="mt-4 text-sm leading-7 text-slate-500">
                             Explore our service areas and discover how our capabilities
                             can support your organisation.
                         </p>
@@ -182,40 +168,40 @@ export default function ServicesPage() {
                             return (
                                 <article
                                     key={service.number}
-                                    className="group relative flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-[0_5px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400/70 hover:shadow-[0_15px_30px_rgba(15,23,42,0.10)]"
+                                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[0_8px_28px_rgba(16,28,50,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/70 hover:shadow-[0_18px_42px_rgba(16,28,50,0.10)] sm:p-8"
                                 >
                                     {/* Top accent */}
-                                    <div className="absolute left-0 top-0 h-1 w-0 rounded-tl-xl bg-brand-gold transition-all duration-300 group-hover:w-full" />
+                                    <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-brand-gold to-brand-gold/0 opacity-70" />
 
                                     {/* Card Header */}
                                     <div className="flex items-center justify-between">
-                                        <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-navy text-brand-gold transition-colors duration-300 group-hover:bg-brand-gold group-hover:text-brand-navy">
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3f5f8] text-brand-navy transition-colors duration-300 group-hover:bg-brand-navy group-hover:text-brand-gold">
                                             <Icon size={22} strokeWidth={1.7} />
                                         </div>
 
-                                        <span className="text-2xl font-bold text-slate-100 transition-colors group-hover:text-amber-100">
+                                        <span className="font-heading text-3xl font-bold tracking-tight text-slate-100 transition-colors group-hover:text-amber-100">
                                             {service.number}
                                         </span>
                                     </div>
 
                                     {/* Card Content */}
                                     <div className="mt-5">
-                                        <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-amber-600">
+                                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-700">
                                             {service.subtitle}
                                         </p>
 
-                                        <h3 className="mt-2 text-xl font-bold text-brand-navy">
+                                        <h3 className="mt-2 font-heading text-xl font-bold tracking-tight text-brand-navy">
                                             {service.title}
                                         </h3>
 
-                                        <p className="mt-3 text-[13px] leading-6 text-slate-600">
+                                        <p className="mt-3 text-sm leading-7 text-slate-600">
                                             {service.description}
                                         </p>
                                     </div>
 
                                     {/* Service Areas */}
-                                    <div className="mt-5 border-t border-slate-100 pt-5">
-                                        <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-brand-navy">
+                                    <div className="mt-6 border-t border-slate-100 pt-5">
+                                        <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
                                             Service areas
                                         </p>
 
@@ -223,7 +209,7 @@ export default function ServicesPage() {
                                             {service.details.map((detail) => (
                                                 <li
                                                     key={detail}
-                                                    className="flex items-start gap-2.5 text-[13px] leading-5 text-slate-600"
+                                                    className="flex items-start gap-2.5 text-[13px] leading-6 text-slate-600"
                                                 >
                                                     <CheckCircle2
                                                         size={15}
@@ -239,7 +225,7 @@ export default function ServicesPage() {
                                     <div className="mt-5">
                                         <a
                                             href={`mailto:info@tribus-tsg.com?subject=${encodeURIComponent(`Enquiry: ${service.title}`)}`}
-                                            className="inline-flex items-center gap-2 text-xs font-bold text-brand-navy transition-all duration-300 hover:gap-3 hover:text-amber-600"
+                                            className="inline-flex items-center gap-2 rounded-md bg-[#f3f5f8] px-4 py-3 text-xs font-bold text-brand-navy transition-all duration-300 hover:gap-3 hover:bg-brand-navy hover:text-white"
                                         >
                                             Make an enquiry
                                             <ArrowUpRight size={15} />
@@ -273,7 +259,7 @@ export default function ServicesPage() {
                     </div>
 
                     <a
-                        href="/#contact"
+                        href={`${import.meta.env.BASE_URL}#contact`}
                         className="inline-flex w-fit shrink-0 items-center justify-center gap-3 bg-brand-gold px-7 py-4 text-sm font-bold text-brand-navy transition duration-300 hover:-translate-y-1 hover:bg-amber-300"
                     >
                         Contact our team

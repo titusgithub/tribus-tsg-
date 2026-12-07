@@ -20,7 +20,7 @@ body {
   margin: 0;
   min-width: 320px;
   font-family: var(--font-body);
-  @apply bg-white text-brand-slate antialiased;
+  @apply bg-[#f7f8fa] text-brand-slate antialiased;
 }
 
 h1,
@@ -36,11 +36,19 @@ h6 {
   @apply bg-brand-gold text-brand-navy;
 }
 
-html {
-  scroll-behavior: smooth;
+#approach,
+#contact,
+#service-list,
+#services {
+  scroll-margin-top: 100px;
 }
 
-#approach,
-#contact {
-  scroll-margin-top: 90px;
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 3px;
 }

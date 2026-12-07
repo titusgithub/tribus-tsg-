@@ -1,5 +1,6 @@
 
 import { Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const exploreLinks = [
     { label: 'About Us', href: '/about' },
@@ -17,13 +18,13 @@ export default function Footer() {
 
                     {/* Company */}
                     <div className="lg:col-span-2">
-                        <a href="/" className="inline-flex items-center">
+                        <Link to="/" className="inline-flex items-center">
                             <img
-                                src="/images/tribus-logo.png"
+                                src={`${import.meta.env.BASE_URL}images/tribus-logo.png`}
                                 alt="Tribus TSG Limited"
                                 className="h-16 w-auto max-w-[240px] object-contain"
                             />
-                        </a>
+                        </Link>
 
                         <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
                             Bringing people, expertise and practical solutions together
@@ -42,8 +43,8 @@ export default function Footer() {
                         <ul className="space-y-3">
                             {exploreLinks.map((link) => (
                                 <li key={link.label}>
-                                    <a
-                                        href={link.href}
+                                    <Link
+                                        to={link.href}
                                         className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors duration-200 hover:text-amber-400"
                                     >
                                         {link.label}
@@ -51,7 +52,7 @@ export default function Footer() {
                                             size={13}
                                             className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
                                         />
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -94,13 +95,13 @@ export default function Footer() {
                         © {new Date().getFullYear()} Tribus TSG Limited. All rights reserved.
                     </p>
 
-                    <a
-                        href="/"
+                    <Link
+                        to="/"
                         className="inline-flex items-center gap-2 transition-colors hover:text-amber-400"
                     >
                         Back to top
                         <ArrowUpRight size={13} />
-                    </a>
+                    </Link>
                 </div>
             </div>
         </footer>

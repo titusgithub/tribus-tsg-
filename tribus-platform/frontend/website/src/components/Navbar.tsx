@@ -16,8 +16,6 @@ export default function Navbar() {
     const location = useLocation()
 
     useEffect(() => {
-        setMenuOpen(false)
-
         if (location.hash) {
             const sectionId = location.hash.substring(1)
 
@@ -35,8 +33,8 @@ export default function Navbar() {
     const closeMenu = () => setMenuOpen(false)
 
     return (
-        <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-950/95 text-white shadow-lg shadow-black/5 backdrop-blur-xl">
-            <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0b1424]/95 text-white shadow-[0_8px_30px_rgba(2,8,23,0.12)] backdrop-blur-xl">
+            <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between px-5 lg:px-8">
 
                 {/* Logo */}
                 <Link
@@ -46,26 +44,26 @@ export default function Navbar() {
                     aria-label="Tribus TSG homepage"
                 >
                     <img
-                        src="/images/tribus-logo.png"
+                        src={`${import.meta.env.BASE_URL}images/tribus-logo.png`}
                         alt="Tribus TSG Limited"
-                        className="h-14 w-auto max-w-[220px] object-contain brightness-125 contrast-125"
+                        className="h-[58px] w-auto max-w-[220px] object-contain brightness-125 contrast-125"
                     />
                 </Link>
 
                 {/* Desktop Navigation */}
                 <nav
-                    className="hidden items-center gap-7 lg:flex xl:gap-9"
+                    className="hidden items-center gap-1 lg:flex"
                     aria-label="Main navigation"
                 >
                     {links.map((link) => (
                         <Link
                             key={link.label}
                             to={link.href}
-                            className="group relative py-3 text-[12px] font-medium tracking-[0.07em] text-slate-300 transition-colors duration-300 hover:text-white"
+                            className={`group relative rounded-full px-4 py-2.5 text-[13px] font-medium tracking-wide transition-colors duration-200 hover:text-white ${location.pathname === link.href || (link.href === '/' && location.pathname === '/') ? 'text-white' : 'text-slate-300'}`}
                         >
                             {link.label}
 
-                            <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-amber-400 transition-all duration-300 group-hover:w-full" />
+                            <span className={`absolute bottom-1 left-4 h-px bg-brand-gold transition-all duration-300 group-hover:right-4 ${location.pathname === link.href ? 'right-4' : 'right-full'}`} />
                         </Link>
                     ))}
                 </nav>
@@ -73,7 +71,7 @@ export default function Navbar() {
                 {/* Desktop Contact Button */}
                 <Link
                     to="/#contact"
-                    className="hidden items-center gap-3 rounded-sm border border-amber-400/70 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.13em] text-amber-400 transition-all duration-300 hover:bg-amber-400 hover:text-slate-950 lg:inline-flex"
+                    className="hidden items-center gap-2 rounded-md bg-brand-gold px-5 py-3 text-xs font-bold tracking-wide text-brand-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-300 lg:inline-flex"
                 >
                     Let's talk
                     <ArrowUpRight size={15} />
@@ -83,7 +81,7 @@ export default function Navbar() {
                 <button
                     type="button"
                     onClick={() => setMenuOpen(!menuOpen)}
-                    className="rounded-sm border border-white/15 p-2.5 text-white transition hover:border-amber-400 hover:text-amber-400 lg:hidden"
+                    className="rounded-md border border-white/15 p-2.5 text-white transition hover:border-brand-gold hover:text-brand-gold lg:hidden"
                     aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
                     aria-expanded={menuOpen}
                 >
@@ -93,9 +91,9 @@ export default function Navbar() {
 
             {/* Mobile Navigation */}
             <div
-                className={`overflow-hidden border-t border-white/10 bg-slate-950 transition-all duration-300 lg:hidden ${menuOpen
-                        ? 'max-h-[420px] opacity-100'
-                        : 'max-h-0 border-t-0 opacity-0'
+                className={`overflow-hidden border-t border-white/10 bg-[#0b1424] transition-all duration-300 lg:hidden ${menuOpen
+                    ? 'max-h-[420px] opacity-100'
+                    : 'max-h-0 border-t-0 opacity-0'
                     }`}
             >
                 <nav className="mx-auto max-w-7xl px-5 py-4">
