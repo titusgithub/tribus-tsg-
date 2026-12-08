@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import PageHero from '../components/PageHero'
 
 const capabilities = [
     {
@@ -67,21 +68,14 @@ export default function About() {
                 path="/about"
             />
             <main id="main-content" className="bg-white">
-                <section className="bg-brand-navy px-5 pb-16 pt-36 text-white lg:px-8 lg:pb-20 lg:pt-44">
-                    <div className="mx-auto max-w-7xl">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
-                            About Tribus TSG
-                        </p>
-                        <h1 className="mt-5 max-w-4xl font-heading text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-                            Technology and expertise in service of sustainable value.
-                        </h1>
-                        <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
-                            Tribus TSG is a social enterprise bringing together security,
-                            technology, consultancy, specialist training and related
-                            services.
-                        </p>
-                    </div>
-                </section>
+                <PageHero
+                    eyebrow="About Tribus TSG"
+                    title="Technology and expertise in service of sustainable value."
+                    description="Tribus TSG is a social enterprise bringing together security, technology, consultancy, specialist training and related services."
+                    image={`${import.meta.env.BASE_URL}images/ict-infrastructure.jpg`}
+                    imageAlt="A video-conferencing workstation with remote participants"
+                    imageLabel="Connected technology and specialist services"
+                />
 
                 <section className="px-5 py-16 lg:px-8 lg:py-24">
                     <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:gap-16">
@@ -142,9 +136,9 @@ export default function About() {
                                 ({ icon: Icon, title, description }, index) => (
                                     <article
                                         key={title}
-                                        className="grid gap-5 border border-slate-200 bg-white p-6 sm:grid-cols-[auto_1fr] sm:p-7"
+                                        className="grid gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:grid-cols-[auto_1fr] sm:p-7"
                                     >
-                                        <span className="flex h-11 w-11 items-center justify-center bg-amber-50 text-amber-700">
+                                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                                             <Icon size={21} />
                                         </span>
                                         <div>
@@ -179,9 +173,9 @@ export default function About() {
                             {principles.map(({ icon: Icon, title, description }) => (
                                 <article
                                     key={title}
-                                    className="border border-slate-200 bg-white p-7"
+                                    className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
                                 >
-                                    <span className="flex h-11 w-11 items-center justify-center bg-amber-50 text-amber-700">
+                                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                                         <Icon size={21} />
                                     </span>
                                     <h3 className="mt-5 font-heading text-lg font-bold text-slate-950">
@@ -197,7 +191,7 @@ export default function About() {
                 </section>
 
                 <section className="bg-[#f3f5f8] px-5 py-16 lg:px-8 lg:py-20">
-                    <div className="mx-auto flex max-w-7xl flex-col gap-6 border-y border-slate-200 py-8 md:flex-row md:items-center md:justify-between">
+                    <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:flex-row md:items-center md:justify-between md:p-10">
                         <div>
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                                 Work with Tribus TSG
@@ -208,7 +202,7 @@ export default function About() {
                         </div>
                         <Link
                             to="/contact"
-                            className="inline-flex w-fit items-center gap-3 bg-brand-navy px-6 py-4 text-sm font-bold text-white transition hover:bg-slate-800"
+                            className="inline-flex w-fit items-center gap-3 rounded-xl bg-brand-navy px-6 py-4 text-sm font-bold text-white transition hover:bg-slate-800"
                         >
                             Contact
                             <ArrowUpRight size={16} />

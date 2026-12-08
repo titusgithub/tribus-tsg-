@@ -8,13 +8,14 @@ import {
 } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import PageHero from '../components/PageHero'
 import { socialLinks } from '../data/company'
 import { services } from '../data/services'
 
 const formEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() ?? ''
 
 const fieldClassName =
-    'mt-2 min-h-12 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20 disabled:cursor-not-allowed disabled:bg-slate-100'
+    'mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20 disabled:cursor-not-allowed disabled:bg-slate-100'
 
 type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -66,28 +67,21 @@ export default function Contact() {
                 path="/contact"
             />
             <main id="main-content" className="bg-white">
-                <section className="bg-brand-navy px-5 pb-16 pt-36 text-white lg:px-8 lg:pb-20 lg:pt-44">
-                    <div className="mx-auto max-w-7xl">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
-                            Contact
-                        </p>
-                        <h1 className="mt-5 max-w-3xl font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                            Start a conversation with Tribus TSG.
-                        </h1>
-                        <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
-                            Send an enquiry using the form below. The Tribus TSG team
-                            can follow up about security systems, networking, ICT,
-                            consultancy or other services.
-                        </p>
-                    </div>
-                </section>
+                <PageHero
+                    eyebrow="Contact"
+                    title="Start a conversation with Tribus TSG."
+                    description="Send an enquiry using the form below. The Tribus TSG team can follow up about security systems, networking, ICT, consultancy or other services."
+                    image={`${import.meta.env.BASE_URL}images/it-consulting.jpg`}
+                    imageAlt="A technology consultant presenting during a workshop"
+                    imageLabel="Tell us what you need"
+                />
 
-                <section className="bg-[#f3f5f8] px-5 py-14 lg:px-8 lg:py-20">
+                <section className="bg-slate-50 px-5 py-14 lg:px-8 lg:py-20">
                     <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.65fr)]">
-                        <div className="border border-slate-200 bg-white shadow-sm">
-                            <header className="border-b border-slate-200 px-6 py-6 sm:px-8 sm:py-7">
+                        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(16,28,50,0.08)]">
+                            <header className="border-b border-slate-200 bg-white px-6 py-6 sm:px-8 sm:py-7">
                                 <div className="flex items-start gap-4">
-                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-amber-50 text-amber-700">
+                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-700">
                                         <Mail size={21} />
                                     </span>
                                     <div>
@@ -104,7 +98,7 @@ export default function Contact() {
                                     </div>
                                 </div>
                                 {selectedService && (
-                                    <p className="mt-5 inline-flex items-center gap-2 border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-slate-700">
+                                    <p                                     className="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-slate-700">
                                         <span className="font-semibold">
                                             Selected service
                                         </span>
@@ -117,7 +111,7 @@ export default function Contact() {
                                 {!formEndpoint && (
                                     <p
                                         role="status"
-                                        className="mb-7 flex items-start gap-3 border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-slate-700"
+                                        className="mb-7 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-slate-700"
                                     >
                                         <CircleAlert
                                             size={18}
@@ -280,7 +274,7 @@ export default function Contact() {
                                         </div>
                                     </fieldset>
 
-                                    <div className="flex items-start gap-3 border-t border-slate-200 pt-5">
+                                    <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
                                         <ShieldCheck
                                             size={18}
                                             className="mt-0.5 shrink-0 text-slate-500"
@@ -296,7 +290,7 @@ export default function Contact() {
                                     {submissionStatus === 'success' && (
                                         <p
                                             role="status"
-                                            className="text-sm font-semibold text-green-800"
+                                            className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-semibold text-green-800"
                                         >
                                             Thank you. Your enquiry has been sent.
                                         </p>
@@ -304,7 +298,7 @@ export default function Contact() {
                                     {submissionStatus === 'error' && (
                                         <p
                                             role="alert"
-                                            className="text-sm font-semibold text-red-700"
+                                            className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700"
                                         >
                                             We couldn’t send your enquiry. Please try
                                             again.
@@ -318,7 +312,7 @@ export default function Contact() {
                                         <button
                                             type="submit"
                                             disabled={isFormDisabled}
-                                            className="inline-flex items-center justify-center gap-3 bg-brand-navy px-6 py-4 text-sm font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                                            className="inline-flex items-center justify-center gap-3 rounded-xl bg-brand-navy px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-navy/10 transition hover:-translate-y-0.5 hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
                                         >
                                             {submissionStatus === 'submitting'
                                                 ? 'Sending enquiry...'
@@ -332,7 +326,8 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        <aside className="bg-brand-navy px-7 py-8 text-white sm:px-8 sm:py-10">
+                        <aside className="relative isolate overflow-hidden rounded-3xl bg-brand-navy px-7 py-8 text-white shadow-xl shadow-brand-navy/10 sm:px-8 sm:py-10">
+                            <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full border border-white/10" />
                             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold">
                                 What to expect
                             </p>
@@ -371,7 +366,7 @@ export default function Contact() {
                                                 href={link.href}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="inline-flex items-center gap-2 border border-white/20 px-3 py-2 text-sm text-slate-300 transition hover:border-brand-gold hover:text-brand-gold"
+                                                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-2 text-sm text-slate-300 transition hover:border-brand-gold hover:bg-white/5 hover:text-brand-gold"
                                             >
                                                 {link.label}
                                                 <ArrowUpRight size={13} />

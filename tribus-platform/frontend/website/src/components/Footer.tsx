@@ -11,18 +11,27 @@ const exploreLinks = [
 
 export default function Footer() {
     return (
-        <footer className="bg-slate-950 text-white">
+        <footer className="relative overflow-hidden bg-[#08111f] text-white">
+            <div className="pointer-events-none absolute -right-36 -top-40 h-80 w-80 rounded-full border border-white/[0.06]" />
             <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-14">
                 <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.9fr]">
                     <div>
-                        <Link to="/" className="inline-flex items-center">
+                        <Link to="/" className="inline-flex items-center gap-3">
                             <img
                                 src={`${import.meta.env.BASE_URL}images/tribus-logo.png`}
                                 alt="Tribus TSG Limited"
-                                width="220"
-                                height="58"
-                                className="h-14 w-auto max-w-[220px] object-contain"
+                                width="60"
+                                height="50"
+                                className="h-12 w-auto object-contain"
                             />
+                            <span className="flex flex-col">
+                                <span className="font-heading text-sm font-extrabold tracking-[0.14em] text-white">
+                                    TRIBUS TSG
+                                </span>
+                                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                    The Solutions Group
+                                </span>
+                            </span>
                         </Link>
                         <p className="mt-5 max-w-md text-sm leading-7 text-slate-400">
                             A social enterprise fostering sustainable value through
@@ -63,7 +72,7 @@ export default function Footer() {
                                         href={link.href}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-2 border border-white/20 px-3 py-2 text-sm text-slate-300 transition hover:border-brand-gold hover:text-brand-gold"
+                                        className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-2 text-sm text-slate-300 transition hover:border-brand-gold hover:bg-white/5 hover:text-brand-gold"
                                     >
                                         {link.label}
                                         <ArrowUpRight size={13} />
@@ -87,7 +96,7 @@ export default function Footer() {
                     </p>
                     <Link
                         to="/"
-                        className="inline-flex items-center gap-2 transition hover:text-amber-400"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 transition hover:border-brand-gold/50 hover:text-amber-400"
                     >
                         Back to top
                         <ArrowUpRight size={13} />

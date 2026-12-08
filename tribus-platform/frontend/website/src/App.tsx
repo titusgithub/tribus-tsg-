@@ -66,7 +66,11 @@ function Home() {
             <main id="main-content">
                 <Hero />
 
-                <section id="about" className="bg-white py-20 lg:py-28">
+                <section
+                    id="about"
+                    className="relative overflow-hidden bg-white py-20 lg:py-28"
+                >
+                    <div className="pointer-events-none absolute -right-36 -top-32 h-80 w-80 rounded-full border border-slate-100" />
                     <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
                         <div>
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
@@ -83,7 +87,7 @@ function Home() {
                             </p>
                             <Link
                                 to="/about"
-                                className="group mt-7 inline-flex items-center gap-2 border-b border-amber-500 pb-2 text-sm font-bold text-slate-950 transition hover:text-amber-700"
+                                className="group mt-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:border-amber-400 hover:text-amber-700"
                             >
                                 About Tribus TSG
                                 <ArrowUpRight
@@ -93,9 +97,9 @@ function Home() {
                             </Link>
                         </div>
 
-                        <div className="flex flex-col justify-center border-y border-slate-200 py-7">
-                            <div className="grid gap-6 sm:grid-cols-2">
-                                <div className="border-l-2 border-brand-gold pl-5">
+                        <div className="flex flex-col justify-center rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-lg shadow-slate-900/5 sm:p-8">
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
                                     <p className="font-heading text-3xl font-bold tracking-tight text-brand-navy">
                                         585,520
                                     </p>
@@ -103,7 +107,7 @@ function Home() {
                                         Lives impacted, as reported by Tribus TSG.
                                     </p>
                                 </div>
-                                <div className="border-l-2 border-brand-gold pl-5">
+                                <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
                                     <p className="font-heading text-3xl font-bold tracking-tight text-brand-navy">
                                         1 million+
                                     </p>
@@ -113,7 +117,7 @@ function Home() {
                                     </p>
                                 </div>
                             </div>
-                            <p className="mt-6 text-xs leading-5 text-slate-500">
+                            <p className="mt-5 text-xs leading-5 text-slate-500">
                                 Figures and target published on the official Tribus TSG
                                 website.
                             </p>
@@ -139,16 +143,15 @@ function Home() {
                             </p>
                         </div>
 
-                        <ul className="divide-y divide-slate-200 border-y border-slate-200">
+                        <ul className="grid gap-3 sm:grid-cols-2">
                             {whyTribusPoints.map((item) => (
                                 <li
                                     key={item}
-                                    className="flex items-start gap-4 py-5 text-sm leading-6 text-slate-700"
+                                    className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700 shadow-sm"
                                 >
-                                    <Check
-                                        size={18}
-                                        className="mt-0.5 shrink-0 text-amber-600"
-                                    />
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-700">
+                                        <Check size={17} />
+                                    </span>
                                     {item}
                                 </li>
                             ))}
@@ -166,11 +169,11 @@ function Home() {
                                 Services spanning systems, skills and production.
                             </h2>
                         </div>
-                        <ul className="mt-9 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
+                        <ul className="mt-9 flex flex-wrap gap-3">
                             {portfolioHighlights.map((item) => (
                                 <li
                                     key={item}
-                                    className="bg-brand-navy px-5 py-5 text-sm font-semibold text-slate-200"
+                                    className="rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-slate-200"
                                 >
                                     {item}
                                 </li>
@@ -198,9 +201,9 @@ function Home() {
                             {approachSteps.map((step) => (
                                 <li
                                     key={step.number}
-                                    className="border border-slate-200 bg-white p-6"
+                                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                                 >
-                                    <span className="text-xs font-bold tracking-[0.16em] text-amber-700">
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-xs font-bold tracking-[0.16em] text-amber-700">
                                         {step.number}
                                     </span>
                                     <h3 className="mt-4 font-heading text-lg font-bold text-slate-950">
@@ -215,8 +218,8 @@ function Home() {
                     </div>
                 </section>
 
-                <section className="bg-brand-navy py-16 text-white lg:py-20">
-                    <div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 md:flex-row md:items-center md:justify-between lg:px-8">
+                <section className="bg-[#f3f5f8] px-5 py-16 lg:py-20">
+                    <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-3xl bg-brand-navy p-7 text-white shadow-xl shadow-brand-navy/10 md:flex-row md:items-center md:justify-between md:p-12">
                         <div className="max-w-2xl">
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
                                 Start a conversation
@@ -231,7 +234,7 @@ function Home() {
                         </div>
                         <Link
                             to="/contact"
-                            className="group inline-flex w-fit shrink-0 items-center gap-3 bg-brand-gold px-6 py-4 text-sm font-bold text-brand-navy transition hover:bg-amber-300"
+                            className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-xl bg-brand-gold px-6 py-4 text-sm font-bold text-brand-navy shadow-lg shadow-brand-gold/10 transition hover:-translate-y-0.5 hover:bg-amber-300"
                         >
                             Contact Tribus TSG
                             <ArrowRight

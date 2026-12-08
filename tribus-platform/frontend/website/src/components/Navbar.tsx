@@ -29,21 +29,29 @@ export default function Navbar() {
     }, [location.hash, location.pathname])
 
     return (
-        <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0b1424]/95 text-white shadow-[0_8px_30px_rgba(2,8,23,0.12)] backdrop-blur-xl">
-            <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0b1424]/90 text-white shadow-[0_8px_30px_rgba(2,8,23,0.12)] backdrop-blur-2xl">
+            <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 lg:px-8">
                 <Link
                     to="/"
                     onClick={() => setMenuOpen(false)}
-                    className="flex shrink-0 items-center transition-opacity hover:opacity-80"
+                    className="flex shrink-0 items-center gap-3 transition-opacity hover:opacity-80"
                     aria-label="Tribus TSG home"
                 >
                     <img
                         src={`${import.meta.env.BASE_URL}images/tribus-logo.png`}
                         alt="Tribus TSG Limited"
-                        width="220"
-                        height="58"
-                        className="h-[58px] w-auto max-w-[220px] object-contain"
+                        width="60"
+                        height="50"
+                        className="h-12 w-auto object-contain"
                     />
+                    <span className="flex flex-col">
+                        <span className="font-heading text-sm font-extrabold tracking-[0.14em] text-white">
+                            TRIBUS TSG
+                        </span>
+                        <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                            The Solutions Group
+                        </span>
+                    </span>
                 </Link>
 
                 <nav
@@ -75,7 +83,7 @@ export default function Navbar() {
                 <Link
                     to="/contact"
                     onClick={() => setMenuOpen(false)}
-                    className="hidden items-center gap-2 bg-brand-gold px-5 py-3 text-xs font-bold tracking-wide text-brand-navy transition hover:bg-amber-300 lg:inline-flex"
+                    className="hidden items-center gap-2 rounded-xl bg-brand-gold px-5 py-3 text-xs font-bold tracking-wide text-brand-navy shadow-lg shadow-brand-gold/10 transition hover:-translate-y-0.5 hover:bg-amber-300 lg:inline-flex"
                 >
                     Make an enquiry
                     <ArrowUpRight size={15} />
@@ -84,7 +92,7 @@ export default function Navbar() {
                 <button
                     type="button"
                     onClick={() => setMenuOpen((open) => !open)}
-                    className="rounded border border-white/20 p-2.5 text-white transition hover:border-brand-gold hover:text-brand-gold lg:hidden"
+                    className="rounded-xl border border-white/20 p-2.5 text-white transition hover:border-brand-gold hover:bg-white/5 hover:text-brand-gold lg:hidden"
                     aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
                     aria-expanded={menuOpen}
                     aria-controls="mobile-navigation"
@@ -96,7 +104,7 @@ export default function Navbar() {
             {menuOpen && (
                 <nav
                     id="mobile-navigation"
-                    className="border-t border-white/10 bg-[#0b1424] px-5 py-3 lg:hidden"
+                    className="border-t border-white/10 bg-[#0b1424] px-5 py-3 shadow-2xl lg:hidden"
                     aria-label="Mobile navigation"
                 >
                     {links.map((link) => (

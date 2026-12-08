@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import PageHero from '../components/PageHero'
 import ServiceCard from '../components/ServiceCard'
 import { services } from '../data/services'
 
@@ -40,7 +41,6 @@ export default function ServiceDetail() {
         )
     }
 
-    const Icon = service.icon
     const relatedServices = services
         .filter((item) => item.slug !== service.slug)
         .slice(0, 3)
@@ -53,38 +53,29 @@ export default function ServiceDetail() {
                 path={`/services/${service.slug}`}
             />
             <main id="main-content" className="bg-white text-slate-900">
-                <section className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-brand-navy px-5 pb-14 pt-36 text-white lg:min-h-[590px] lg:px-8 lg:pb-20">
-                    <img
-                        src={service.image}
-                        alt={service.imageAlt}
-                        fetchPriority="high"
-                        decoding="async"
-                        className="absolute inset-0 -z-20 h-full w-full object-cover"
-                    />
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy via-brand-navy/85 to-brand-navy/35" />
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy/80 to-transparent" />
-                    <div className="mx-auto w-full max-w-7xl">
-                        <Link
-                            to="/services"
-                            className="mb-10 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-brand-gold"
-                        >
-                            <ArrowLeft size={16} />
-                            All services
-                        </Link>
-                        <div className="flex items-center gap-3 text-brand-gold">
-                            <Icon size={20} />
-                            <span className="text-xs font-bold uppercase tracking-[0.18em]">
-                                Service {service.number}
-                            </span>
-                        </div>
-                        <h1 className="mt-5 max-w-4xl font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                            {service.title}
-                        </h1>
-                        <p className="mt-5 max-w-2xl text-base leading-8 text-slate-200">
-                            {service.description}
-                        </p>
-                    </div>
-                </section>
+                <PageHero
+                    eyebrow={`Service ${service.number}`}
+                    title={service.title}
+                    description={service.description}
+                    image={service.image}
+                    imageAlt={service.imageAlt}
+                    imageLabel={service.subtitle}
+                >
+                    <Link
+                        to="/services"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-4 text-sm font-semibold text-white transition hover:border-brand-gold hover:bg-white/10"
+                    >
+                        <ArrowLeft size={16} />
+                        All services
+                    </Link>
+                    <Link
+                        to={`/contact?service=${encodeURIComponent(service.title)}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-brand-gold px-5 py-4 text-sm font-bold text-brand-navy transition hover:bg-amber-300"
+                    >
+                        Enquire about this service
+                        <ArrowUpRight size={16} />
+                    </Link>
+                </PageHero>
 
                 <section className="px-5 py-16 lg:px-8 lg:py-24">
                     <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -107,7 +98,7 @@ export default function ServiceDetail() {
                             </Link>
                         </div>
 
-                        <div className="border border-slate-200 bg-[#f8f9fb] p-6 sm:p-8">
+                        <div className="rounded-2xl border border-slate-200 bg-[#f8f9fb] p-6 shadow-sm sm:p-8">
                             <h2 className="font-heading text-xl font-bold text-slate-950">
                                 Areas of focus
                             </h2>
