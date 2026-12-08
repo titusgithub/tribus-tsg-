@@ -77,8 +77,8 @@ export default function About() {
                     imageLabel="Connected technology and specialist services"
                 />
 
-                <section className="px-5 py-16 lg:px-8 lg:py-24">
-                    <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:gap-16">
+                <section className="px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-24">
+                    <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 md:gap-16 sm:gap-10">
                         <div>
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                                 Who we are
@@ -118,9 +118,9 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="bg-[#f3f5f8] px-5 py-16 lg:px-8 lg:py-24">
+                <section className="bg-[#f3f5f8] px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-24">
                     <div className="mx-auto max-w-7xl">
-                        <div className="mb-10 max-w-2xl">
+                        <div className="mb-8 max-w-2xl sm:mb-10">
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                                 A broad service portfolio
                             </p>
@@ -137,7 +137,7 @@ export default function About() {
                                 ({ icon: Icon, title, description }, index) => (
                                     <article
                                         key={title}
-                                        className="grid gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:grid-cols-[auto_1fr] sm:p-7"
+                                        className="grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:gap-5 sm:p-7"
                                     >
                                         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                                             <Icon size={21} />
@@ -160,9 +160,9 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="bg-white px-5 py-16 lg:px-8 lg:py-24">
+                <section className="bg-white px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-24">
                     <div className="mx-auto max-w-7xl">
-                        <div className="mb-10 max-w-2xl">
+                        <div className="mb-8 max-w-2xl sm:mb-10">
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                                 Purpose & principles
                             </p>
@@ -174,7 +174,7 @@ export default function About() {
                             {principles.map(({ icon: Icon, title, description }) => (
                                 <article
                                     key={title}
-                                    className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+                                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
                                 >
                                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                                         <Icon size={21} />
@@ -191,8 +191,8 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="bg-[#f3f5f8] px-5 py-16 lg:px-8 lg:py-20">
-                    <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:flex-row md:items-center md:justify-between md:p-10">
+                <section className="bg-[#f3f5f8] px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-20">
+                    <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 md:flex-row md:items-center md:justify-between md:p-10">
                         <div>
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
                                 Work with Tribus TSG
