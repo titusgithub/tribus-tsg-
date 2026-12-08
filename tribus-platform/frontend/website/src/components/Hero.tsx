@@ -4,7 +4,7 @@ import {
     Factory,
     GraduationCap,
     Lightbulb,
-    Network,
+    Server,
     ShieldCheck,
     UserRound,
 } from 'lucide-react'
@@ -13,7 +13,7 @@ import { Link } from 'react-router-dom'
 const capabilities = [
     { icon: UserRound, label: 'Security guarding' },
     { icon: ShieldCheck, label: 'Security systems' },
-    { icon: Network, label: 'Networking & ICT' },
+    { icon: Server, label: 'ICT infrastructure & support' },
     { icon: Lightbulb, label: 'Consultancy & assessments' },
     { icon: GraduationCap, label: 'Training & preparedness' },
     { icon: Factory, label: 'Branding & manufacturing' },

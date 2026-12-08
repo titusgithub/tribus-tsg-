@@ -1,7 +1,6 @@
 import {
     GraduationCap,
     Lightbulb,
-    Network,
     Palette,
     Server,
     ShieldCheck,
@@ -22,6 +21,7 @@ export type Service = {
     details: string[]
     image: string
     imageAlt: string
+    imageCaption?: string
     icon: LucideIcon
 }
 
@@ -58,32 +58,14 @@ export const services: Service[] = [
             'Manned guarding and on-site security personnel',
             'On-site security presence for facilities',
         ],
-        image: imagePath('security-systems.jpg'),
-        imageAlt: 'Tribus security technician installing a CCTV camera',
+        image: imagePath('security-guarding.jpg'),
+        imageAlt: 'Representative photo of security guards on duty outside a building',
+        imageCaption: 'Representative image (Pexels)',
         icon: UserRound,
     },
     {
-        slug: 'network-infrastructure',
-        number: '03',
-        title: 'Networking & Structured Cabling',
-        subtitle: 'Enterprise networks / connectivity',
-        description:
-            'Infrastructure services spanning structured cabling, telecommunications and enterprise network environments.',
-        benefit:
-            'Well-planned cabling and network infrastructure provides a foundation for reliable organisational connectivity.',
-        details: [
-            'Structured cabling',
-            'Enterprise wired and wireless networks',
-            'Telecommunications infrastructure',
-            'Unified communications',
-        ],
-        image: imagePath('network-infrastructure.jpg'),
-        imageAlt: 'Structured cabling patch panel with network cables',
-        icon: Network,
-    },
-    {
         slug: 'ict-infrastructure-support',
-        number: '04',
+        number: '03',
         title: 'ICT Infrastructure & Technical Support',
         subtitle: 'Infrastructure / integration / support',
         description:
@@ -93,7 +75,7 @@ export const services: Service[] = [
         details: [
             'ICT infrastructure',
             'Technical support',
-            'Security and network systems integration',
+            'Security and ICT systems integration',
             'Security operations centre and video-wall installation',
         ],
         image: imagePath('ict-infrastructure.jpg'),
@@ -102,7 +84,7 @@ export const services: Service[] = [
     },
     {
         slug: 'it-consulting',
-        number: '05',
+        number: '04',
         title: 'IT Consulting & Technology Solutions',
         subtitle: 'Consultancy / tailored solutions',
         description:
@@ -122,7 +104,7 @@ export const services: Service[] = [
     },
     {
         slug: 'edtech-training',
-        number: '06',
+        number: '05',
         title: 'EdTech & Specialist Training',
         subtitle: 'Learning / safety / preparedness',
         description:
@@ -142,7 +124,7 @@ export const services: Service[] = [
     },
     {
         slug: 'branding-manufacturing',
-        number: '07',
+        number: '06',
         title: 'Branding & Manufacturing',
         subtitle: 'Branding / creative / specialist gear',
         description:

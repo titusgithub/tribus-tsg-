@@ -10,17 +10,17 @@ export default function ServicesPage() {
         <>
             <PageMeta
                 title="Services | Tribus TSG"
-                description="Explore Tribus TSG security guarding and systems, networking, ICT infrastructure, technical support, IT consulting, specialist training and branding services."
+                description="Explore Tribus TSG security guarding and systems, ICT infrastructure, technical support, IT consulting, specialist training and branding services."
                 path="/services"
             />
             <main id="main-content" className="bg-white">
                 <PageHero
                     eyebrow="What we do"
                     title="Technology and security for connected organisations."
-                    description="Explore the services Tribus TSG provides across on-site security guarding, security systems, network and ICT infrastructure, consulting, specialist training and branding."
-                    image={`${import.meta.env.BASE_URL}images/network-infrastructure.jpg`}
-                    imageAlt="Structured cabling patch panel with network cables"
-                    imageLabel="Practical capability across seven service areas"
+                    description="Explore the services Tribus TSG provides across on-site security guarding, security systems, ICT infrastructure, consulting, specialist training and branding."
+                    image={`${import.meta.env.BASE_URL}images/security-systems.jpg`}
+                    imageAlt="Tribus technician installing a security camera"
+                    imageLabel="Practical capability across six service areas"
                 >
                     <a
                         href="#service-list"

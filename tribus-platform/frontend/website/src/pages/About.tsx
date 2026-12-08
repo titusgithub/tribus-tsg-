@@ -4,7 +4,7 @@ import {
     GraduationCap,
     HeartHandshake,
     Lightbulb,
-    Network,
+    Server,
     ShieldCheck,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -19,10 +19,10 @@ const capabilities = [
             'CCTV, access control, alarms, system integration and maintenance, alongside security assessments and advisory.',
     },
     {
-        icon: Network,
-        title: 'ICT & connectivity',
+        icon: Server,
+        title: 'ICT infrastructure & support',
         description:
-            'ICT infrastructure, structured cabling, enterprise networks, unified communications and technical support.',
+            'ICT infrastructure, unified communications and technical support.',
     },
     {
         icon: GraduationCap,
@@ -91,8 +91,8 @@ export default function About() {
                             <p>
                                 Tribus TSG’s portfolio includes on-site security
                                 guards, physical security systems and security
-                                assessments, as well as ICT infrastructure, networks,
-                                technical support and consultancy. It also includes
+                                assessments, as well as ICT infrastructure, technical
+                                support and consultancy. It also includes
                                 specialist safety and security training, branding and
                                 creative services.
                             </p>

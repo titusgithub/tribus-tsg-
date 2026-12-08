@@ -59,7 +59,11 @@ export default function ServiceDetail() {
                     description={service.description}
                     image={service.image}
                     imageAlt={service.imageAlt}
-                    imageLabel={service.subtitle}
+                    imageLabel={
+                        service.imageCaption
+                            ? `${service.subtitle} · ${service.imageCaption}`
+                            : service.subtitle
+                    }
                 >
                     <Link
                         to="/services"

@@ -70,7 +70,7 @@ export default function Contact() {
                 <PageHero
                     eyebrow="Contact"
                     title="Start a conversation with Tribus TSG."
-                    description="Send an enquiry using the form below. The Tribus TSG team can follow up about security guarding, security systems, networking, ICT, consultancy or other services."
+                    description="Send an enquiry using the form below. The Tribus TSG team can follow up about security guarding, security systems, ICT, consultancy or other services."
                     image={`${import.meta.env.BASE_URL}images/it-consulting.jpg`}
                     imageAlt="A technology consultant presenting during a workshop"
                     imageLabel="Tell us what you need"
