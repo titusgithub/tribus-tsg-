@@ -21,7 +21,6 @@ export type Service = {
     details: string[]
     image: string
     imageAlt: string
-    imageCaption?: string
     icon: LucideIcon
 }
 
@@ -58,9 +57,8 @@ export const services: Service[] = [
             'Manned guarding and on-site security personnel',
             'On-site security presence for facilities',
         ],
-        image: imagePath('security-guarding.jpg'),
-        imageAlt: 'Representative photo of security guards on duty outside a building',
-        imageCaption: 'Representative image (Pexels)',
+        image: imagePath('security-guarding.png'),
+        imageAlt: 'Tribus security guard using a radio while on duty',
         icon: UserRound,
     },
     {

@@ -25,11 +25,6 @@ export default function ServiceCard({ service }: ServiceCardProps) {
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
-                    {service.imageCaption && (
-                        <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-slate-950/55 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur">
-                            {service.imageCaption}
-                        </span>
-                    )}
                     <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/35 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md">
                         <Icon size={16} className="text-amber-300" />
                         {service.subtitle}
