@@ -8,6 +8,9 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
+const imagePath = (filename: string) =>
+    `${import.meta.env.BASE_URL}images/${filename}`
+
 export type Service = {
     slug: string
     number: string
@@ -37,9 +40,8 @@ export const services: Service[] = [
             'Access control systems',
             'Security system integration and maintenance',
         ],
-        image:
-            'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=75',
-        imageAlt: 'Security monitoring equipment in a control room',
+        image: imagePath('security-systems.jpg'),
+        imageAlt: 'Tribus technician installing a security camera',
         icon: ShieldCheck,
     },
     {
@@ -57,9 +59,8 @@ export const services: Service[] = [
             'Telecommunications infrastructure',
             'Unified communications',
         ],
-        image:
-            'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=75',
-        imageAlt: 'Close-up of a circuit board representing network technology',
+        image: imagePath('network-infrastructure.jpg'),
+        imageAlt: 'Structured cabling patch panel with network cables',
         icon: Network,
     },
     {
@@ -77,9 +78,8 @@ export const services: Service[] = [
             'Security and network systems integration',
             'Security operations centre and video-wall installation',
         ],
-        image:
-            'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=75',
-        imageAlt: 'Technology professionals collaborating at a workstation',
+        image: imagePath('ict-infrastructure.jpg'),
+        imageAlt: 'A video-conferencing workstation with remote participants',
         icon: Server,
     },
     {
@@ -98,9 +98,8 @@ export const services: Service[] = [
             'Technical solution planning',
             'UI/UX and web development',
         ],
-        image:
-            'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=75',
-        imageAlt: 'A team discussing technology and project planning',
+        image: imagePath('it-consulting.jpg'),
+        imageAlt: 'A technology consultant presenting during a workshop',
         icon: Lightbulb,
     },
     {
@@ -119,9 +118,8 @@ export const services: Service[] = [
             'Critical infrastructure and emergency-response training',
             'HEAT and situational-awareness training',
         ],
-        image:
-            'https://tribus-tsg.com/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-09-at-4.51.54-PM-900x622.jpeg',
-        imageAlt: 'Participants attending a professional training session',
+        image: imagePath('edtech-training.jpeg'),
+        imageAlt: 'A four-wheel-drive vehicle on a training route',
         icon: GraduationCap,
     },
     {
@@ -139,9 +137,8 @@ export const services: Service[] = [
             'Outdoor and tactical gear',
             'Graphic, logo and digital design',
         ],
-        image:
-            'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=75',
-        imageAlt: 'Creative team collaborating on branded materials',
+        image: imagePath('branding-manufacturing.jpg'),
+        imageAlt: 'A green field jacket from the specialist gear range',
         icon: Palette,
     },
 ]

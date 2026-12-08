@@ -24,7 +24,7 @@ export default function Hero() {
             className="relative isolate min-h-[690px] overflow-hidden bg-brand-navy text-white"
         >
             <img
-                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=75"
+                src={`${import.meta.env.BASE_URL}images/security-systems.jpg`}
                 alt=""
                 aria-hidden="true"
                 fetchPriority="high"
