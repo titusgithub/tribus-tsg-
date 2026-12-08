@@ -1,5 +1,3 @@
-export const officialContactUrl = 'https://tribus-tsg.com/contact-us/'
-
 export const socialLinks = [
     {
         label: 'Facebook',

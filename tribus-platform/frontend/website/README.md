@@ -1,5 +1,20 @@
 # React + TypeScript + Vite
 
+## Contact form setup
+
+The Contact page sends enquiries through Formspree. Create a form in Formspree and
+use its endpoint URL as `VITE_FORMSPREE_ENDPOINT`.
+
+- For local development, create `.env.local` and set
+  `VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id`.
+- For GitHub Pages, add a repository Actions variable named
+  `VITE_FORMSPREE_ENDPOINT` with the endpoint URL. The deployment workflow passes
+  this variable to the Vite build.
+
+The endpoint is included in the public client bundle, so only use the Formspree
+form endpoint here, never a private API key. The form remains disabled until the
+endpoint is configured.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
