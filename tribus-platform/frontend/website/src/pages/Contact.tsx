@@ -4,7 +4,6 @@ import {
     CircleAlert,
     Mail,
     Send,
-    ShieldCheck,
 } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
@@ -273,19 +272,6 @@ export default function Contact() {
                                             </div>
                                         </div>
                                     </fieldset>
-
-                                    <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                                        <ShieldCheck
-                                            size={18}
-                                            className="mt-0.5 shrink-0 text-slate-500"
-                                        />
-                                        <p className="text-xs leading-5 text-slate-500">
-                                            Your details will be processed by Formspree
-                                            and shared with Tribus TSG so the team can
-                                            respond. Please don’t include passwords or
-                                            sensitive security information.
-                                        </p>
-                                    </div>
 
                                     {submissionStatus === 'success' && (
                                         <p
