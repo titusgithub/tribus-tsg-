@@ -14,7 +14,8 @@ import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
 
 const whyTribusPoints = [
-    'Security guarding, systems integration and maintenance',
+    'Security guarding and on-site personnel',
+    'Security systems integration and maintenance',
     'Networking, ICT infrastructure and technical support',
     'IT and security consulting and assessments',
     'Specialist safety and preparedness training',
@@ -23,7 +24,8 @@ const whyTribusPoints = [
 ]
 
 const portfolioHighlights = [
-    'Security guards, CCTV & access control',
+    'Security guarding',
+    'CCTV & access control',
     'Networks & ICT infrastructure',
     'Consultancy & assessments',
     'Specialist training',

@@ -6,11 +6,13 @@ import {
     Lightbulb,
     Network,
     ShieldCheck,
+    UserRound,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const capabilities = [
-    { icon: ShieldCheck, label: 'Security guarding & systems' },
+    { icon: UserRound, label: 'Security guarding' },
+    { icon: ShieldCheck, label: 'Security systems' },
     { icon: Network, label: 'Networking & ICT' },
     { icon: Lightbulb, label: 'Consultancy & assessments' },
     { icon: GraduationCap, label: 'Training & preparedness' },

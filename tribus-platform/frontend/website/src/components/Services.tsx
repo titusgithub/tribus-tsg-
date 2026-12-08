@@ -13,7 +13,7 @@ export default function Services() {
                             The Tribus TSG portfolio
                         </p>
                         <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-                            One portfolio. Six service areas.
+                            One portfolio. Seven service areas.
                         </h2>
                         <p className="mt-4 text-sm leading-7 text-slate-600">
                             Explore the full range, from security guards and

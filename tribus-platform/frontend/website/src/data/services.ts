@@ -5,6 +5,7 @@ import {
     Palette,
     Server,
     ShieldCheck,
+    UserRound,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -28,14 +29,13 @@ export const services: Service[] = [
     {
         slug: 'security-systems',
         number: '01',
-        title: 'Security Systems & Guarding',
-        subtitle: 'Security guards / CCTV / access control / alarms',
+        title: 'Security Systems',
+        subtitle: 'CCTV / access control / alarms',
         description:
-            'On-site security guards alongside surveillance, alarm and access-control solutions to help organisations protect people and manage facilities.',
+            'Surveillance, alarm and access-control solutions to help organisations monitor facilities and manage entry.',
         benefit:
-            'A coordinated security setup combines a visible on-site presence with monitoring, controlled access and ongoing system operation.',
+            'A coordinated security setup can support visibility, controlled access and ongoing system operation.',
         details: [
-            'Manned guarding and on-site security personnel',
             'CCTV surveillance systems',
             'Intruder alarm systems',
             'Access control systems',
@@ -46,8 +46,25 @@ export const services: Service[] = [
         icon: ShieldCheck,
     },
     {
-        slug: 'network-infrastructure',
+        slug: 'security-guarding',
         number: '02',
+        title: 'Security Guarding',
+        subtitle: 'Manned guarding / on-site personnel',
+        description:
+            'On-site security personnel provide a visible presence to support the safety and security of people and facilities.',
+        benefit:
+            'Security guards can support day-to-day security operations at organisational sites.',
+        details: [
+            'Manned guarding and on-site security personnel',
+            'On-site security presence for facilities',
+        ],
+        image: imagePath('security-systems.jpg'),
+        imageAlt: 'Tribus security technician installing a CCTV camera',
+        icon: UserRound,
+    },
+    {
+        slug: 'network-infrastructure',
+        number: '03',
         title: 'Networking & Structured Cabling',
         subtitle: 'Enterprise networks / connectivity',
         description:
@@ -66,7 +83,7 @@ export const services: Service[] = [
     },
     {
         slug: 'ict-infrastructure-support',
-        number: '03',
+        number: '04',
         title: 'ICT Infrastructure & Technical Support',
         subtitle: 'Infrastructure / integration / support',
         description:
@@ -85,7 +102,7 @@ export const services: Service[] = [
     },
     {
         slug: 'it-consulting',
-        number: '04',
+        number: '05',
         title: 'IT Consulting & Technology Solutions',
         subtitle: 'Consultancy / tailored solutions',
         description:
@@ -105,7 +122,7 @@ export const services: Service[] = [
     },
     {
         slug: 'edtech-training',
-        number: '05',
+        number: '06',
         title: 'EdTech & Specialist Training',
         subtitle: 'Learning / safety / preparedness',
         description:
@@ -125,7 +142,7 @@ export const services: Service[] = [
     },
     {
         slug: 'branding-manufacturing',
-        number: '06',
+        number: '07',
         title: 'Branding & Manufacturing',
         subtitle: 'Branding / creative / specialist gear',
         description:

@@ -20,7 +20,7 @@ export default function ServicesPage() {
                     description="Explore the services Tribus TSG provides across on-site security guarding, security systems, network and ICT infrastructure, consulting, specialist training and branding."
                     image={`${import.meta.env.BASE_URL}images/network-infrastructure.jpg`}
                     imageAlt="Structured cabling patch panel with network cables"
-                    imageLabel="Practical capability across six service areas"
+                    imageLabel="Practical capability across seven service areas"
                 >
                     <a
                         href="#service-list"
