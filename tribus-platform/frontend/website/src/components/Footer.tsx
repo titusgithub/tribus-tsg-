@@ -6,6 +6,7 @@ const exploreLinks = [
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/services' },
     { label: 'Our approach', href: '/#approach' },
+    { label: 'Partners', href: '/#partners' },
     { label: 'Contact', href: '/contact' },
 ]
 

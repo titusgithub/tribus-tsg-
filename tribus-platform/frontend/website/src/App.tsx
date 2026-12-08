@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Partners from './components/Partners'
 import Services from './components/Services'
 import Footer from './components/Footer'
 import PageMeta from './components/PageMeta'
@@ -217,6 +218,8 @@ function Home() {
                         </ol>
                     </div>
                 </section>
+
+                <Partners />
 
                 <section className="bg-[#f3f5f8] px-5 py-16 lg:py-20">
                     <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-3xl bg-brand-navy p-7 text-white shadow-xl shadow-brand-navy/10 md:flex-row md:items-center md:justify-between md:p-12">
