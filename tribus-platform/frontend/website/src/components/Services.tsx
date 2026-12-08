@@ -16,9 +16,10 @@ export default function Services() {
                             One portfolio. Six service areas.
                         </h2>
                         <p className="mt-4 text-sm leading-7 text-slate-600">
-                            Explore the full range, from security systems and ICT
-                            infrastructure to consultancy, specialist training,
-                            branding and manufacturing.
+                            Explore the full range, from security guards and
+                            integrated security systems to ICT infrastructure,
+                            consultancy, specialist training, branding and
+                            manufacturing.
                         </p>
                     </div>
                     <Link

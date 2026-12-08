@@ -13,33 +13,8 @@ import Contact from './pages/Contact'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
 
-const approachSteps = [
-    {
-        number: '01',
-        title: 'Understand',
-        description: 'Clarify the organisation’s requirements and priorities.',
-    },
-    {
-        number: '02',
-        title: 'Plan',
-        description: 'Shape a suitable system, service, training or product.',
-    },
-    {
-        number: '03',
-        title: 'Deliver',
-        description:
-            'Implement technology, provide training, or develop branded products.',
-    },
-    {
-        number: '04',
-        title: 'Support',
-        description:
-            'Provide maintenance, technical support or follow-up suited to the service.',
-    },
-]
-
 const whyTribusPoints = [
-    'Security systems, integration and maintenance',
+    'Security guarding, systems integration and maintenance',
     'Networking, ICT infrastructure and technical support',
     'IT and security consulting and assessments',
     'Specialist safety and preparedness training',
@@ -48,7 +23,7 @@ const whyTribusPoints = [
 ]
 
 const portfolioHighlights = [
-    'CCTV & access control',
+    'Security guards, CCTV & access control',
     'Networks & ICT infrastructure',
     'Consultancy & assessments',
     'Specialist training',
@@ -61,7 +36,7 @@ function Home() {
         <>
             <PageMeta
                 title="Tribus TSG | Security, ICT, Training & Manufacturing"
-                description="Explore Tribus TSG security systems, networking and ICT support, consulting, specialist training, branding and manufacturing services."
+                description="Explore Tribus TSG security guards and systems, networking and ICT support, consulting, specialist training, branding and manufacturing services."
                 path="/"
             />
             <main id="main-content">
@@ -180,42 +155,6 @@ function Home() {
                                 </li>
                             ))}
                         </ul>
-                    </div>
-                </section>
-
-                <section id="approach" className="bg-[#f3f5f8] py-20 lg:py-28">
-                    <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                        <div className="mb-10 max-w-2xl">
-                            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
-                                Our approach
-                            </p>
-                            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-                                From first discussion to delivery and support.
-                            </h2>
-                            <p className="mt-4 text-sm leading-7 text-slate-600">
-                                Depending on the need, work can connect assessment and
-                                planning with implementation, learning, production and
-                                ongoing support.
-                            </p>
-                        </div>
-                        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                            {approachSteps.map((step) => (
-                                <li
-                                    key={step.number}
-                                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                                >
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-xs font-bold tracking-[0.16em] text-amber-700">
-                                        {step.number}
-                                    </span>
-                                    <h3 className="mt-4 font-heading text-lg font-bold text-slate-950">
-                                        {step.title}
-                                    </h3>
-                                    <p className="mt-2 text-sm leading-6 text-slate-600">
-                                        {step.description}
-                                    </p>
-                                </li>
-                            ))}
-                        </ol>
                     </div>
                 </section>
 

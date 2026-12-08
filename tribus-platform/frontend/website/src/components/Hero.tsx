@@ -10,7 +10,7 @@ import {
 import { Link } from 'react-router-dom'
 
 const capabilities = [
-    { icon: ShieldCheck, label: 'Security systems' },
+    { icon: ShieldCheck, label: 'Security guarding & systems' },
     { icon: Network, label: 'Networking & ICT' },
     { icon: Lightbulb, label: 'Consultancy & assessments' },
     { icon: GraduationCap, label: 'Training & preparedness' },
@@ -39,7 +39,7 @@ export default function Hero() {
                 <div className="max-w-3xl">
                     <p className="mb-7 inline-flex items-center gap-3 rounded-full border border-brand-gold/35 bg-white/[0.06] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold backdrop-blur">
                         <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
-                        Security / ICT / training / manufacturing
+                        Security guarding / systems / ICT / training / manufacturing
                     </p>
                     <h1 className="font-heading text-[42px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-[68px]">
                         Security. Technology.
@@ -48,9 +48,10 @@ export default function Hero() {
                         </span>
                     </h1>
                     <p className="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-                        From security systems and ICT infrastructure to consultancy,
-                        specialist training, branding and manufacturing, Tribus TSG
-                        brings practical services together for organisational needs.
+                        From on-site security guards and integrated security systems
+                        to ICT infrastructure, consultancy, specialist training,
+                        branding and manufacturing, Tribus TSG brings practical
+                        services together for organisational needs.
                     </p>
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                         <Link

@@ -89,11 +89,12 @@ export default function About() {
                         </div>
                         <div className="space-y-5 text-sm leading-7 text-slate-600">
                             <p>
-                                Tribus TSG’s published portfolio extends from physical
-                                security systems and security assessments to ICT
-                                infrastructure, networks, technical support and
-                                consultancy. It also includes specialist safety and
-                                security training, branding and creative services.
+                                Tribus TSG’s portfolio includes on-site security
+                                guards, physical security systems and security
+                                assessments, as well as ICT infrastructure, networks,
+                                technical support and consultancy. It also includes
+                                specialist safety and security training, branding and
+                                creative services.
                             </p>
                             <p>
                                 The company profile describes work across assessment,

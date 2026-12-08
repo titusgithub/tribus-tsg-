@@ -28,13 +28,14 @@ export const services: Service[] = [
     {
         slug: 'security-systems',
         number: '01',
-        title: 'Security Systems',
-        subtitle: 'CCTV / access control / alarms',
+        title: 'Security Systems & Guarding',
+        subtitle: 'Security guards / CCTV / access control / alarms',
         description:
-            'Surveillance, alarm and access-control solutions to help organisations monitor facilities and manage entry.',
+            'On-site security guards alongside surveillance, alarm and access-control solutions to help organisations protect people and manage facilities.',
         benefit:
-            'A coordinated security setup can support visibility, controlled access and ongoing system operation.',
+            'A coordinated security setup combines a visible on-site presence with monitoring, controlled access and ongoing system operation.',
         details: [
+            'Manned guarding and on-site security personnel',
             'CCTV surveillance systems',
             'Intruder alarm systems',
             'Access control systems',
