@@ -6,7 +6,6 @@ const links = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/services' },
-    { label: 'Approach', href: '/#approach' },
     { label: 'Contact', href: '/contact' },
 ]
 
@@ -60,8 +59,7 @@ export default function Navbar() {
                 >
                     {links.map((link) => {
                         const destination = link.href.split('#')[0]
-                        const active = location.pathname === destination &&
-                            (link.href !== '/#approach' || location.hash === '#approach')
+                        const active = location.pathname === destination
 
                         return (
                             <Link
