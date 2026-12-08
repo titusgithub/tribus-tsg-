@@ -37,6 +37,24 @@ const approachSteps = [
     },
 ]
 
+const whyTribusPoints = [
+    'Security systems, integration and maintenance',
+    'Networking, ICT infrastructure and technical support',
+    'IT and security consulting and assessments',
+    'Specialist safety and preparedness training',
+    'Branding, signage and promotional materials',
+    'Manufacturing of specialist gear and products',
+]
+
+const portfolioHighlights = [
+    'CCTV & access control',
+    'Networks & ICT infrastructure',
+    'Consultancy & assessments',
+    'Specialist training',
+    'Branding & signage',
+    'Manufacturing & specialist gear',
+]
+
 function Home() {
     return (
         <>
@@ -122,14 +140,7 @@ function Home() {
                         </div>
 
                         <ul className="divide-y divide-slate-200 border-y border-slate-200">
-                            {[
-                                'Security systems, integration and maintenance',
-                                'Networking, ICT infrastructure and technical support',
-                                'IT and security consulting and assessments',
-                                'Specialist safety and preparedness training',
-                                'Branding, signage and promotional materials',
-                                'Manufacturing of specialist gear and products',
-                            ].map((item) => (
+                            {whyTribusPoints.map((item) => (
                                 <li
                                     key={item}
                                     className="flex items-start gap-4 py-5 text-sm leading-6 text-slate-700"
@@ -156,14 +167,7 @@ function Home() {
                             </h2>
                         </div>
                         <ul className="mt-9 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
-                            {[
-                                'CCTV & access control',
-                                'Networks & ICT infrastructure',
-                                'Consultancy & assessments',
-                                'Specialist training',
-                                'Branding & signage',
-                                'Manufacturing & specialist gear',
-                            ].map((item) => (
+                            {portfolioHighlights.map((item) => (
                                 <li
                                     key={item}
                                     className="bg-brand-navy px-5 py-5 text-sm font-semibold text-slate-200"
