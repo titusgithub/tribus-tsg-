@@ -1,17 +1,18 @@
-import { Building2, Handshake } from 'lucide-react'
+import centumLogo from '../assets/partners/centum-logo.png'
+import hacoLogo from '../assets/partners/haco-logo.webp'
 
 const partners = [
     {
         name: 'Haco Industries',
         relationship: 'Partner',
         description: 'Partner organisation',
-        icon: Handshake,
+        logo: hacoLogo,
     },
     {
         name: 'Centum Group',
         relationship: 'Group affiliation',
         description: 'Member of Centum Group',
-        icon: Building2,
+        logo: centumLogo,
     },
 ]
 
@@ -35,12 +36,18 @@ export default function Partners() {
                 </div>
 
                 <ul className="grid gap-4 md:grid-cols-2">
-                    {partners.map(({ name, relationship, description, icon: Icon }) => (
+                    {partners.map(({ name, relationship, description, logo }) => (
                         <li key={name}>
-                            <article className="flex h-full items-center gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:bg-white hover:shadow-lg sm:p-7">
-                                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-navy text-brand-gold">
-                                    <Icon size={23} />
-                                </span>
+                            <article className="flex h-full flex-col items-center gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:bg-white hover:shadow-lg sm:flex-row sm:p-7 sm:text-left">
+                                <div className="flex h-20 w-40 shrink-0 items-center justify-center rounded-xl bg-white p-3 sm:h-24 sm:w-44">
+                                    <img
+                                        src={logo}
+                                        alt={`${name} logo`}
+                                        className="max-h-full max-w-full object-contain"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </div>
                                 <div>
                                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700">
                                         {relationship}
