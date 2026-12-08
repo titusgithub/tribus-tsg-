@@ -48,6 +48,7 @@ export default function PageHero({
                         <img
                             src={image}
                             alt={imageAlt}
+                            fetchPriority="high"
                             decoding="async"
                             className="aspect-[4/3] w-full object-cover"
                         />
