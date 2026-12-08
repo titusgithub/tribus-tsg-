@@ -36,7 +36,7 @@ jobs:
       - name: Build website
         working-directory: tribus-platform/frontend/website
         env:
-          VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT }}
+          VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xaqpweed' }}
         run: npm run build
 
       - name: Add GitHub Pages SPA fallback
