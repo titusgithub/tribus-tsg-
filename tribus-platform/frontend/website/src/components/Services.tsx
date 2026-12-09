@@ -5,7 +5,7 @@ import ServiceCard from './ServiceCard'
 
 export default function Services() {
     return (
-        <section id="services" className="bg-[#f3f5f8] py-20 lg:py-28">
+        <section id="services" className="bg-brand-light py-20 lg:py-28">
             <div className="mx-auto max-w-7xl px-5 lg:px-8">
                 <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                     <div className="max-w-2xl">

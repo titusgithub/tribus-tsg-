@@ -118,7 +118,7 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="bg-[#f3f5f8] px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-24">
+                <section className="bg-brand-light px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-24">
                     <div className="mx-auto max-w-7xl">
                         <div className="mb-8 max-w-2xl sm:mb-10">
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
@@ -191,7 +191,7 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="bg-[#f3f5f8] px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-20">
+                <section className="bg-brand-light px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-20">
                     <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 md:flex-row md:items-center md:justify-between md:p-10">
                         <div>
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">

@@ -12,7 +12,7 @@ const exploreLinks = [
 export default function Footer() {
     return (
         <footer className="relative overflow-hidden bg-[#08111f] text-white">
-            <div className="pointer-events-none absolute -right-36 -top-40 h-80 w-80 rounded-full border border-white/[0.06]" />
+            <div className="pointer-events-none absolute -right-36 -top-40 h-80 w-80 rounded-full border border-white/6" />
             <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-14">
                 <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.9fr]">
                     <div>

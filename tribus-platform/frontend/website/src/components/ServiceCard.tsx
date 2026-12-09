@@ -16,7 +16,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
                 className="block h-full"
                 aria-label={`Learn more about ${service.title}`}
             >
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
+                <div className="relative aspect-16/10 overflow-hidden bg-slate-200">
                     <img
                         src={service.image}
                         alt={service.imageAlt}
@@ -24,14 +24,14 @@ export default function ServiceCard({ service }: ServiceCardProps) {
                         decoding="async"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-slate-950/65 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/35 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md">
                         <Icon size={16} className="text-amber-300" />
                         {service.subtitle}
                     </span>
                 </div>
 
-                <div className="flex min-h-[245px] flex-col p-6 sm:p-7">
+                <div className="flex min-h-61.25 flex-col p-6 sm:p-7">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700">
                         {service.number} / Tribus TSG
                     </p>

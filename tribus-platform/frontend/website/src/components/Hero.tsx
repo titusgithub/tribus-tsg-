@@ -23,7 +23,7 @@ export default function Hero() {
     return (
         <section
             id="home"
-            className="relative isolate min-h-[700px] overflow-hidden bg-brand-navy text-white lg:min-h-[760px]"
+            className="relative isolate min-h-175 overflow-hidden bg-brand-navy text-white lg:min-h-190"
         >
             <img
                 src={`${import.meta.env.BASE_URL}images/security-systems.jpg`}
@@ -33,13 +33,13 @@ export default function Hero() {
                 decoding="async"
                 className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy via-brand-navy/85 to-brand-navy/30" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-transparent to-brand-navy/20" />
-            <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:72px_72px]" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-navy via-brand-navy/85 to-brand-navy/30" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-brand-navy via-transparent to-brand-navy/20" />
+            <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06] bg-[linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] bg-size-[72px_72px]" />
 
-            <div className="mx-auto grid min-h-[700px] max-w-7xl items-center gap-12 px-5 pb-16 pt-32 lg:min-h-[760px] lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
+            <div className="mx-auto grid min-h-175 max-w-7xl items-center gap-12 px-5 pb-16 pt-32 lg:min-h-190 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
                 <div className="max-w-3xl">
-                    <p className="mb-7 inline-flex items-center gap-3 rounded-full border border-brand-gold/35 bg-white/[0.06] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold backdrop-blur">
+                    <p className="mb-7 inline-flex items-center gap-3 rounded-full border border-brand-gold/35 bg-white/6 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold backdrop-blur">
                         <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
                         Security guarding / systems / ICT / training / manufacturing
                     </p>
@@ -68,7 +68,7 @@ export default function Hero() {
                         </Link>
                         <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/35 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-brand-gold hover:bg-white/10"
+                            className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/35 bg-white/4 px-6 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-brand-gold hover:bg-white/10"
                         >
                             Discuss a project
                             <ArrowUpRight size={16} />

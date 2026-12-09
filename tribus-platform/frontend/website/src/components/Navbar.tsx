@@ -29,7 +29,7 @@ export default function Navbar() {
 
     return (
         <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0b1424]/90 text-white shadow-[0_8px_30px_rgba(2,8,23,0.12)] backdrop-blur-2xl">
-            <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 lg:px-8">
+            <div className="mx-auto flex h-19.5 max-w-7xl items-center justify-between px-5 lg:px-8">
                 <Link
                     to="/"
                     onClick={() => setMenuOpen(false)}

@@ -20,7 +20,7 @@ export default function ServiceDetail() {
                 />
                 <main
                     id="main-content"
-                    className="flex min-h-[65vh] flex-col items-center justify-center bg-[#f3f5f8] px-5 pt-24 text-center"
+                    className="flex min-h-[65vh] flex-col items-center justify-center bg-brand-light px-5 pt-24 text-center"
                 >
                     <h1 className="font-heading text-4xl font-bold text-brand-navy">
                         Service not found
@@ -120,7 +120,7 @@ export default function ServiceDetail() {
                     </div>
                 </section>
 
-                <section className="bg-[#f3f5f8] px-5 py-16 lg:px-8 lg:py-20">
+                <section className="bg-brand-light px-5 py-16 lg:px-8 lg:py-20">
                     <div className="mx-auto max-w-7xl">
                         <div className="mb-9 flex items-end justify-between gap-5">
                             <div>

@@ -151,7 +151,7 @@ function Home() {
                             {portfolioHighlights.map((item) => (
                                 <li
                                     key={item}
-                                    className="rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-slate-200"
+                                    className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200"
                                 >
                                     {item}
                                 </li>
@@ -162,7 +162,7 @@ function Home() {
 
                 <Partners />
 
-                <section className="bg-[#f3f5f8] px-5 py-16 lg:py-20">
+                <section className="bg-brand-light px-5 py-16 lg:py-20">
                     <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-3xl bg-brand-navy p-7 text-white shadow-xl shadow-brand-navy/10 md:flex-row md:items-center md:justify-between md:p-12">
                         <div className="max-w-2xl">
                             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
@@ -232,7 +232,7 @@ export default function App() {
         <BrowserRouter basename={import.meta.env.BASE_URL}>
             <a
                 href="#main-content"
-                className="sr-only z-[60] bg-brand-gold px-4 py-3 font-bold text-brand-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+                className="sr-only z-60 bg-brand-gold px-4 py-3 font-bold text-brand-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
             >
                 Skip to content
             </a>
