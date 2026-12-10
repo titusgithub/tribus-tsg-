@@ -1,13 +1,5 @@
-
 import { useState } from 'react'
-import {
-    ArrowDown,
-    ArrowRight,
-    ArrowUpRight,
-    Camera,
-    Images,
-    MoveUpRight,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Camera, Images } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import { services } from '../data/services'
@@ -58,355 +50,262 @@ const galleryEntries = services.flatMap((service) =>
           ],
 )
 
-const styles = `
-.tribus-gallery {
-    --gallery-navy: #101c32;
-    --gallery-gold: #d9a441;
-    background: #f8f9fb;
-    overflow: hidden;
-}
-
-.tribus-gallery .gallery-hero {
-    background: var(--gallery-navy);
-    position: relative;
-    isolation: isolate;
-}
-
-.tribus-gallery .hero-image {
-    animation: galleryHeroReveal 1.4s ease both;
-}
-
-.tribus-gallery .hero-image img {
-    animation: galleryImageDrift 14s ease-in-out infinite alternate;
-}
-
-.tribus-gallery .gallery-card {
-    opacity: 0;
-    animation: galleryCardReveal .8s cubic-bezier(.2,.7,.2,1) forwards;
-    animation-delay: var(--card-delay, 0ms);
-}
-
-.tribus-gallery .gallery-card img {
-    transition: transform 1s cubic-bezier(.2,.7,.2,1);
-}
-
-.tribus-gallery .gallery-card:hover img {
-    transform: scale(1.09);
-}
-
-.tribus-gallery .gallery-card .card-overlay {
-    transition: opacity .5s ease;
-}
-
-.tribus-gallery .gallery-card:hover .card-overlay {
-    opacity: .95;
-}
-
-.tribus-gallery .gallery-card .card-arrow {
-    transition: transform .35s ease, background .35s ease;
-}
-
-.tribus-gallery .gallery-card:hover .card-arrow {
-    transform: translate(3px,-3px);
-    background: var(--gallery-gold);
-    color: var(--gallery-navy);
-}
-
-.tribus-gallery .gallery-number {
-    font-variant-numeric: tabular-nums;
-}
-
-.tribus-gallery .gallery-scroll {
-    animation: galleryBounce 2s ease-in-out infinite;
-}
-
-@keyframes galleryHeroReveal {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes galleryImageDrift {
-    from { transform: scale(1.02); }
-    to { transform: scale(1.12); }
-}
-
-@keyframes galleryCardReveal {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes galleryBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(7px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tribus-gallery *,
-    .tribus-gallery *::before,
-    .tribus-gallery *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-    .tribus-gallery .gallery-card {
-        opacity: 1;
-    }
-}
-`
+const galleryFilters = [
+    {
+        slug: 'all',
+        label: 'All work',
+        count: galleryEntries.length,
+    },
+    ...services.map((service) => ({
+        slug: service.slug,
+        label: service.title,
+        count: galleryEntries.filter(
+            (entry) => entry.service.slug === service.slug,
+        ).length,
+    })),
+]
 
 export default function Gallery() {
-    const [loadedImages, setLoadedImages] = useState<string[]>([])
+    const [activeFilter, setActiveFilter] = useState('all')
 
-    const totalImages = galleryEntries.length
-    const totalServices = services.length
+    const visibleEntries =
+        activeFilter === 'all'
+            ? galleryEntries
+            : galleryEntries.filter(
+                  (entry) => entry.service.slug === activeFilter,
+              )
 
     return (
         <>
             <PageMeta
                 title="Gallery | Tribus TSG"
-                description="Discover the work, people and capabilities behind Tribus TSG through our security, ICT, consulting, training and specialist services."
+                description="Discover the people, projects and capabilities behind Tribus TSG's security, ICT, consulting, training and specialist services."
                 path="/gallery"
             />
 
-            <style>{styles}</style>
-
-            <main className="tribus-gallery text-slate-900">
-
-                {/* CINEMATIC HERO */}
-
-                <section className="gallery-hero min-h-[650px] lg:min-h-[760px] text-white">
+            <main id="main-content" className="bg-white text-slate-900">
+                <section className="relative isolate overflow-hidden bg-brand-navy text-white">
                     <div className="absolute inset-0 -z-10">
-                        <div className="hero-image absolute inset-0">
-                            <img
-                                src={galleryImagePath(securityGuardingPhotos[0].filename)}
-                                alt="Tribus security operations"
-                                className="h-full w-full object-cover opacity-35"
-                                fetchPriority="high"
-                            />
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#101c32] via-[#101c32]/85 to-[#101c32]/35" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#101c32] via-transparent to-[#101c32]/20" />
+                        <img
+                            src={galleryImagePath(securityGuardingPhotos[0].filename)}
+                            alt=""
+                            aria-hidden="true"
+                            fetchPriority="high"
+                            className="h-full w-full object-cover opacity-25"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-r from-brand-navy via-brand-navy/90 to-brand-navy/55" />
+                        <div className="absolute inset-0 bg-linear-to-t from-brand-navy via-transparent to-brand-navy/30" />
                     </div>
 
-                    <div className="relative mx-auto flex min-h-[650px] max-w-[1600px] flex-col justify-between px-6 pb-12 pt-24 sm:px-10 lg:min-h-[760px] lg:px-16 lg:pb-16 lg:pt-32">
-
-                        <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-brand-gold">
-                            <span className="h-px w-9 bg-brand-gold" />
-                            Tribus TSG / Visual portfolio
+                    <div className="mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-36">
+                        <div className="max-w-3xl">
+                            <p className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-brand-gold">
+                                <span className="h-px w-8 bg-brand-gold" />
+                                Tribus TSG / Gallery
+                            </p>
+                            <h1 className="mt-6 font-heading text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+                                People, expertise
+                                <span className="block text-brand-gold">
+                                    and impact.
+                                </span>
+                            </h1>
+                            <p className="mt-6 max-w-xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+                                A closer look at the people and capabilities
+                                behind our security, technology and specialist
+                                services.
+                            </p>
+                            <Link
+                                to="#gallery-collection"
+                                className="mt-8 inline-flex items-center gap-3 rounded-xl bg-brand-gold px-6 py-4 text-sm font-bold text-brand-navy transition hover:bg-amber-300"
+                            >
+                                Explore the gallery
+                                <ArrowRight size={17} />
+                            </Link>
                         </div>
 
-                        <div className="grid items-end gap-12 lg:grid-cols-[1fr_320px]">
-
-                            <div className="max-w-4xl">
-                                <p className="mb-6 text-xs font-semibold uppercase tracking-[0.25em] text-amber-300">
-                                    People. Expertise. Impact.
-                                </p>
-
-                                <h1 className="font-heading text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[88px]">
-                                    Our work.
-                                    <br />
-                                    <span className="text-brand-gold">
-                                        Our story.
+                        <figure className="relative mx-auto w-full max-w-xl">
+                            <div className="absolute -inset-2 rotate-2 rounded-3xl bg-brand-gold/20" />
+                            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-brand-slate shadow-2xl">
+                                <img
+                                    src={galleryImagePath(
+                                        securityGuardingPhotos[0].filename,
+                                    )}
+                                    alt={securityGuardingPhotos[0].imageAlt}
+                                    className="aspect-[4/3] w-full object-cover"
+                                    decoding="async"
+                                />
+                                <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-slate-950/85 to-transparent px-6 pb-5 pt-14">
+                                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
+                                        On-site security
                                     </span>
-                                </h1>
-
-                                <p className="mt-8 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
-                                    A visual journey through the people,
-                                    expertise and solutions that define
-                                    Tribus TSG. Discover what we do and
-                                    how we deliver.
-                                </p>
-
-                                <a
-                                    href="#gallery-collection"
-                                    className="mt-10 inline-flex items-center gap-4 rounded-lg bg-brand-gold px-7 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy transition hover:bg-amber-300"
-                                >
-                                    Explore our work
-                                    <ArrowRight size={17} />
-                                </a>
+                                </figcaption>
                             </div>
-
-                            <div className="hidden border-l border-white/20 pl-8 lg:block">
-                                <div className="mb-8">
-                                    <p className="text-4xl font-bold text-white">
-                                        {String(totalImages).padStart(2, '0')}
-                                    </p>
-                                    <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                                        Gallery photographs
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <p className="text-4xl font-bold text-white">
-                                        {String(totalServices).padStart(2, '0')}
-                                    </p>
-                                    <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                                        Service areas
-                                    </p>
+                            <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-white/15 bg-brand-navy p-5 shadow-xl sm:block">
+                                <div className="flex items-center gap-4">
+                                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gold/15 text-brand-gold">
+                                        <Images size={20} />
+                                    </span>
+                                    <span>
+                                        <span className="block font-heading text-2xl font-bold text-white">
+                                            {String(galleryEntries.length).padStart(
+                                                2,
+                                                '0',
+                                            )}
+                                        </span>
+                                        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                                            Gallery images
+                                        </span>
+                                    </span>
                                 </div>
                             </div>
-                        </div>
-
-                        <div className="flex items-center justify-between border-t border-white/15 pt-6">
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                                Scroll to discover
-                            </span>
-                            <ArrowDown className="gallery-scroll text-brand-gold" size={20} />
-                        </div>
+                        </figure>
                     </div>
                 </section>
-
-                {/* GALLERY INTRODUCTION */}
 
                 <section
                     id="gallery-collection"
-                    className="px-6 pb-12 pt-24 sm:px-10 lg:px-16 lg:pb-16 lg:pt-32"
+                    className="scroll-mt-24 bg-brand-light px-5 py-16 sm:px-8 lg:px-8 lg:py-24"
                 >
-                    <div className="mx-auto max-w-[1450px]">
-
-                        <div className="flex flex-col justify-between gap-8 border-b border-slate-200 pb-10 md:flex-row md:items-end">
-
+                    <div className="mx-auto max-w-7xl">
+                        <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-end">
                             <div>
-                                <div className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.25em] text-amber-700">
-                                    <Images size={16} />
-                                    The collection
-                                </div>
-
-                                <h2 className="font-heading text-3xl font-bold tracking-tight text-[#101c32] sm:text-5xl">
-                                    A closer look at
-                                    <br />
-                                    <span className="text-slate-400">
-                                        what we deliver.
-                                    </span>
+                                <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
+                                    <Camera size={15} />
+                                    Explore our work
+                                </p>
+                                <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                                    Our service portfolio
                                 </h2>
                             </div>
-
-                            <p className="max-w-md text-sm leading-7 text-slate-500">
-                                From professional security operations to
-                                technology and specialist solutions,
-                                explore the different capabilities that
-                                make up the Tribus portfolio.
+                            <p className="max-w-lg text-sm leading-7 text-slate-600">
+                                Browse by service to see the people and
+                                capabilities behind each area of our work.
                             </p>
                         </div>
 
-                        {/* IMAGE GRID */}
-
-                        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-                            {galleryEntries.map(({ service, image, imageAlt }, index) => {
-                                const Icon = service.icon
-                                const imageLoaded = loadedImages.includes(image)
+                        <div
+                            role="group"
+                            className="mt-8 flex gap-2 overflow-x-auto pb-3"
+                            aria-label="Filter gallery by service"
+                        >
+                            {galleryFilters.map((filter) => {
+                                const isActive = activeFilter === filter.slug
 
                                 return (
-                                    <Link
-                                        key={`${service.slug}-${image}`}
-                                        to={`/services/${service.slug}`}
-                                        aria-label={`Explore ${service.title}`}
-                                        className="gallery-card group relative isolate aspect-[4/3] overflow-hidden rounded-xl bg-[#101c32] shadow-sm"
-                                        style={{
-                                            '--card-delay': `${Math.min(index * 75, 750)}ms`,
-                                        } as React.CSSProperties}
+                                    <button
+                                        key={filter.slug}
+                                        type="button"
+                                        aria-pressed={isActive}
+                                        onClick={() =>
+                                            setActiveFilter(filter.slug)
+                                        }
+                                        className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-semibold transition ${
+                                            isActive
+                                                ? 'border-brand-navy bg-brand-navy text-white'
+                                                : 'border-slate-200 bg-white text-slate-600 hover:border-amber-500 hover:text-brand-navy'
+                                        }`}
                                     >
-                                        <img
-                                            src={image}
-                                            alt={imageAlt}
-                                            loading={index < 3 ? 'eager' : 'lazy'}
-                                            decoding="async"
-                                            onLoad={() => {
-                                                setLoadedImages((previous) =>
-                                                    previous.includes(image)
-                                                        ? previous
-                                                        : [...previous, image],
-                                                )
-                                            }}
-                                            className={`absolute inset-0 h-full w-full object-cover ${
-                                                imageLoaded ? 'opacity-100' : 'opacity-0'
-                                            } transition-opacity duration-700`}
-                                        />
-
-                                        <div className="card-overlay absolute inset-0 bg-gradient-to-t from-[#101c32] via-[#101c32]/20 to-transparent opacity-80" />
-
-                                        <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
-                                            {String(index + 1).padStart(2, '0')}
-                                            <span className="h-1 w-1 rounded-full bg-brand-gold" />
-                                            {service.subtitle}
-                                        </div>
-
-                                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-7">
-
-                                            <div>
-                                                <div className="mb-3 flex items-center gap-2 text-amber-300">
-                                                    <Icon size={17} />
-                                                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                                                        Tribus TSG
-                                                    </span>
-                                                </div>
-
-                                                <h3 className="font-heading text-xl font-bold leading-tight text-white sm:text-2xl">
-                                                    {service.title}
-                                                </h3>
-
-                                                <span className="mt-3 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/75">
-                                                    Explore service
-                                                    <ArrowUpRight size={14} />
-                                                </span>
-                                            </div>
-
-                                            <span className="card-arrow flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 text-white">
-                                                <MoveUpRight size={18} />
-                                            </span>
-                                        </div>
-                                    </Link>
+                                        {filter.label}
+                                        <span
+                                            className={`rounded-full px-2 py-0.5 text-[10px] ${
+                                                isActive
+                                                    ? 'bg-white/15 text-white'
+                                                    : 'bg-slate-100 text-slate-500'
+                                            }`}
+                                        >
+                                            {filter.count}
+                                        </span>
+                                    </button>
                                 )
                             })}
                         </div>
-                    </div>
-                </section>
 
-                {/* BOTTOM CTA */}
+                        <p
+                            className="mt-4 text-xs text-slate-500"
+                            aria-live="polite"
+                        >
+                            Showing {visibleEntries.length}{' '}
+                            {visibleEntries.length === 1 ? 'image' : 'images'}
+                        </p>
 
-                <section className="px-6 pb-20 pt-12 sm:px-10 lg:px-16 lg:pb-28">
-                    <div className="mx-auto max-w-[1450px] overflow-hidden rounded-2xl bg-[#101c32] px-8 py-12 text-white sm:px-14 sm:py-16">
+                        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            {visibleEntries.map(
+                                ({ service, image, imageAlt }, index) => {
+                                    const Icon = service.icon
 
-                        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+                                    return (
+                                        <Link
+                                            key={`${service.slug}-${image}`}
+                                            to={`/services/${service.slug}`}
+                                            aria-label={`Learn more about ${service.title}`}
+                                            className="group relative isolate aspect-[4/3] overflow-hidden rounded-2xl bg-brand-navy shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(16,28,50,0.18)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
+                                        >
+                                            <img
+                                                src={image}
+                                                alt={imageAlt}
+                                                loading={
+                                                    index < 3 ? 'eager' : 'lazy'
+                                                }
+                                                decoding="async"
+                                                className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                                            />
+                                            <div className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950/90 via-slate-950/15 to-transparent transition group-hover:from-slate-950/75" />
 
-                            <div>
-                                <div className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-gold">
-                                    <Camera size={16} />
-                                    Beyond the gallery
-                                </div>
+                                            <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-5">
+                                                <span className="rounded-full border border-white/20 bg-slate-950/35 px-3 py-2 text-[10px] font-semibold leading-4 text-white backdrop-blur-md">
+                                                    {service.subtitle}
+                                                </span>
+                                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-slate-950/25 text-white backdrop-blur-md transition group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy">
+                                                    <ArrowUpRight size={17} />
+                                                </span>
+                                            </div>
 
-                                <h2 className="max-w-2xl font-heading text-3xl font-bold leading-tight sm:text-5xl">
-                                    Let's build something
-                                    <span className="text-brand-gold"> meaningful.</span>
-                                </h2>
-
-                                <p className="mt-5 max-w-lg text-sm leading-7 text-slate-300">
-                                    Discover how Tribus TSG can support
-                                    your organisation with reliable,
-                                    professional and innovative solutions.
-                                </p>
-                            </div>
-
-                            <Link
-                                to="/contact"
-                                className="inline-flex items-center justify-center gap-4 rounded-lg bg-brand-gold px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#101c32] transition hover:bg-amber-300"
-                            >
-                                Talk to our team
-                                <ArrowUpRight size={17} />
-                            </Link>
+                                            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                                                <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-amber-300">
+                                                    <Icon size={16} />
+                                                    {service.number} / Tribus TSG
+                                                </span>
+                                                <h3 className="font-heading text-xl font-bold leading-tight text-white sm:text-2xl">
+                                                    {service.title}
+                                                </h3>
+                                                <span className="mt-3 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-white/75 transition group-hover:text-white">
+                                                    Explore service
+                                                    <ArrowRight size={14} />
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    )
+                                },
+                            )}
                         </div>
                     </div>
                 </section>
 
+                <section className="bg-white px-5 py-16 sm:px-8 lg:px-8 lg:py-20">
+                    <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl bg-brand-navy p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
+                        <div className="max-w-2xl">
+                            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold">
+                                <Camera size={15} />
+                                Start a conversation
+                            </p>
+                            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight sm:text-4xl">
+                                Have a project in mind?
+                            </h2>
+                            <p className="mt-4 text-sm leading-7 text-slate-300">
+                                Tell us what you need and our team can help
+                                identify the right service for your
+                                organisation.
+                            </p>
+                        </div>
+                        <Link
+                            to="/contact"
+                            className="inline-flex w-fit shrink-0 items-center gap-3 rounded-xl bg-brand-gold px-6 py-4 text-sm font-bold text-brand-navy transition hover:bg-amber-300"
+                        >
+                            Talk to our team
+                            <ArrowUpRight size={17} />
+                        </Link>
+                    </div>
+                </section>
             </main>
         </>
     )
