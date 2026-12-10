@@ -4,6 +4,52 @@ import PageHero from '../components/PageHero'
 import PageMeta from '../components/PageMeta'
 import { services } from '../data/services'
 
+const galleryImagePath = (filename: string) =>
+    `${import.meta.env.BASE_URL}images/gallary/Security%20Guarding/${filename}`
+
+const securityGuardingPhotos = [
+    {
+        filename: 'IMG_1917.JPG',
+        imageAlt: 'Two security officers standing inside a shopping centre',
+    },
+    {
+        filename: 'IMG_1946.JPG',
+        imageAlt: 'A security officer on duty at a shopping centre entrance',
+    },
+    {
+        filename: 'IMG_1959.JPG',
+        imageAlt: 'A security officer assisting with X-ray baggage screening',
+    },
+    {
+        filename: 'IMG_1970.JPG',
+        imageAlt: 'A security officer monitoring an X-ray baggage scanner',
+    },
+    {
+        filename: 'IMG_2014.JPG',
+        imageAlt: 'A security officer monitoring a desk while using a radio',
+    },
+    {
+        filename: 'IMG_2025.JPG',
+        imageAlt: 'A security officer on patrol at a pedestrian entrance',
+    },
+]
+
+const galleryEntries = services.flatMap((service) =>
+    service.slug === 'security-guarding'
+        ? securityGuardingPhotos.map((photo) => ({
+              service,
+              image: galleryImagePath(photo.filename),
+              imageAlt: photo.imageAlt,
+          }))
+        : [
+              {
+                  service,
+                  image: service.image,
+                  imageAlt: service.imageAlt,
+              },
+          ],
+)
+
 export default function Gallery() {
     return (
         <>
@@ -17,9 +63,9 @@ export default function Gallery() {
                     eyebrow="Our work"
                     title="A closer look at our services."
                     description="Explore the capabilities behind the Tribus TSG portfolio, from security systems and ICT infrastructure to training, branding and specialist gear."
-                    image={services[0].image}
-                    imageAlt={services[0].imageAlt}
-                    imageLabel="Explore all six service areas"
+                    image={galleryImagePath(securityGuardingPhotos[0].filename)}
+                    imageAlt={securityGuardingPhotos[0].imageAlt}
+                    imageLabel="A look at our on-site security team"
                 >
                     <a
                         href="#service-gallery"
@@ -49,26 +95,30 @@ export default function Gallery() {
                         </div>
 
                         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                            {services.map((service) => {
+                            {galleryEntries.map(({ service, image, imageAlt }, index) => {
                                 const Icon = service.icon
 
                                 return (
                                     <Link
-                                        key={service.slug}
+                                        key={`${service.slug}-${image}`}
                                         to={`/services/${service.slug}`}
                                         aria-label={`View ${service.title} services`}
                                         className="group relative isolate aspect-[4/3] overflow-hidden rounded-2xl bg-brand-navy shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(16,28,50,0.2)]"
                                     >
                                         <img
-                                            src={service.image}
-                                            alt={service.imageAlt}
+                                            src={image}
+                                            alt={imageAlt}
                                             loading="lazy"
                                             decoding="async"
                                             className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                                         />
                                         <div className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                                         <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-slate-950/35 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-white backdrop-blur-md">
-                                            {service.number} / 06
+                                            {String(index + 1).padStart(2, '0')} /{' '}
+                                            {String(galleryEntries.length).padStart(
+                                                2,
+                                                '0',
+                                            )}
                                         </span>
                                         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                                             <span className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300">
