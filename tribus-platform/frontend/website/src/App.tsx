@@ -10,6 +10,7 @@ import PageMeta from './components/PageMeta'
 
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Gallery from './pages/Gallery'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
 
@@ -241,6 +242,7 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/gallery" element={<Gallery />} />
                 <Route path="/services" element={<ServicesPage />} />
                 <Route
                     path="/services/security-governance"
