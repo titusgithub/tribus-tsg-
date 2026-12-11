@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import {
     ArrowUpRight,
-    CircleAlert,
     Mail,
     Send,
 } from 'lucide-react'
@@ -11,7 +10,7 @@ import PageHero from '../components/PageHero'
 import { socialLinks } from '../data/company'
 import { services } from '../data/services'
 
-const formEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() ?? ''
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/$/, '') ?? ''
 
 const fieldClassName =
     'mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20 disabled:cursor-not-allowed disabled:bg-slate-100'
@@ -29,18 +28,25 @@ export default function Contact() {
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
 
-        if (!formEndpoint) {
-            return
-        }
-
         const form = event.currentTarget
         setSubmissionStatus('submitting')
 
         try {
-            const response = await fetch(formEndpoint, {
+            const formData = new FormData(form)
+            const response = await fetch(`${apiBaseUrl}/api/public/enquiries`, {
                 method: 'POST',
-                headers: { Accept: 'application/json' },
-                body: new FormData(form),
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    service: formData.get('service'),
+                    message: formData.get('message'),
+                    website: formData.get('_gotcha'),
+                }),
             })
 
             if (!response.ok) {
@@ -55,8 +61,7 @@ export default function Contact() {
         }
     }
 
-    const isFormDisabled =
-        !formEndpoint || submissionStatus === 'submitting'
+    const isFormDisabled = submissionStatus === 'submitting'
 
     return (
         <>
@@ -107,22 +112,6 @@ export default function Contact() {
                             </header>
 
                             <div className="px-6 py-6 sm:px-8 sm:py-8">
-                                {!formEndpoint && (
-                                    <p
-                                        role="status"
-                                        className="mb-7 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-slate-700"
-                                    >
-                                        <CircleAlert
-                                            size={18}
-                                            className="mt-0.5 shrink-0 text-amber-700"
-                                        />
-                                        <span>
-                                            Online submissions are not available yet.
-                                            The enquiry form is being connected.
-                                        </span>
-                                    </p>
-                                )}
-
                                 <form
                                     className="space-y-7"
                                     onSubmit={handleSubmit}
@@ -302,9 +291,7 @@ export default function Contact() {
                                         >
                                             {submissionStatus === 'submitting'
                                                 ? 'Sending enquiry...'
-                                                : formEndpoint
-                                                  ? 'Send enquiry'
-                                                  : 'Form setup pending'}
+                                                : 'Send enquiry'}
                                             <Send size={16} />
                                         </button>
                                     </div>

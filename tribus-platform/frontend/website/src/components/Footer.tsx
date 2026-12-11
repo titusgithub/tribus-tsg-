@@ -5,6 +5,8 @@ import { socialLinks } from '../data/company'
 const exploreLinks = [
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/services' },
+    { label: 'Careers', href: '/careers' },
+    { label: 'News', href: '/news' },
     { label: 'Partners', href: '/#partners' },
     { label: 'Contact', href: '/contact' },
 ]

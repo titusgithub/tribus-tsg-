@@ -9,8 +9,12 @@ import Footer from './components/Footer'
 import PageMeta from './components/PageMeta'
 
 import About from './pages/About'
+import Careers from './pages/Careers'
+import CareerDetail from './pages/CareerDetail'
 import Contact from './pages/Contact'
 import Gallery from './pages/Gallery'
+import News from './pages/News'
+import NewsArticle from './pages/NewsArticle'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
 
@@ -243,6 +247,10 @@ export default function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/gallery" element={<Gallery />} />
+                <Route path="/news" element={<News />} />
+                <Route path="/news/:slug" element={<NewsArticle />} />
+                <Route path="/careers" element={<Careers />} />
+                <Route path="/careers/:slug" element={<CareerDetail />} />
                 <Route path="/services" element={<ServicesPage />} />
                 <Route
                     path="/services/security-governance"
