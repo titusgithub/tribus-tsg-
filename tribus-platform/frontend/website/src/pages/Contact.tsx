@@ -67,14 +67,14 @@ export default function Contact() {
         <>
             <PageMeta
                 title="Contact Tribus TSG | Make an Enquiry"
-                description="Use the on-page enquiry form to contact Tribus TSG about security guarding, security systems, technology, ICT and specialist services."
+                description="Use the on-page enquiry form to contact Tribus TSG about man-guarding, facilities management, corporate cleaning, security systems, technology, ICT and specialist services."
                 path="/contact"
             />
             <main id="main-content" className="bg-white">
                 <PageHero
                     eyebrow="Contact"
                     title="Start a conversation with Tribus TSG."
-                    description="Send an enquiry using the form below. The Tribus TSG team can follow up about security guarding, security systems, ICT, consultancy or other services."
+                    description="Send an enquiry using the form below. The Tribus TSG team can follow up about man-guarding, facilities management, corporate cleaning, security systems, ICT, consultancy or other services."
                     image={`${import.meta.env.BASE_URL}images/it-consulting.jpg`}
                     imageAlt="A technology consultant presenting during a workshop"
                     imageLabel="Tell us what you need"

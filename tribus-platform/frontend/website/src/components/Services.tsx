@@ -18,6 +18,7 @@ export default function Services() {
                         <p className="mt-4 text-sm leading-7 text-slate-600">
                             Explore the full range, from security guards and
                             integrated security systems to ICT infrastructure,
+                            facilities management, corporate cleaning,
                             consultancy, specialist training, branding and
                             manufacturing.
                         </p>

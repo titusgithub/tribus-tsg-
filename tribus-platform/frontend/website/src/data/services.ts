@@ -47,15 +47,16 @@ export const services: Service[] = [
     {
         slug: 'security-guarding',
         number: '02',
-        title: 'Security Guarding',
-        subtitle: 'Manned guarding / on-site personnel',
+        title: 'Security, Facilities & Soft Services',
+        subtitle: 'Man-guarding / facilities / soft services',
         description:
-            'On-site security personnel provide a visible presence to support the safety and security of people and facilities.',
+            'Man-guarding, facilities management and corporate cleaning services to help organisations maintain secure, well-managed workplaces.',
         benefit:
-            'Security guards can support day-to-day security operations at organisational sites.',
+            'A coordinated service covering on-site security, facility operations and day-to-day workplace cleanliness.',
         details: [
-            'Manned guarding and on-site security personnel',
-            'On-site security presence for facilities',
+            'Man-guard services',
+            'Facilities management services',
+            'Corporate cleaning and soft services',
         ],
         image: imagePath('security-guarding.png'),
         imageAlt: 'Tribus security guard using a radio while on duty',

@@ -19,7 +19,7 @@ import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
 
 const whyTribusPoints = [
-    'Security guarding and on-site personnel',
+    'Man-guarding, facilities management and cleaning',
     'Security systems integration and maintenance',
     'ICT infrastructure and technical support',
     'IT and security consulting and assessments',
@@ -29,7 +29,7 @@ const whyTribusPoints = [
 ]
 
 const portfolioHighlights = [
-    'Security guarding',
+    'Man-guarding, facilities & soft services',
     'CCTV & access control',
     'ICT infrastructure & support',
     'Consultancy & assessments',
@@ -43,7 +43,7 @@ function Home() {
         <>
             <PageMeta
                 title="Tribus TSG | Security, ICT, Training & Manufacturing"
-                description="Explore Tribus TSG security guards and systems, ICT support, consulting, specialist training, branding and manufacturing services."
+                description="Explore Tribus TSG man-guarding, facilities management, corporate cleaning, security systems, ICT support, consulting, specialist training, branding and manufacturing services."
                 path="/"
             />
             <main id="main-content">

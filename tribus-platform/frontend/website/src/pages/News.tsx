@@ -65,12 +65,12 @@ export default function News() {
                         ) : (
                             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                                 {posts.map((post) => (
-                                    <article className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10" key={post.slug}>
+                                    <article className="news-photo-enter group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10" key={post.slug}>
                                         <Link className="block" to={`/news/${post.slug}`}>
                                             {post.coverImagePath ? (
-                                                <img className="aspect-[16/10] w-full object-cover" src={post.coverImagePath} alt="" loading="lazy" />
+                                                <img className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" src={post.coverImagePath} alt="" loading="lazy" />
                                             ) : (
-                                                <div className="flex aspect-[16/10] items-end bg-gradient-to-br from-brand-navy to-slate-700 p-6 text-sm font-semibold text-white/80">Tribus TSG · {post.category}</div>
+                                                <div className="flex aspect-[16/9] items-end bg-gradient-to-br from-brand-navy to-slate-700 p-6 text-sm font-semibold text-white/80">Tribus TSG · {post.category}</div>
                                             )}
                                             <div className="p-6">
                                                 <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-amber-800">
