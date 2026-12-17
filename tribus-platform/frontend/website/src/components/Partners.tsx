@@ -1,479 +1,285 @@
+﻿
+import { useRef, useState } from 'react'
+import {
+    ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    Handshake,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
 
-import { useState } from 'react'
-import { ArrowUpRight, Building2 } from 'lucide-react'
-
-import centumLogo from '../assets/partners/centum-logo.png'
-import hacoLogo from '../assets/partners/haco-logo.webp'
-
-const logoPath = (filename: string, extension = 'jpg') =>
-    `${import.meta.env.BASE_URL}images/partners/${filename}.${extension}`
+const logoPath = (filename: string) =>
+    `${import.meta.env.BASE_URL}images/partners/${encodeURIComponent(filename)}`
 
 const organizations = [
-    { name: 'Carrefour', logo: logoPath('carrefour', 'svg') },
-    { name: 'LC Waikiki', logo: logoPath('lc-waikiki') },
-    { name: 'ORCA', logo: logoPath('orca') },
-    { name: 'Decathlon', logo: logoPath('decathlon') },
-    { name: 'Holiday Inn', logo: logoPath('holiday-inn') },
-    { name: 'Coca-Cola Beverages Africa', logo: logoPath('coca-cola', 'svg') },
-    { name: 'CARE', logo: logoPath('care') },
-    { name: 'International Monetary Fund', logo: logoPath('international-monetary-fund') },
-    { name: 'Centum', logo: centumLogo },
-    { name: 'SABIS', logo: logoPath('sabis') },
-    { name: 'Africa Crest Education Holdings', logo: logoPath('africa-crest-education-holdings') },
-    { name: 'Fairview Hotel', logo: logoPath('fairview-hotel') },
-    { name: 'European Union', logo: logoPath('european-union', 'svg') },
-    { name: 'Vipingo Development Limited', logo: logoPath('vipingo-development') },
-    { name: 'Australian High Commission, Kenya', logo: logoPath('australian-high-commission') },
-    { name: 'Two Rivers', logo: logoPath('two-rivers') },
-    { name: 'Haco', logo: hacoLogo },
-    { name: 'e.KRAAL', logo: logoPath('e-kraal') },
-    { name: 'The World Bank', logo: logoPath('world-bank', 'svg') },
-    { name: 'IFAD', logo: logoPath('ifad') },
-    { name: 'IOM - UN Migration', logo: logoPath('iom-un-migration') },
-    { name: 'Pearl Marina', logo: logoPath('pearl-marina') },
+    {
+        name: 'African Crest Education Holdings',
+        logo: logoPath('african crest education holdings logo.png'),
+    },
+    {
+        name: 'Australian High Commission, Kenya',
+        logo: logoPath('australian high commission.png'),
+    },
+    { name: 'CARE', logo: logoPath('care.png') },
+    { name: 'Carrefour', logo: logoPath('carrefour.png') },
+    { name: 'Centum', logo: logoPath('centum re logo.png') },
+    {
+        name: 'Coca-Cola Beverages Africa',
+        logo: logoPath('cocacola.png'),
+    },
+    { name: 'Decathlon', logo: logoPath('decathlon.png') },
+    { name: 'e.KRAAL', logo: logoPath('ekraal logo.png') },
+    { name: 'European Union', logo: logoPath('european union.png') },
+    { name: 'Fairview Hotel', logo: logoPath('fairview hotel logo.png') },
+    { name: 'Haco Industries', logo: logoPath('haco industries logo.png') },
+    { name: 'Holiday Inn', logo: logoPath('holliday inn.png') },
+    { name: 'IFAD', logo: logoPath('ifad logo.png') },
+    {
+        name: 'International Monetary Fund',
+        logo: logoPath('imf.png'),
+    },
+    { name: 'LC Waikiki', logo: logoPath('lc waikiki.png') },
+    { name: 'ORCA Deco', logo: logoPath('orca deco.png') },
+    { name: 'Pearl Marina', logo: logoPath('pearl marina logo.png') },
+    { name: 'SABIS', logo: logoPath('sabis logo.png') },
+    { name: 'Two Rivers', logo: logoPath('two rivers.png') },
+    { name: 'UN Migration', logo: logoPath('un migration logo.png') },
+    {
+        name: 'Vipingo Development Limited',
+        logo: logoPath('vipingo development limited logo.png'),
+    },
+    { name: 'World Food Programme', logo: logoPath('wfp logo.png') },
+    { name: 'The World Bank', logo: logoPath('world bank logo.png') },
 ]
 
-function PartnerLogo({
-    name,
-    logo,
+function PartnerCard({
+    partner,
     index,
-    left,
-    top,
 }: {
-    name: string
-    logo: string
+    partner: (typeof organizations)[number]
     index: number
-    left: string
-    top: string
 }) {
     const [failed, setFailed] = useState(false)
 
-    const initials = name
-        .split(/\s+/)
+    const initials = partner.name
+        .split(/[\s-]+/)
         .filter(Boolean)
         .slice(0, 2)
-        .map(word => word[0])
+        .map((word) => word[0])
         .join('')
         .toUpperCase()
 
     return (
         <div
-            className="partner-node group absolute z-10 flex h-16 w-[76px] items-center justify-center sm:h-24 sm:w-32"
-            style={{
-                left,
-                top,
-                animationDelay: `${(index % 7) * -0.8}s`,
-                '--node-delay': `${index * 65}ms`,
-            } as React.CSSProperties}
-            title={name}
+            className="partner-scroll-card group relative flex h-[100px] w-[145px] shrink-0 snap-start items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white px-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_10px_25px_rgba(234,88,12,0.12)] sm:h-[110px] sm:w-[165px]"
+            style={{ animationDelay: `${Math.min(index * 40, 700)}ms` }}
+            title={partner.name}
         >
+            {/* Orange top accent */}
+            <div className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-linear-to-r from-orange-500 to-amber-400 transition-transform duration-300 group-hover:scale-x-100" />
+
+            {/* Logo */}
             {!failed ? (
                 <img
-                    src={logo}
-                    alt={`${name} logo`}
+                    src={partner.logo}
+                    alt={partner.name}
                     loading="lazy"
                     decoding="async"
                     onError={() => setFailed(true)}
-                    className="
-                        max-h-[39px] max-w-[72px]
-                        object-contain
-                        opacity-80
-                        drop-shadow-[0_0_8px_rgba(255,255,255,0.08)]
-                        transition-all duration-500 ease-out
-                        group-hover:scale-125
-                        group-hover:opacity-100
-                        group-hover:drop-shadow-[0_0_20px_rgba(212,175,55,0.55)]
-                        sm:max-h-[58px] sm:max-w-[115px]
-                    "
+                    className="max-h-[65px] max-w-full object-contain transition-transform duration-300 group-hover:scale-110"
                 />
             ) : (
-                <span className="text-lg font-bold tracking-widest text-brand-gold">
+                <span className="font-heading text-sm font-bold text-orange-700">
                     {initials}
                 </span>
             )}
 
-            {/* Hover identification */}
-            <span className="
-                pointer-events-none absolute -bottom-5 left-1/2
-                z-30 w-max max-w-[170px]
-                -translate-x-1/2 translate-y-2
-                text-center text-[9px] font-medium tracking-wide
-                text-white/80 opacity-0
-                transition-all duration-300
-                group-hover:translate-y-0 group-hover:opacity-100
-            ">
-                {name}
-            </span>
+            {/* Name on hover */}
+            <div className="absolute inset-x-0 bottom-0 translate-y-full bg-brand-navy/95 px-1.5 py-1.5 text-center transition-transform duration-300 group-hover:translate-y-0">
+                <span className="text-[8px] font-semibold uppercase tracking-wider text-white">
+                    {partner.name}
+                </span>
+            </div>
         </div>
     )
 }
 
 export default function Partners() {
-    const outerRing = organizations.slice(0, 12)
-    const innerRing = organizations.slice(12)
+    const scrollRef = useRef<HTMLDivElement>(null)
 
-    const getPosition = (
-        index: number,
-        total: number,
-        radiusX: number,
-        radiusY: number,
-        offset = 0,
-    ) => {
-        const angle = (index / total) * Math.PI * 2 + offset
+    const scrollPartners = (direction: 'left' | 'right') => {
+        if (!scrollRef.current) return
 
-        return {
-            left: `${50 + Math.cos(angle) * radiusX}%`,
-            top: `${50 + Math.sin(angle) * radiusY}%`,
-        }
+        scrollRef.current.scrollBy({
+            left:
+                direction === 'right'
+                    ? scrollRef.current.clientWidth * 0.75
+                    : -scrollRef.current.clientWidth * 0.75,
+            behavior: 'smooth',
+        })
     }
 
     return (
-        <section
-            id="partners"
-            aria-labelledby="partners-heading"
-            className="relative isolate overflow-hidden bg-brand-navy px-5 py-24 text-white sm:py-28 lg:px-8"
-        >
+        <section className="relative isolate overflow-hidden bg-[#FFF9F3] py-9 sm:py-11 lg:py-12">
             <style>{`
-                @keyframes partner-float {
-                    0%, 100% {
-                        translate: 0 0;
-                    }
-                    50% {
-                        translate: 0 -12px;
-                    }
+                .partner-scroll-area {
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+                    scroll-behavior: smooth;
                 }
 
-                @keyframes orbit-clockwise {
-                    from {
-                        transform: rotate(0deg);
-                    }
-                    to {
-                        transform: rotate(360deg);
-                    }
+                .partner-scroll-area::-webkit-scrollbar {
+                    display: none;
                 }
 
-                @keyframes orbit-counter {
-                    from {
-                        transform: rotate(360deg);
-                    }
-                    to {
-                        transform: rotate(0deg);
-                    }
-                }
-
-                @keyframes core-pulse {
-                    0%, 100% {
-                        opacity: .45;
-                        transform: scale(.92);
-                    }
-                    50% {
-                        opacity: .85;
-                        transform: scale(1.08);
-                    }
-                }
-
-                @keyframes light-sweep {
-                    0% {
-                        transform: translateX(-120%);
-                    }
-                    100% {
-                        transform: translateX(120%);
-                    }
-                }
-
-                @keyframes node-appear {
+                @keyframes partner-appear {
                     from {
                         opacity: 0;
-                        scale: .65;
+                        transform: translateY(14px) scale(.97);
                     }
                     to {
                         opacity: 1;
-                        scale: 1;
+                        transform: translateY(0) scale(1);
                     }
                 }
 
-                .partner-node {
-                    transform: translate(-50%, -50%);
-                    animation:
-                        node-appear .9s cubic-bezier(.2,.8,.2,1) both,
-                        partner-float 6s ease-in-out infinite;
-                    animation-delay: var(--node-delay, 0ms), 0s;
-                }
-
-                .partner-node:hover {
-                    z-index: 40;
-                }
-
-                .orbit-clockwise {
-                    animation: orbit-clockwise 65s linear infinite;
-                }
-
-                .orbit-counter {
-                    animation: orbit-counter 48s linear infinite;
-                }
-
-                .core-pulse {
-                    animation: core-pulse 4s ease-in-out infinite;
-                }
-
-                .light-sweep {
-                    animation: light-sweep 9s ease-in-out infinite;
+                .partner-scroll-card {
+                    opacity: 0;
+                    animation: partner-appear 550ms cubic-bezier(.2,.7,.3,1) forwards;
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .partner-node,
-                    .orbit-clockwise,
-                    .orbit-counter,
-                    .core-pulse,
-                    .light-sweep {
-                        animation: none !important;
+                    .partner-scroll-card {
+                        animation: none;
+                        opacity: 1;
+                        transform: none;
                     }
 
-                    .partner-node {
-                        opacity: 1;
+                    .partner-scroll-area {
+                        scroll-behavior: auto;
                     }
                 }
             `}</style>
 
-            {/* Cinematic background */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10"
-                style={{
-                    backgroundImage: `
-                        radial-gradient(ellipse at 50% 48%, rgba(30,90,145,0.17), transparent 48%),
-                        radial-gradient(ellipse at 10% 10%, rgba(212,175,55,0.08), transparent 35%),
-                        radial-gradient(ellipse at 90% 85%, rgba(35,100,180,0.10), transparent 38%)
-                    `,
-                }}
-            />
+            {/* Subtle orange background accents */}
+            <div className="pointer-events-none absolute -left-32 top-0 -z-10 h-64 w-64 rounded-full bg-orange-300/15 blur-[90px]" />
+            <div className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-64 w-64 rounded-full bg-orange-400/10 blur-[90px]" />
 
-            {/* Subtle technical background grid */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12]"
-                style={{
-                    backgroundImage: `
-                        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)
-                    `,
-                    backgroundSize: '75px 75px',
-                    maskImage: 'radial-gradient(ellipse at center, black, transparent 80%)',
-                }}
-            />
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
-            {/* Ambient lighting */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -left-48 top-1/4 -z-10 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[130px]"
-            />
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-48 bottom-0 -z-10 h-[450px] w-[450px] rounded-full bg-brand-gold/[0.07] blur-[140px]"
-            />
+                {/* Heading */}
+                <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div className="max-w-2xl">
+                        <div className="mb-2 flex items-center gap-3">
+                            <span className="h-[2px] w-7 bg-orange-500" />
 
-            <div className="relative mx-auto max-w-7xl">
-
-                {/* Section heading */}
-                <div className="mb-10 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
-
-                    <div className="max-w-3xl">
-                        <div className="mb-6 flex items-center gap-3">
-                            <span className="h-px w-10 bg-brand-gold" />
-
-                            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-gold">
-                                Our global network
-                            </span>
+                            <p className="text-[9px] font-bold uppercase tracking-[0.23em] text-orange-700">
+                                Our network
+                            </p>
                         </div>
 
-                        <h2
-                            id="partners-heading"
-                            className="font-heading text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-6xl"
-                        >
-                            Connected by trust.
-                            <span className="mt-2 block text-brand-gold">
-                                Driven by excellence.
+                        <h2 className="font-heading text-2xl font-semibold leading-tight tracking-[-0.04em] text-brand-navy sm:text-3xl">
+                            Strong relationships.
+                            <span className="text-slate-400">
+                                {' '}Shared success.
                             </span>
                         </h2>
 
-                        <p className="mt-6 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
-                            Strong relationships create lasting impact.
-                            We are proud to be connected with organisations
-                            across diverse industries and sectors.
+                        <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">
+                            Building lasting partnerships that create opportunities for collaboration, innovation and growth.
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-4 sm:pb-2">
-                        <span className="font-heading text-5xl font-semibold text-white">
-                            {String(organizations.length).padStart(2, '0')}
-                        </span>
+                    {/* Partner count */}
+                    <div className="flex shrink-0 items-center gap-3">
+                        <div className="grid h-10 w-10 place-items-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700">
+                            <Handshake size={19} strokeWidth={1.5} />
+                        </div>
 
-                        <div className="border-l border-white/20 pl-4">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold">
-                                Network
+                        <div>
+                            <p className="font-heading text-2xl font-semibold leading-none text-brand-navy">
+                                {String(organizations.length).padStart(2, '0')}
                             </p>
-                            <p className="mt-1 text-xs text-slate-400">
+
+                            <p className="mt-1 text-[8px] font-bold uppercase tracking-wider text-slate-500">
                                 Partner organisations
                             </p>
                         </div>
                     </div>
                 </div>
 
-                {/* Cinematic orbital stage */}
-                <div className="relative mx-auto w-full max-w-[1050px]">
+                {/* Partner navigation */}
+                <div className="mb-3 flex items-center justify-between">
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                        Our valued partners
+                    </p>
 
-                    <div className="relative h-[510px] overflow-hidden sm:h-[650px]">
-
-                        {/* Light sweep */}
-                        <div
-                            aria-hidden="true"
-                            className="light-sweep pointer-events-none absolute inset-y-0 left-0 z-0 w-1/3 bg-gradient-to-r from-transparent via-blue-300/[0.035] to-transparent"
-                        />
-
-                        {/* Outer orbital ring */}
-                        <div
-                            aria-hidden="true"
-                            className="orbit-clockwise pointer-events-none absolute left-1/2 top-1/2 h-[88%] w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
-                            style={{
-                                border: '1px solid rgba(255,255,255,0.10)',
-                                boxShadow: '0 0 35px rgba(50,120,190,0.04)',
-                            }}
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => scrollPartners('left')}
+                            aria-label="Scroll partners left"
+                            className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 bg-white text-brand-navy transition-all hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700"
                         >
-                            <span className="absolute left-[12%] top-[15%] h-1.5 w-1.5 rounded-full bg-brand-gold shadow-[0_0_12px_rgba(212,175,55,0.9)]" />
-                            <span className="absolute right-[12%] bottom-[15%] h-1 w-1 rounded-full bg-blue-300 shadow-[0_0_12px_rgba(100,180,255,0.9)]" />
-                        </div>
+                            <ArrowLeft size={15} />
+                        </button>
 
-                        {/* Inner orbital ring */}
-                        <div
-                            aria-hidden="true"
-                            className="orbit-counter pointer-events-none absolute left-1/2 top-1/2 h-[65%] w-[69%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
-                            style={{
-                                border: '1px dashed rgba(212,175,55,0.19)',
-                            }}
+                        <button
+                            type="button"
+                            onClick={() => scrollPartners('right')}
+                            aria-label="Scroll partners right"
+                            className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 bg-white text-brand-navy transition-all hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700"
                         >
-                            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold shadow-[0_0_16px_rgba(212,175,55,0.8)]" />
-                        </div>
-
-                        {/* Central ambient glow */}
-                        <div
-                            aria-hidden="true"
-                            className="core-pulse pointer-events-none absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/[0.13] blur-[65px] sm:h-[350px] sm:w-[350px]"
-                        />
-
-                        {/* Central identity */}
-                        <div className="absolute left-1/2 top-1/2 z-20 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center text-center sm:h-44 sm:w-44">
-
-                            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold shadow-[0_0_30px_rgba(212,175,55,0.15)] sm:h-12 sm:w-12">
-                                <Building2 size={24} strokeWidth={1.3} />
-                            </div>
-
-                            <p className="font-heading text-xl font-bold tracking-[0.17em] text-white sm:text-2xl">
-                                TRIBUS
-                            </p>
-
-                            <p className="mt-1 text-[9px] font-semibold tracking-[0.42em] text-brand-gold">
-                                TSG
-                            </p>
-
-                            <span className="mt-3 h-px w-10 bg-gradient-to-r from-transparent via-brand-gold to-transparent" />
-
-                            <p className="mt-2 text-[8px] uppercase tracking-[0.2em] text-slate-400">
-                                Built on relationships
-                            </p>
-                        </div>
-
-                        {/* Outer logo constellation */}
-                        {outerRing.map((organization, index) => {
-                            const position = getPosition(
-                                index,
-                                outerRing.length,
-                                44,
-                                42,
-                                -Math.PI / 2,
-                            )
-
-                            return (
-                                <PartnerLogo
-                                    key={organization.name}
-                                    name={organization.name}
-                                    logo={organization.logo}
-                                    index={index}
-                                    {...position}
-                                />
-                            )
-                        })}
-
-                        {/* Inner logo constellation */}
-                        {innerRing.map((organization, index) => {
-                            const position = getPosition(
-                                index,
-                                innerRing.length,
-                                31,
-                                29,
-                                -Math.PI / 2 + Math.PI / innerRing.length,
-                            )
-
-                            return (
-                                <PartnerLogo
-                                    key={organization.name}
-                                    name={organization.name}
-                                    logo={organization.logo}
-                                    index={index + outerRing.length}
-                                    {...position}
-                                />
-                            )
-                        })}
-
-                    </div>
-
-                    {/* Stage caption */}
-                    <div className="mt-1 flex items-center justify-between border-t border-white/[0.08] pt-5">
-                        <div className="flex items-center gap-3">
-                            <span className="relative flex h-2 w-2">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold opacity-50" />
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-gold" />
-                            </span>
-
-                            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                                A connected ecosystem
-                            </span>
-                        </div>
-
-                        <span className="text-[9px] tracking-[0.15em] text-slate-500">
-                            01 — {String(organizations.length).padStart(2, '0')}
-                        </span>
+                            <ArrowRight size={15} />
+                        </button>
                     </div>
                 </div>
 
-                {/* Closing statement */}
-                <div className="relative mt-20 overflow-hidden border-t border-white/10 pt-9">
-                    <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
-
-                        <div>
-                            <p className="font-heading text-xl font-semibold text-white sm:text-2xl">
-                                The next connection could be yours.
-                            </p>
-
-                            <p className="mt-3 max-w-lg text-sm leading-7 text-slate-400">
-                                Let's explore how Tribus TSG can support
-                                your organisation with dependable solutions.
-                            </p>
-                        </div>
-
-                        <a
-                            href="/#contact"
-                            className="group inline-flex w-fit shrink-0 items-center gap-4 border-b border-brand-gold/50 pb-3 text-sm font-semibold text-brand-gold transition-all duration-300 hover:gap-6 hover:border-brand-gold hover:text-white"
-                        >
-                            Start a conversation
-
-                            <ArrowUpRight
-                                size={19}
-                                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                            />
-                        </a>
-                    </div>
+                {/* Horizontal scrolling showcase */}
+                <div
+                    ref={scrollRef}
+                    tabIndex={0}
+                    aria-label="Partner organisations. Scroll horizontally to explore."
+                    className="partner-scroll-area flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden pb-3 focus-visible:outline-2 focus-visible:outline-orange-500"
+                >
+                    {organizations.map((partner, index) => (
+                        <PartnerCard
+                            key={partner.name}
+                            partner={partner}
+                            index={index}
+                        />
+                    ))}
                 </div>
 
+                {/* Scroll information */}
+                <div className="mt-1 flex items-center justify-between">
+                    <span className="text-[9px] text-slate-400">
+                        Swipe or scroll to explore all partners
+                    </span>
+
+                    <span className="text-[9px] font-semibold text-orange-600">
+                        23 organisations
+                    </span>
+                </div>
+
+                {/* Footer */}
+                <div className="mt-5 flex flex-col justify-between gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center">
+                    <p className="text-[11px] leading-5 text-slate-500">
+                        Collaboration creates opportunities for meaningful, sustainable progress.
+                    </p>
+
+                    <Link
+                        to="/contact"
+                        className="group inline-flex w-fit shrink-0 items-center gap-2 border-b border-orange-400 pb-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-brand-navy transition-colors hover:text-orange-700"
+                    >
+                        Become a partner
+
+                        <ArrowUpRight
+                            size={14}
+                            className="text-orange-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                    </Link>
+                </div>
             </div>
         </section>
     )

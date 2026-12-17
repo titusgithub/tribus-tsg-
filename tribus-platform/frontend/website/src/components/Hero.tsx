@@ -1,4 +1,4 @@
-import {
+﻿import {
     ArrowRight,
     ArrowUpRight,
     Factory,
@@ -23,7 +23,8 @@ export default function Hero() {
     return (
         <section
             id="home"
-            className="relative isolate min-h-175 overflow-hidden bg-brand-navy text-white lg:min-h-190"
+            aria-labelledby="hero-heading"
+            className="relative isolate overflow-hidden bg-brand-navy text-white"
         >
             <img
                 src={`${import.meta.env.BASE_URL}images/security-systems.jpg`}
@@ -31,73 +32,129 @@ export default function Hero() {
                 aria-hidden="true"
                 fetchPriority="high"
                 decoding="async"
-                className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+                className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-navy via-brand-navy/85 to-brand-navy/30" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-brand-navy via-transparent to-brand-navy/20" />
-            <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06] bg-[linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] bg-size-[72px_72px]" />
 
-            <div className="mx-auto grid min-h-175 max-w-7xl items-center gap-12 px-5 pb-16 pt-32 lg:min-h-190 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
+            <div className="absolute inset-0 -z-20 bg-[#07111f]/65" />
+            <div className="absolute inset-0 -z-20 bg-linear-to-r from-[#081321] via-[#081321]/90 to-[#081321]/45" />
+            <div className="absolute inset-0 -z-20 bg-linear-to-t from-[#081321] via-transparent to-[#081321]/25" />
+
+            <div className="mx-auto grid min-h-155 max-w-7xl items-center gap-12 px-5 pb-14 pt-32 sm:px-8 lg:min-h-170 lg:grid-cols-[1fr_340px] lg:gap-16 lg:px-8">
                 <div className="max-w-3xl">
-                    <p className="mb-7 inline-flex items-center gap-3 rounded-full border border-brand-gold/35 bg-white/6 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold backdrop-blur">
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
-                        Security & facilities / systems / ICT / training / manufacturing
-                    </p>
-                    <h1 className="font-heading text-[42px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-[68px]">
-                        Security. Technology.
-                        <span className="block text-brand-gold">
-                            Training. Manufacturing.
+                    <div className="mb-6 flex items-center gap-3">
+                        <span className="h-px w-9 bg-brand-gold" />
+                        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-gold">
+                            Tribus Technical Services Group
+                        </p>
+                    </div>
+
+                    <h1
+                        id="hero-heading"
+                        className="max-w-3xl font-heading text-[42px] font-bold leading-[1.06] tracking-[-0.04em] sm:text-6xl lg:text-[68px]"
+                    >
+                        Protecting people.
+                        <span className="mt-2 block text-brand-gold">
+                            Powering progress.
                         </span>
                     </h1>
-                    <p className="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-                        From man-guarding, facilities management and corporate
-                        cleaning to integrated security systems, ICT infrastructure,
-                        consultancy, specialist training, branding and manufacturing,
-                        Tribus TSG brings practical services together for organisational
-                        needs.
+
+                    <p className="mt-7 max-w-xl text-sm leading-7 text-slate-200 sm:text-base sm:leading-8">
+                        Integrated security, technology, facilities,
+                        specialist training and manufacturing solutions
+                        for organisations and communities.
                     </p>
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+
+                    <div className="mt-9 flex flex-wrap gap-3">
                         <Link
                             to="/services"
-                            className="group inline-flex items-center justify-center gap-3 rounded-xl bg-brand-gold px-6 py-4 text-sm font-bold text-brand-navy shadow-lg shadow-brand-gold/20 transition hover:-translate-y-0.5 hover:bg-amber-300"
+                            className="inline-flex min-h-12 items-center gap-3 bg-brand-gold px-6 text-xs font-bold text-brand-navy transition-colors hover:bg-amber-300"
                         >
-                            Explore services
-                            <ArrowRight
-                                size={17}
-                                className="transition-transform group-hover:translate-x-1"
-                            />
+                            Explore our services
+                            <ArrowRight size={16} />
                         </Link>
+
                         <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/35 bg-white/4 px-6 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-brand-gold hover:bg-white/10"
+                            className="inline-flex min-h-12 items-center gap-3 border border-white/35 px-6 text-xs font-semibold text-white transition-colors hover:border-brand-gold hover:text-brand-gold"
                         >
-                            Discuss a project
+                            Contact our team
                             <ArrowUpRight size={16} />
                         </Link>
                     </div>
+
+                    <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-5">
+                        {['Security', 'Technology', 'Training', 'Manufacturing'].map(
+                            (item, index) => (
+                                <span
+                                    key={item}
+                                    className="flex items-center gap-4 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-300"
+                                >
+                                    {item}
+                                    {index !== 3 && (
+                                        <span className="text-brand-gold">/</span>
+                                    )}
+                                </span>
+                            ),
+                        )}
+                    </div>
                 </div>
 
-                <aside className="hidden rounded-3xl border border-white/15 bg-slate-950/35 p-7 shadow-2xl backdrop-blur-xl lg:block">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-gold">
-                        Our service range
-                    </p>
-                    <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
-                        {capabilities.map(({ icon: Icon, label }) => (
-                            <li
+                <aside className="relative border border-white/15 bg-[#081321]/75 p-6 backdrop-blur-md sm:p-7">
+                    <div className="mb-6 flex items-start justify-between">
+                        <div>
+                            <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-brand-gold">
+                                What we bring together
+                            </p>
+                            <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight">
+                                Our capabilities
+                            </h2>
+                        </div>
+
+                        <div className="flex h-10 w-10 items-center justify-center border border-brand-gold/30 text-brand-gold">
+                            <ShieldCheck size={20} strokeWidth={1.5} />
+                        </div>
+                    </div>
+
+                    <div className="divide-y divide-white/10 border-y border-white/10">
+                        {capabilities.map(({ icon: Icon, label }, index) => (
+                            <Link
                                 key={label}
-                                className="flex items-center gap-3 py-4 text-sm font-medium text-slate-200"
+                                to="/services"
+                                className="group flex items-center gap-3 py-4"
                             >
-                                <Icon size={17} className="shrink-0 text-brand-gold" />
-                                {label}
-                            </li>
+                                <span className="w-5 font-mono text-[10px] text-slate-500">
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+
+                                <Icon
+                                    size={17}
+                                    strokeWidth={1.6}
+                                    className="shrink-0 text-brand-gold"
+                                />
+
+                                <span className="flex-1 text-xs font-medium text-slate-200 transition-colors group-hover:text-white">
+                                    {label}
+                                </span>
+
+                                <ArrowUpRight
+                                    size={14}
+                                    className="text-slate-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-gold"
+                                />
+                            </Link>
                         ))}
-                    </ul>
-                    <p className="mt-5 text-xs leading-6 text-slate-300">
-                        Connected capabilities, from specialist advice and training to
-                        technology systems and manufactured products.
-                    </p>
+                    </div>
+
+                    <Link
+                        to="/services"
+                        className="mt-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-brand-gold transition-colors hover:text-amber-300"
+                    >
+                        View all services
+                        <ArrowRight size={14} />
+                    </Link>
                 </aside>
             </div>
+
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-brand-gold/50 to-transparent" />
         </section>
     )
 }
