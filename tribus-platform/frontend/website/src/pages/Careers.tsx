@@ -47,16 +47,20 @@ export default function Careers() {
                 if (
                     requestError instanceof Error &&
                     requestError.name === 'AbortError'
-                ) return
+                ) {
+                    return
+                }
 
                 setError(
                     requestError instanceof Error
                         ? requestError.message
-                        : 'Unable to load current opportunities.'
+                        : 'Unable to load current opportunities.',
                 )
             })
             .finally(() => {
-                if (!controller.signal.aborted) setLoading(false)
+                if (!controller.signal.aborted) {
+                    setLoading(false)
+                }
             })
 
         return () => controller.abort()
@@ -70,102 +74,112 @@ export default function Careers() {
                 path="/careers"
             />
 
-            <main id="main-content" className="overflow-hidden bg-[#f7f6f2]">
-
+            <main
+                id="main-content"
+                className="min-w-0 overflow-hidden bg-[#f7f6f2] text-[#13243a]"
+            >
                 {/* HERO */}
-                <section className="px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-36 lg:pb-24">
-                    <div className="mx-auto max-w-7xl">
+                <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#091729] text-white">
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(199,151,65,0.15),transparent_34%)]" />
 
-                        <div className="mb-10 flex items-center justify-between">
-                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800">
+                    <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 pb-14 pt-[calc(76px+2rem)] sm:px-8 sm:pb-16 sm:pt-[calc(76px+2.5rem)] md:grid-cols-2 md:gap-10 md:py-0 md:pt-[calc(76px+2.5rem)] lg:gap-16 lg:px-10 lg:pt-[calc(76px+3rem)]">
+                        <div className="relative z-10">
+                            <div className="mb-9 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.23em] text-amber-400">
+                                <span className="h-px w-9 bg-amber-400" />
                                 People / Careers
+                            </div>
+
+                            <h1 className="max-w-2xl font-heading text-[clamp(3.2rem,6.5vw,6.2rem)] font-semibold leading-[0.99] tracking-[-0.055em]">
+                                Work with
+                                <span className="mt-2 block text-amber-400">
+                                    purpose.
+                                </span>
+                            </h1>
+
+                            <p className="mt-8 max-w-lg text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
+                                Great work starts with great people. Join a
+                                team bringing together technology, security,
+                                training and innovation to deliver solutions
+                                that matter.
                             </p>
-                            <span className="hidden text-xs font-medium text-slate-500 sm:block">
-                                Opportunities at Tribus TSG
-                            </span>
+
+                            <div className="mt-9 flex flex-wrap items-center gap-5">
+                                <a
+                                    href="#opportunities"
+                                    className="inline-flex min-h-12 items-center gap-3 bg-amber-500 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#091729] transition hover:bg-white"
+                                >
+                                    Explore opportunities
+                                    <ArrowUpRight size={17} />
+                                </a>
+
+                                <span className="text-[10px] font-semibold uppercase tracking-[0.13em] text-white/45">
+                                    Discover what is possible.
+                                </span>
+                            </div>
+
+                            <div className="mt-14 hidden items-center gap-5 border-t border-white/15 pt-6 sm:flex">
+                                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-400">
+                                    Tribus TSG
+                                </span>
+                                <span className="h-px w-10 bg-white/25" />
+                                <span className="text-[10px] uppercase tracking-[0.15em] text-white/45">
+                                    The Solutions Group
+                                </span>
+                            </div>
                         </div>
 
-                        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+                        <div className="relative min-w-0 md:self-center">
+                            <div className="absolute -right-3 -top-3 h-20 w-20 border-r border-t border-amber-400/60 sm:-right-5 sm:-top-5" />
 
-                            <div className="relative z-10">
-                                <h1 className="font-heading text-[clamp(3.2rem,6.5vw,6.2rem)] font-bold leading-[0.99] tracking-[-0.055em] text-[#13243a]">
-                                    Work with
-                                    <span className="block text-amber-700">
-                                        purpose.
-                                    </span>
-                                </h1>
+                            <div className="relative aspect-[5/4] w-full overflow-hidden bg-[#1a2c40]">
+                                <img
+                                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
+                                    alt="Professionals collaborating in a workplace"
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    className="h-full w-full object-cover"
+                                />
 
-                                <p className="mt-7 max-w-lg text-base leading-8 text-slate-600">
-                                    Great work starts with great people.
-                                    Join a team bringing together technology,
-                                    security, training and innovation to
-                                    deliver solutions that matter.
-                                </p>
+                                <div className="absolute inset-0 bg-linear-to-t from-[#091729]/80 via-transparent to-[#091729]/5" />
 
-                                <div className="mt-9 flex flex-wrap items-center gap-6">
-                                    <a
-                                        href="#opportunities"
-                                        className="inline-flex items-center gap-3 bg-[#13243a] px-6 py-4 text-sm font-bold text-white transition hover:bg-amber-700"
-                                    >
-                                        Explore opportunities
-                                        <ArrowUpRight size={17} />
-                                    </a>
+                                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7 lg:p-8">
+                                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-amber-400">
+                                        The people behind progress
+                                    </p>
 
-                                    <span className="text-xs font-medium text-slate-500">
-                                        Discover what is possible.
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div className="relative">
-                                <div className="relative aspect-[5/4] overflow-hidden bg-[#d8d8d1]">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
-                                        alt="Professionals collaborating in a workplace"
-                                        className="h-full w-full object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#13243a]/45 via-transparent to-transparent" />
-
-                                    <div className="absolute bottom-7 left-7 text-white">
-                                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">
-                                            The people behind progress
-                                        </p>
-                                        <p className="mt-2 max-w-xs font-heading text-2xl font-bold leading-tight">
-                                            Different strengths.
+                                    <p className="mt-3 max-w-sm font-heading text-xl font-semibold leading-tight text-white sm:text-2xl lg:text-3xl">
+                                        Different strengths.
+                                        <span className="block text-white/65">
                                             One shared vision.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="absolute -bottom-5 -left-4 hidden border border-[#f7f6f2] bg-amber-500 px-6 py-5 sm:block lg:-left-8">
-                                    <p className="text-xs font-bold uppercase tracking-widest text-[#13243a]">
-                                        Tribus TSG
-                                    </p>
-                                    <p className="mt-1 text-[10px] text-[#13243a]/75">
-                                        The Solutions Group
+                                        </span>
                                     </p>
                                 </div>
                             </div>
+
+                            <div className="absolute -bottom-4 -left-4 hidden h-16 w-16 border-b border-l border-amber-400/60 sm:block lg:-left-5" />
                         </div>
                     </div>
                 </section>
 
                 {/* INTRODUCTION */}
-                <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
-                    <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-
+                <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+                    <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
                         <div>
-                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800">
                                 More than a workplace
                             </p>
-                            <h2 className="mt-5 max-w-md font-heading text-3xl font-bold leading-tight tracking-tight text-[#13243a] sm:text-4xl">
+
+                            <h2 className="mt-5 max-w-md font-heading text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#13243a] sm:text-4xl">
                                 Bring your perspective.
-                                <span className="text-slate-400"> Make a difference.</span>
+                                <span className="text-slate-400">
+                                    {' '}Make a difference.
+                                </span>
                             </h2>
                         </div>
 
                         <div>
-                            <p className="text-base leading-8 text-slate-600">
+                            <p className="text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
                                 At Tribus TSG, we believe meaningful progress
                                 comes from people with different experiences,
                                 ideas and capabilities. Our work spans multiple
@@ -179,9 +193,11 @@ export default function Careers() {
                                         <span className="text-xs font-bold tracking-widest text-amber-700">
                                             {benefit.number}
                                         </span>
+
                                         <h3 className="mt-3 text-sm font-bold text-[#13243a]">
                                             {benefit.title}
                                         </h3>
+
                                         <p className="mt-2 text-xs leading-6 text-slate-500">
                                             {benefit.description}
                                         </p>
@@ -195,18 +211,19 @@ export default function Careers() {
                 {/* OPEN POSITIONS */}
                 <section
                     id="opportunities"
-                    className="scroll-mt-20 bg-[#f0efe9] px-5 py-16 sm:px-8 sm:py-20 lg:py-24"
+                    className="scroll-mt-24 bg-[#f0efe9] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
                 >
                     <div className="mx-auto max-w-7xl">
-
                         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                             <div>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800">
                                     Find your place
                                 </p>
-                                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#13243a] sm:text-4xl">
+
+                                <h2 className="mt-4 font-heading text-3xl font-semibold tracking-[-0.04em] text-[#13243a] sm:text-4xl">
                                     Opportunities
                                 </h2>
+
                                 <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600">
                                     Explore our current openings and take
                                     the next step in your professional journey.
@@ -214,18 +231,21 @@ export default function Careers() {
                             </div>
 
                             {!loading && !error && openings.length > 0 && (
-                                <p className="text-sm text-slate-500">
-                                    {String(openings.length).padStart(2, '0')} opportunities available
+                                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                                    {String(openings.length).padStart(2, '0')}{' '}
+                                    opportunities available
                                 </p>
                             )}
                         </div>
 
                         <div className="mt-10 border-t border-slate-300">
-
                             {loading ? (
                                 <div className="divide-y divide-slate-200">
                                     {[1, 2, 3].map((item) => (
-                                        <div key={item} className="animate-pulse py-9">
+                                        <div
+                                            key={item}
+                                            className="animate-pulse py-9"
+                                        >
                                             <div className="h-5 w-1/3 rounded bg-slate-200" />
                                             <div className="mt-4 h-4 w-1/2 rounded bg-slate-200" />
                                         </div>
@@ -245,13 +265,15 @@ export default function Careers() {
                                         strokeWidth={1.4}
                                         className="mx-auto text-amber-700"
                                     />
-                                    <h3 className="mt-5 font-heading text-xl font-bold text-[#13243a]">
+
+                                    <h3 className="mt-5 font-heading text-xl font-semibold text-[#13243a]">
                                         No current openings
                                     </h3>
+
                                     <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500">
-                                        There are no active vacancies at the moment.
-                                        Please revisit this page as new opportunities
-                                        become available.
+                                        There are no active vacancies at the
+                                        moment. Please revisit this page as
+                                        new opportunities become available.
                                     </p>
                                 </div>
                             ) : (
@@ -259,29 +281,36 @@ export default function Careers() {
                                     {openings.map((opening, index) => (
                                         <article
                                             key={opening.id}
-                                            className="group grid gap-6 bg-transparent py-8 transition-colors hover:bg-white/70 sm:grid-cols-[60px_1fr_auto] sm:items-center sm:px-5"
+                                            className="group grid gap-5 py-8 transition-colors hover:bg-white/70 sm:grid-cols-[60px_1fr_auto] sm:items-center sm:px-5"
                                         >
                                             <span className="font-heading text-sm font-semibold text-amber-700">
                                                 {String(index + 1).padStart(2, '0')}
                                             </span>
 
-                                            <div>
+                                            <div className="min-w-0">
                                                 <div className="flex flex-wrap items-center gap-3">
-                                                    <h3 className="font-heading text-xl font-bold text-[#13243a] transition group-hover:text-amber-800 sm:text-2xl">
+                                                    <h3 className="font-heading text-xl font-semibold text-[#13243a] transition group-hover:text-amber-800 sm:text-2xl">
                                                         {opening.title}
                                                     </h3>
+
                                                     <span className="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-700">
                                                         Open
                                                     </span>
                                                 </div>
 
                                                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-                                                    <span>{opening.department}</span>
+                                                    <span>
+                                                        {opening.department}
+                                                    </span>
+
                                                     <span className="inline-flex items-center gap-1.5">
                                                         <MapPin size={13} />
                                                         {opening.location}
                                                     </span>
-                                                    <span>{opening.employmentType}</span>
+
+                                                    <span>
+                                                        {opening.employmentType}
+                                                    </span>
                                                 </div>
                                             </div>
 
@@ -301,15 +330,20 @@ export default function Careers() {
                 </section>
 
                 {/* FINAL CTA */}
-                <section className="bg-[#13243a] px-5 py-16 text-white sm:px-8 sm:py-20 lg:py-24">
-                    <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
+                <section className="relative overflow-hidden bg-[#091729] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+                    <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/7" />
+                    <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-amber-400/15" />
+
+                    <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
                         <div className="max-w-2xl">
-                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
                                 Your journey starts here
                             </p>
-                            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+
+                            <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">
                                 Be part of what comes next.
                             </h2>
+
                             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
                                 Explore opportunities to bring your skills,
                                 ideas and ambition to Tribus TSG.
@@ -318,14 +352,13 @@ export default function Careers() {
 
                         <a
                             href="#opportunities"
-                            className="inline-flex w-fit shrink-0 items-center gap-3 bg-amber-500 px-6 py-4 text-sm font-bold text-[#13243a] transition hover:bg-amber-400"
+                            className="inline-flex w-fit shrink-0 items-center gap-3 border border-amber-400 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-400 transition hover:bg-amber-400 hover:text-[#091729]"
                         >
                             Find your opportunity
                             <MoveUpRight size={17} />
                         </a>
                     </div>
                 </section>
-
             </main>
         </>
     )

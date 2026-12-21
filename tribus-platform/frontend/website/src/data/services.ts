@@ -1,10 +1,9 @@
+
 import {
     GraduationCap,
-    Lightbulb,
-    Palette,
-    Server,
-    ShieldCheck,
-    UserRound,
+    Cpu,
+    Building2,
+    Factory,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -26,118 +25,102 @@ export type Service = {
 
 export const services: Service[] = [
     {
-        slug: 'security-systems',
-        number: '01',
-        title: 'Security Systems',
-        subtitle: 'CCTV / access control / alarms',
-        description:
-            'Surveillance, alarm and access-control solutions to help organisations monitor facilities and manage entry.',
-        benefit:
-            'A coordinated security setup can support visibility, controlled access and ongoing system operation.',
-        details: [
-            'CCTV surveillance systems',
-            'Intruder alarm systems',
-            'Access control systems',
-            'Security system integration and maintenance',
-        ],
-        image: imagePath('security-systems.jpg'),
-        imageAlt: 'Tribus technician installing a security camera',
-        icon: ShieldCheck,
-    },
-    {
-        slug: 'security-guarding',
-        number: '02',
-        title: 'Security, Facilities & Soft Services',
-        subtitle: 'Man-guarding / facilities / soft services',
-        description:
-            'Man-guarding, facilities management and corporate cleaning services to help organisations maintain secure, well-managed workplaces.',
-        benefit:
-            'A coordinated service covering on-site security, facility operations and day-to-day workplace cleanliness.',
-        details: [
-            'Man-guard services',
-            'Facilities management services',
-            'Corporate cleaning and soft services',
-        ],
-        image: imagePath('security-guarding.png'),
-        imageAlt: 'Tribus security guard using a radio while on duty',
-        icon: UserRound,
-    },
-    {
-        slug: 'ict-infrastructure-support',
-        number: '03',
-        title: 'ICT Infrastructure & Technical Support',
-        subtitle: 'Infrastructure / integration / support',
-        description:
-            'ICT infrastructure and technical support for organisations, including the integration and maintenance of technology systems.',
-        benefit:
-            'Coordinated infrastructure and technical support can help systems work together and remain serviceable.',
-        details: [
-            'ICT infrastructure',
-            'Technical support',
-            'Security and ICT systems integration',
-            'Security operations centre and video-wall installation',
-        ],
-        image: imagePath('ict-infrastructure.jpg'),
-        imageAlt: 'A video-conferencing workstation with remote participants',
-        icon: Server,
-    },
-    {
-        slug: 'it-consulting',
-        number: '04',
-        title: 'IT Consulting & Technology Solutions',
-        subtitle: 'Consultancy / tailored solutions',
-        description:
-            'Technology, cybersecurity and security consultancy to help organisations assess requirements and consider practical solutions.',
-        benefit:
-            'Consultancy helps align technology choices with an organisation’s needs and operating context.',
-        details: [
-            'IT consulting and technology solutions',
-            'Security transformation and consultancy',
-            'Security assessments and audits',
-            'Technical solution planning',
-            'UI/UX and web development',
-        ],
-        image: imagePath('it-consulting.jpg'),
-        imageAlt: 'A technology consultant presenting during a workshop',
-        icon: Lightbulb,
-    },
-    {
         slug: 'edtech-training',
-        number: '05',
-        title: 'EdTech & Specialist Training',
-        subtitle: 'Learning / safety / preparedness',
+        number: '01',
+        title: 'Specialist Training & EdTech',
+        subtitle: 'Professional learning / safety / preparedness',
         description:
-            'The training portfolio includes specialist safety, security-awareness and preparedness courses.',
+            'We deliver specialist training, professional development and education technology solutions that strengthen individual capability and organisational readiness.',
         benefit:
-            'Practical learning can help participants build knowledge for specific safety and operational contexts.',
+            'Practical learning and specialist development help individuals and organisations build the knowledge, skills and preparedness needed in demanding operating environments.',
         details: [
             'Defensive driving training',
             'Safe and Secure Approaches in Field Environments (SSAFE)',
             'Online Virtual Safety Awareness Training (OVSAT)',
-            'Critical infrastructure and emergency-response training',
-            'HEAT and situational-awareness training',
+            'Hostile Environment Awareness Training (HEAT)',
+            'Medical, first aid and emergency-response training',
+            'Security awareness and situational-awareness training',
+            'Critical infrastructure and operational preparedness training',
+            'Education technology and digital learning solutions',
+            'Professional and organisational capacity development',
         ],
         image: imagePath('edtech-training.jpeg'),
-        imageAlt: 'A four-wheel-drive vehicle on a training route',
+        imageAlt: 'A four-wheel-drive vehicle on a specialist training route',
         icon: GraduationCap,
     },
     {
-        slug: 'branding-manufacturing',
-        number: '06',
-        title: 'Branding & Manufacturing',
-        subtitle: 'Branding / creative / specialist gear',
+        slug: 'integrated-technologies-solutions',
+        number: '02',
+        title: 'Integrated Technologies & Solutions',
+        subtitle: 'Security systems / ICT / cyber / technology integration',
         description:
-            'Branding and creative services, promotional materials, signage and outdoor or tactical gear.',
+            'We provide integrated technology solutions that connect security systems, ICT infrastructure, cybersecurity and digital capabilities to support secure and efficient operations.',
         benefit:
-            'A connected range of creative and production services supports organisations with branded materials and gear.',
+            'Connecting technology, infrastructure and specialist expertise helps organisations improve visibility, manage access, protect information and maintain dependable systems.',
         details: [
-            'Branding and signage',
-            'Promotional materials and apparel',
+            'CCTV surveillance and video management systems',
+            'Intruder alarm and detection systems',
+            'Access control and identity management',
+            'Security systems integration and maintenance',
+            'ICT infrastructure design and implementation',
+            'Network infrastructure, routers, switches and wireless solutions',
+            'Server, workstation and end-user technical support',
+            'Cybersecurity consultancy and assessments',
+            'Data protection and information security solutions',
+            'Security operations centres and video-wall installations',
+            'Web development and digital technology solutions',
+            'Technology consultancy and solution planning',
+        ],
+        image: imagePath('security-systems.jpg'),
+        imageAlt: 'Integrated security surveillance and access control technology',
+        icon: Cpu,
+    },
+    {
+        slug: 'facilities-management-hr-services',
+        number: '03',
+        title: 'Facilities Management & HR Services',
+        subtitle: 'Facilities operations / workforce / operational support',
+        description:
+            'We support organisations with facilities management, workforce solutions and human resource services that contribute to well-managed, productive and secure operating environments.',
+        benefit:
+            'Coordinated facilities and workforce support helps organisations maintain service standards, manage operational requirements and focus on their core activities.',
+        details: [
+            'Facilities management and operational coordination',
+            'Man-guarding and physical security personnel',
+            'Corporate cleaning and soft services',
+            'Workplace and site support services',
+            'Human resource management support',
+            'Workforce sourcing and personnel coordination',
+            'Staff administration and operational support',
+            'Workplace standards and service management',
+        ],
+        image: imagePath('security-guarding.png'),
+        imageAlt: 'Professional security personnel supporting workplace operations',
+        icon: Building2,
+    },
+    {
+        slug: 'branding-manufacturing',
+        number: '04',
+        title: 'Branding & Manufacturing',
+        subtitle: 'Corporate branding / apparel / specialist production',
+        description:
+            'We deliver branding, creative production, specialist apparel and manufacturing solutions that help organisations communicate their identity and equip their teams.',
+        benefit:
+            'Combining creative design with production capability helps organisations maintain consistent brand presentation and access purpose-built products and apparel.',
+        details: [
+            'Corporate identity and brand development',
+            'Graphic design and creative services',
+            'Logo design and brand applications',
+            'Corporate signage and visual branding',
+            'Promotional materials and merchandise',
+            'Branded uniforms and corporate apparel',
+            'Specialist security and operational uniforms',
             'Outdoor and tactical gear',
-            'Graphic, logo and digital design',
+            'Custom apparel and product manufacturing',
+            'Branding, printing and production services',
         ],
         image: imagePath('branding-manufacturing.jpg'),
-        imageAlt: 'A green field jacket from the specialist gear range',
-        icon: Palette,
+        imageAlt: 'Specialist apparel and branded product manufacturing',
+        icon: Factory,
     },
 ]

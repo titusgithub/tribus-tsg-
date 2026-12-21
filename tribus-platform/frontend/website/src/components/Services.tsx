@@ -1,7 +1,7 @@
 ﻿import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+
 import { services } from '../data/services'
-import ServiceCard from './ServiceCard'
 
 export default function Services() {
     return (
@@ -10,99 +10,128 @@ export default function Services() {
             aria-labelledby="services-heading"
             className="relative overflow-hidden bg-[#f5f6f8] py-20 sm:py-24 lg:py-28"
         >
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-56 top-12 h-140 w-140 rounded-full border border-slate-200"
-            />
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-32 top-28 h-90 w-90 rounded-full border border-slate-200/80"
-            />
+            <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+                {/* SECTION INTRO */}
+                <div className="grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
+                    <div>
+                        <div className="flex items-center gap-3">
+                            <span className="h-px w-9 bg-amber-500" />
 
-            <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-                <div className="mb-8 flex items-center justify-between border-b border-slate-200 pb-5">
-                    <div className="flex items-center gap-3">
-                        <span className="h-px w-9 bg-brand-gold" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">
-                            Our capabilities
-                        </span>
-                    </div>
-
-                    <span className="font-mono text-[10px] tracking-widest text-slate-400">
-                        01 / {String(services.length).padStart(2, '0')}
-                    </span>
-                </div>
-
-                <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-                    <div className="max-w-3xl">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700">
-                            The Tribus TSG portfolio
-                        </p>
+                            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">
+                                The Tribus portfolio
+                            </span>
+                        </div>
 
                         <h2
                             id="services-heading"
-                            className="mt-4 font-heading text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-brand-navy sm:text-5xl lg:text-[58px]"
+                            className="mt-5 max-w-3xl font-heading text-3xl font-bold leading-tight tracking-tight text-[#142238] sm:text-4xl lg:text-5xl"
                         >
-                            Different capabilities.
-                            <span className="mt-2 block text-slate-400">
-                                One integrated group.
+                            Specialist expertise.
+                            <span className="block text-amber-600">
+                                Connected solutions.
                             </span>
                         </h2>
                     </div>
 
-                    <div className="max-w-lg lg:justify-self-end">
-                        <p className="text-sm leading-7 text-slate-600 sm:text-[15px] sm:leading-8">
-                            From people and facilities to security
-                            technology, ICT infrastructure, specialist
-                            training and manufacturing, Tribus TSG brings
-                            complementary capabilities together to meet
-                            organisational needs.
+                    <div className="lg:justify-self-end">
+                        <p className="max-w-lg text-sm leading-7 text-slate-600">
+                            Tribus brings together four specialist divisions
+                            to help organisations manage risk, strengthen
+                            readiness and protect what matters most.
                         </p>
 
                         <Link
                             to="/services"
-                            className="group mt-6 inline-flex items-center gap-3 border-b border-brand-gold pb-2 text-xs font-bold text-brand-navy transition-colors hover:text-amber-700"
+                            className="mt-5 inline-flex items-center gap-2 border-b border-slate-400 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#142238] transition hover:border-amber-500 hover:text-amber-700"
                         >
-                            Explore the full portfolio
-                            <ArrowUpRight
-                                size={16}
-                                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                            />
+                            Discover our approach
+                            <ArrowUpRight size={15} />
                         </Link>
                     </div>
                 </div>
 
-                <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                    {services.map((service, index) => (
-                        <div key={service.slug} className="relative">
-                            <span className="pointer-events-none absolute right-5 top-5 z-10 font-mono text-[10px] tracking-widest text-white/80">
-                                {String(index + 1).padStart(2, '0')}
-                            </span>
-                            <ServiceCard service={service} />
-                        </div>
-                    ))}
+                {/* DIVISION LIST */}
+                <div className="mt-14 border-t border-slate-300 lg:mt-16">
+                    {services.map((service) => {
+                        const Icon = service.icon
+
+                        return (
+                            <Link
+                                key={service.slug}
+                                to={`/services/${service.slug}`}
+                                className="group grid gap-5 border-b border-slate-300 py-8 transition-colors hover:bg-white/70 sm:grid-cols-[72px_1fr_1fr_44px] sm:items-center sm:gap-7 sm:py-9"
+                            >
+                                {/* NUMBER */}
+                                <span className="font-mono text-sm text-amber-700">
+                                    {service.number}
+                                </span>
+
+                                {/* TITLE */}
+                                <div className="min-w-0">
+                                    <div className="mb-3 flex items-center gap-3">
+                                        <Icon
+                                            size={19}
+                                            strokeWidth={1.6}
+                                            className="shrink-0 text-amber-600"
+                                        />
+
+                                        <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                                            Specialist division
+                                        </span>
+                                    </div>
+
+                                    <h3 className="max-w-md font-heading text-xl font-bold leading-snug text-[#142238] transition-colors group-hover:text-amber-700 sm:text-2xl">
+                                        {service.title}
+                                    </h3>
+
+                                    {service.subtitle && (
+                                        <p className="mt-2 text-xs leading-6 text-slate-500">
+                                            {service.subtitle}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* DESCRIPTION */}
+                                <div className="min-w-0">
+                                    <p className="max-w-lg text-sm leading-7 text-slate-500">
+                                        {service.description}
+                                    </p>
+
+                                    {service.benefit && (
+                                        <p className="mt-3 text-xs font-semibold leading-5 text-[#142238]">
+                                            {service.benefit}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* ARROW */}
+                                <span className="flex size-10 items-center justify-center border border-slate-300 text-[#142238] transition group-hover:border-amber-500 group-hover:bg-amber-400">
+                                    <ArrowUpRight size={18} />
+                                </span>
+                            </Link>
+                        )
+                    })}
                 </div>
 
-                <div className="mt-14 flex flex-col gap-5 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                {/* BOTTOM CTA */}
+                <div className="mt-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
                     <div>
-                        <h3 className="font-heading text-xl font-semibold tracking-tight text-brand-navy">
-                            Looking for a specific capability?
+                        <h3 className="font-heading text-xl font-bold text-[#142238] sm:text-2xl">
+                            Every organisation has different requirements.
                         </h3>
-                        <p className="mt-2 text-sm leading-6 text-slate-500">
-                            Talk to our team about your organisation's
-                            requirements.
+
+                        <p className="mt-2 max-w-xl text-sm leading-7 text-slate-500">
+                            Talk to our team about the right combination of
+                            services for your operating environment.
                         </p>
                     </div>
 
                     <Link
                         to="/contact"
-                        className="group inline-flex min-h-12 w-fit items-center gap-3 bg-brand-navy px-6 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-slate-800"
+                        className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#142238] px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-white transition hover:bg-amber-500 hover:text-[#142238] sm:text-xs"
                     >
                         Discuss your requirements
-                        <ArrowRight
-                            size={16}
-                            className="transition-transform group-hover:translate-x-1"
-                        />
+                        <ArrowRight size={16} />
                     </Link>
                 </div>
             </div>

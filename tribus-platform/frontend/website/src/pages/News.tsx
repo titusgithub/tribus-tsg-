@@ -15,11 +15,21 @@ import {
     type NewsArticleSummary,
 } from '../data/news'
 
-function NewsImage({ src }: { src?: string | null }) {
+function NewsImage({
+    src,
+    fit = 'cover',
+}: {
+    src?: string | null
+    fit?: 'cover' | 'contain'
+}) {
     const [imageError, setImageError] = useState(false)
 
+    useEffect(() => {
+        setImageError(false)
+    }, [src])
+
     return (
-        <div className="relative h-full w-full overflow-hidden bg-slate-100">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-slate-100">
             {src && !imageError ? (
                 <img
                     src={src}
@@ -27,10 +37,14 @@ function NewsImage({ src }: { src?: string | null }) {
                     loading="lazy"
                     decoding="async"
                     onError={() => setImageError(true)}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={
+                        fit === 'contain'
+                            ? 'block max-h-[430px] max-w-full object-contain'
+                            : 'h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]'
+                    }
                 />
             ) : (
-                <div className="flex h-full items-center justify-center bg-linear-to-br from-brand-navy via-slate-800 to-slate-950">
+                <div className="flex h-full min-h-48 w-full items-center justify-center bg-linear-to-br from-brand-navy via-slate-800 to-slate-950">
                     <span className="text-[10px] font-bold tracking-[0.2em] text-white/60">
                         TRIBUS TSG
                     </span>
@@ -84,13 +98,13 @@ export default function News() {
                 path="/news"
             />
 
-            <main id="main-content" className="bg-[#FAFAF8]">
+            <main id="main-content" className="bg-[#F7F7F4]">
 
-                {/* Newsroom introduction */}
-                <header className="border-b border-slate-200 bg-white px-5 pb-10 pt-28 sm:px-8 sm:pb-12 sm:pt-32">
+                {/* Newsroom header */}
+                <header className="border-b border-slate-200/80 bg-white px-5 pb-10 pt-28 sm:px-8 sm:pb-12 sm:pt-32">
                     <div className="mx-auto max-w-7xl">
 
-                        <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
                             <Link
                                 to="/"
                                 className="transition-colors hover:text-orange-700"
@@ -98,35 +112,35 @@ export default function News() {
                                 Home
                             </Link>
                             <span>/</span>
-                            <span className="text-orange-700">
-                                Newsroom
-                            </span>
+                            <span className="text-orange-700">Newsroom</span>
                         </div>
 
-                        <div className="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+                        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
                             <div className="max-w-3xl">
                                 <div className="flex items-center gap-3">
-                                    <span className="h-1 w-9 rounded-full bg-orange-600" />
+                                    <span className="h-px w-8 bg-orange-600" />
                                     <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-700">
-                                        Stories and perspectives
+                                        Stories, updates & perspectives
                                     </span>
                                 </div>
 
-                                <h1 className="mt-4 font-heading text-4xl font-bold leading-[1.1] tracking-tight text-brand-navy sm:text-5xl lg:text-6xl">
+                                <h1 className="mt-4 font-heading text-4xl font-bold leading-[1.08] tracking-tight text-brand-navy sm:text-5xl lg:text-[3.8rem]">
                                     News & <span className="text-orange-600">Insights.</span>
                                 </h1>
 
-                                <p className="mt-5 max-w-xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-                                    Discover the latest developments, ideas and
-                                    stories from the people and projects shaping
-                                    Tribus TSG.
+                                <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
+                                    The latest developments, ideas and stories
+                                    from the people and projects shaping
+                                    safety, security and resilience.
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-4 border-t border-slate-200 pt-5 lg:min-w-44 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-                                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-orange-50 text-orange-600">
-                                    <Newspaper size={21} strokeWidth={1.6} />
-                                </div>
+                            <div className="flex items-center gap-4 border-t border-slate-200 pt-5 lg:min-w-40 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                                <Newspaper
+                                    size={25}
+                                    strokeWidth={1.4}
+                                    className="text-orange-600"
+                                />
 
                                 <div>
                                     <p className="font-heading text-3xl font-bold leading-none text-brand-navy tabular-nums">
@@ -141,18 +155,17 @@ export default function News() {
                     </div>
                 </header>
 
-                {/* Newsroom content */}
-                <section className="px-5 py-10 sm:px-8 sm:py-14">
+                {/* News content */}
+                <section className="px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
                     <div className="mx-auto max-w-7xl">
 
-                        {/* Section heading */}
                         <div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4">
                             <div>
                                 <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-orange-700">
-                                    From Tribus TSG
+                                    The latest
                                 </p>
                                 <h2 className="mt-1.5 font-heading text-xl font-bold text-brand-navy sm:text-2xl">
-                                    Latest stories
+                                    From Tribus TSG
                                 </h2>
                             </div>
 
@@ -163,11 +176,11 @@ export default function News() {
 
                         {/* Loading */}
                         {loading && (
-                            <div className="grid gap-6 lg:grid-cols-2">
-                                <div className="h-56 animate-pulse bg-slate-200" />
-                                <div className="space-y-5 py-5">
+                            <div className="grid gap-7 lg:grid-cols-[0.9fr_1.1fr]">
+                                <div className="h-80 animate-pulse bg-slate-200" />
+                                <div className="flex flex-col justify-center gap-5 py-5">
                                     <div className="h-3 w-28 animate-pulse bg-slate-200" />
-                                    <div className="h-7 w-4/5 animate-pulse bg-slate-200" />
+                                    <div className="h-8 w-4/5 animate-pulse bg-slate-200" />
                                     <div className="h-3 w-full animate-pulse bg-slate-200" />
                                     <div className="h-3 w-3/4 animate-pulse bg-slate-200" />
                                 </div>
@@ -178,7 +191,7 @@ export default function News() {
                         {!loading && error && (
                             <div
                                 role="alert"
-                                className="border border-red-200 bg-red-50 p-5 text-sm text-red-700"
+                                className="border-l-2 border-red-500 bg-white px-5 py-5 text-sm text-red-700"
                             >
                                 {error}
                             </div>
@@ -195,7 +208,7 @@ export default function News() {
                                 <h2 className="mt-4 font-heading text-xl font-bold text-brand-navy">
                                     No stories published yet.
                                 </h2>
-                                <p className="mt-2 text-xs text-slate-500">
+                                <p className="mt-2 text-xs leading-6 text-slate-500">
                                     Check back soon for the latest updates from Tribus TSG.
                                 </p>
                             </div>
@@ -204,28 +217,33 @@ export default function News() {
                         {/* Articles */}
                         {!loading && !error && featuredPost && (
                             <>
-                                {/* Featured story */}
-                                <article className="group mb-12 grid overflow-hidden border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-lg sm:grid-cols-[1fr_1fr]">
+                                {/* Featured article */}
+                                <article className="grid items-center gap-8 border-b border-slate-200 pb-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:pb-14">
 
+                                    {/* Featured image */}
                                     <Link
                                         to={`/news/${featuredPost.slug}`}
                                         aria-label={`Read ${featuredPost.title}`}
-                                        className="relative block h-56 overflow-hidden bg-slate-100 sm:h-auto sm:min-h-72"
+                                        className="group relative flex min-h-[260px] items-center justify-center overflow-hidden bg-slate-100 p-3 sm:min-h-[340px] lg:min-h-[380px] lg:p-4"
                                     >
-                                        <NewsImage src={featuredPost.coverImagePath} />
+                                        <NewsImage
+                                            src={featuredPost.coverImagePath}
+                                            fit="contain"
+                                        />
 
-                                        <span className="absolute left-4 top-4 bg-orange-600 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.15em] text-white">
+                                        <span className="absolute left-5 top-5 bg-orange-600 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.15em] text-white">
                                             Featured story
                                         </span>
 
-                                        <span className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-navy shadow-sm transition-colors group-hover:bg-orange-600 group-hover:text-white">
-                                            <ArrowUpRight size={16} />
+                                        <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-navy shadow-sm transition-colors group-hover:bg-orange-600 group-hover:text-white">
+                                            <ArrowUpRight size={17} />
                                         </span>
                                     </Link>
 
-                                    <div className="flex flex-col justify-center p-5 sm:p-7 lg:p-10">
+                                    {/* Featured story details */}
+                                    <div className="flex flex-col justify-center py-2 lg:py-6">
                                         <div className="flex flex-wrap items-center gap-3">
-                                            <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-orange-700">
+                                            <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-orange-700">
                                                 {featuredPost.category}
                                             </span>
 
@@ -237,52 +255,54 @@ export default function News() {
                                             </span>
                                         </div>
 
-                                        <h2 className="mt-4 font-heading text-xl font-bold leading-snug text-brand-navy transition-colors group-hover:text-orange-700 sm:text-2xl lg:text-3xl">
+                                        <h2 className="mt-5 max-w-xl font-heading text-2xl font-bold leading-tight text-brand-navy transition-colors group-hover:text-orange-700 sm:text-3xl lg:text-[2.5rem]">
                                             {featuredPost.title}
                                         </h2>
 
-                                        <p className="mt-3 line-clamp-3 text-xs leading-6 text-slate-500 sm:text-sm">
+                                        <p className="mt-5 max-w-xl text-sm leading-7 text-slate-500 sm:text-[15px] sm:leading-8">
                                             {featuredPost.summary}
                                         </p>
 
                                         <Link
                                             to={`/news/${featuredPost.slug}`}
-                                            className="mt-6 inline-flex w-fit items-center gap-2 bg-brand-navy px-4 py-3 text-[9px] font-bold uppercase tracking-[0.13em] text-white transition-colors hover:bg-orange-600"
+                                            className="mt-7 inline-flex w-fit items-center gap-3 border-b border-orange-600 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-navy transition-colors hover:text-orange-700"
                                         >
-                                            Read story
-                                            <ArrowRight size={14} />
+                                            Read full story
+                                            <ArrowRight size={15} />
                                         </Link>
                                     </div>
                                 </article>
 
-                                {/* Remaining stories */}
+                                {/* More articles */}
                                 {remainingPosts.length > 0 && (
-                                    <section>
-                                        <div className="mb-6 flex items-center justify-between">
-                                            <div className="flex items-center gap-3">
-                                                <span className="h-5 w-1 rounded-full bg-orange-600" />
-                                                <h2 className="font-heading text-lg font-bold text-brand-navy">
+                                    <section className="mt-12 pt-2 lg:mt-14">
+                                        <div className="mb-7 flex items-center justify-between">
+                                            <div>
+                                                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-orange-700">
+                                                    Explore more
+                                                </p>
+                                                <h2 className="mt-1.5 font-heading text-xl font-bold text-brand-navy sm:text-2xl">
                                                     More from Tribus
                                                 </h2>
                                             </div>
 
-                                            <span className="text-[9px] text-slate-400">
-                                                {remainingPosts.length} more
+                                            <span className="text-[10px] text-slate-400">
+                                                {remainingPosts.length} more {remainingPosts.length === 1 ? 'story' : 'stories'}
                                             </span>
                                         </div>
 
-                                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                                        <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                                             {remainingPosts.map((post) => (
                                                 <article
                                                     key={post.slug}
-                                                    className="group min-w-0 overflow-hidden border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg"
+                                                    className="group min-w-0"
                                                 >
                                                     <Link
                                                         to={`/news/${post.slug}`}
                                                         aria-label={`Read ${post.title}`}
                                                         className="block"
                                                     >
-                                                        <div className="relative h-36 overflow-hidden bg-slate-100 sm:h-40">
+                                                        <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
                                                             <NewsImage src={post.coverImagePath} />
 
                                                             <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-navy opacity-0 shadow-sm transition-all group-hover:opacity-100">
@@ -290,7 +310,7 @@ export default function News() {
                                                             </span>
                                                         </div>
 
-                                                        <div className="p-4">
+                                                        <div className="pt-4">
                                                             <div className="flex flex-wrap items-center gap-2">
                                                                 <span className="text-[8px] font-bold uppercase tracking-[0.13em] text-orange-700">
                                                                     {post.category}
@@ -303,15 +323,15 @@ export default function News() {
                                                                 </span>
                                                             </div>
 
-                                                            <h3 className="mt-2 line-clamp-2 font-heading text-sm font-bold leading-snug text-brand-navy transition-colors group-hover:text-orange-700">
+                                                            <h3 className="mt-2 line-clamp-2 font-heading text-base font-bold leading-snug text-brand-navy transition-colors group-hover:text-orange-700">
                                                                 {post.title}
                                                             </h3>
 
-                                                            <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-slate-500">
+                                                            <p className="mt-2 line-clamp-2 text-xs leading-6 text-slate-500">
                                                                 {post.summary}
                                                             </p>
 
-                                                            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[8px] font-bold uppercase tracking-[0.13em] text-brand-navy transition-colors group-hover:text-orange-700">
+                                                            <div className="mt-4 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.13em] text-brand-navy transition-colors group-hover:text-orange-700">
                                                                 Read story
                                                                 <ArrowRight
                                                                     size={13}
@@ -330,26 +350,26 @@ export default function News() {
                     </div>
                 </section>
 
-                {/* Closing section */}
-                <section className="border-t border-slate-200 bg-white px-5 py-9 sm:px-8 sm:py-11">
-                    <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                {/* Closing CTA */}
+                <section className="border-t border-slate-200 bg-white px-5 py-10 sm:px-8 sm:py-12">
+                    <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
                         <div>
                             <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-orange-700">
-                                Tribus TSG
+                                Get to know Tribus
                             </p>
 
                             <h2 className="mt-2 font-heading text-xl font-bold text-brand-navy sm:text-2xl">
-                                Get to know the people behind the progress.
+                                The people and purpose behind the progress.
                             </h2>
 
-                            <p className="mt-2 text-xs text-slate-500">
-                                Discover our work, our people and what drives us.
+                            <p className="mt-2 text-xs leading-6 text-slate-500">
+                                Discover our capabilities, our values and the work we do.
                             </p>
                         </div>
 
                         <Link
                             to="/about"
-                            className="inline-flex w-fit shrink-0 items-center gap-3 bg-orange-600 px-5 py-3 text-[9px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-brand-navy"
+                            className="inline-flex w-fit shrink-0 items-center gap-3 bg-brand-navy px-5 py-3.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-orange-600"
                         >
                             Discover Tribus
                             <ArrowUpRight size={14} />

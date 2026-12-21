@@ -8,6 +8,7 @@ import {
     X,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+
 import PageMeta from '../components/PageMeta'
 import { services } from '../data/services'
 
@@ -17,33 +18,27 @@ const galleryImagePath = (filename: string) =>
 const securityGuardingPhotos = [
     {
         filename: 'IMG_1917.JPG',
-        imageAlt: 'Two security officers standing inside a shopping centre',
-        position: 'center',
+        imageAlt: 'Security officers working inside a shopping centre',
     },
     {
         filename: 'IMG_1946.JPG',
-        imageAlt: 'A security officer on duty at a shopping centre entrance',
-        position: 'center',
+        imageAlt: 'Security officer on duty at a shopping centre entrance',
     },
     {
         filename: 'IMG_1959.JPG',
-        imageAlt: 'A security officer assisting with X-ray baggage screening',
-        position: 'center',
+        imageAlt: 'Security officer assisting with baggage screening',
     },
     {
         filename: 'IMG_1970.JPG',
-        imageAlt: 'A security officer monitoring an X-ray baggage scanner',
-        position: 'center',
+        imageAlt: 'Security officer monitoring an X-ray baggage scanner',
     },
     {
         filename: 'IMG_2014.JPG',
-        imageAlt: 'A security officer monitoring a desk while using a radio',
-        position: 'center',
+        imageAlt: 'Security officer monitoring operations',
     },
     {
         filename: 'IMG_2025.JPG',
-        imageAlt: 'A security officer on patrol at a pedestrian entrance',
-        position: 'center',
+        imageAlt: 'Security officer on patrol at a pedestrian entrance',
     },
 ]
 
@@ -51,44 +46,29 @@ type GalleryEntry = {
     service: (typeof services)[number]
     image: string
     imageAlt: string
-    position: string
 }
 
-const galleryEntries: GalleryEntry[] = services.flatMap((service) =>
-    service.slug === 'security-guarding'
-        ? securityGuardingPhotos.map((photo) => ({
-              service,
-              image: galleryImagePath(photo.filename),
-              imageAlt: photo.imageAlt,
-              position: photo.position,
-          }))
-        : [
-              {
-                  service,
-                  image: service.image,
-                  imageAlt: service.imageAlt,
-                  position: 'center',
-              },
-          ],
+const securityService = services.find(
+    (service) => service.slug === 'facilities-management-hr-services',
 )
 
-// Put one representative photograph from every department first.
-// Additional Security Guarding photographs follow afterwards.
-const allWorkEntries: GalleryEntry[] = [
-    ...services
-        .map((service) =>
-            galleryEntries.find(
-                (entry) => entry.service.slug === service.slug,
-            ),
-        )
-        .filter((entry): entry is GalleryEntry => entry !== undefined),
+const securityGalleryEntries: GalleryEntry[] = securityService
+    ? securityGuardingPhotos.map((photo) => ({
+          service: securityService,
+          image: galleryImagePath(photo.filename),
+          imageAlt: photo.imageAlt,
+      }))
+    : []
 
-    ...galleryEntries.filter(
-        (entry) => entry.service.slug === 'security-guarding'
-            && entry.image !== galleryEntries.find(
-                (item) => item.service.slug === 'security-guarding',
-            )?.image,
-    ),
+const departmentEntries: GalleryEntry[] = services.map((service) => ({
+    service,
+    image: service.image,
+    imageAlt: service.imageAlt,
+}))
+
+const allWorkEntries: GalleryEntry[] = [
+    ...departmentEntries,
+    ...securityGalleryEntries,
 ]
 
 const galleryFilters = [
@@ -100,24 +80,15 @@ const galleryFilters = [
     ...services.map((service) => ({
         slug: service.slug,
         label: service.title,
-        count: galleryEntries.filter(
-            (entry) => entry.service.slug === service.slug,
-        ).length,
+        count:
+            departmentEntries.filter(
+                (entry) => entry.service.slug === service.slug,
+            ).length +
+            (service.slug === 'facilities-management-hr-services'
+                ? securityGalleryEntries.length
+                : 0),
     })),
 ]
-
-function getGalleryLayout(index: number) {
-    const layouts = [
-        'lg:col-span-8 lg:row-span-4',
-        'lg:col-span-4 lg:row-span-2',
-        'lg:col-span-4 lg:row-span-2',
-        'lg:col-span-4 lg:row-span-3',
-        'lg:col-span-4 lg:row-span-3',
-        'lg:col-span-4 lg:row-span-3',
-    ]
-
-    return layouts[index % layouts.length]
-}
 
 export default function Gallery() {
     const [activeFilter, setActiveFilter] = useState('all')
@@ -126,7 +97,7 @@ export default function Gallery() {
     const visibleEntries =
         activeFilter === 'all'
             ? allWorkEntries
-            : galleryEntries.filter(
+            : allWorkEntries.filter(
                   (entry) => entry.service.slug === activeFilter,
               )
 
@@ -170,8 +141,8 @@ export default function Gallery() {
                 setSelectedIndex((current) =>
                     current === null
                         ? null
-                        : (current - 1 + visibleEntries.length)
-                            % visibleEntries.length,
+                        : (current - 1 + visibleEntries.length) %
+                          visibleEntries.length,
                 )
             }
         }
@@ -192,102 +163,130 @@ export default function Gallery() {
                 path="/gallery"
             />
 
-            <main id="main-content" className="bg-[#F6F5F1] text-brand-navy">
-
+            <main
+                id="main-content"
+                className="min-w-0 overflow-hidden bg-[#F7F7F5] text-brand-navy"
+            >
                 {/* HERO */}
-                <section className="relative isolate flex min-h-[620px] items-end overflow-hidden bg-brand-navy text-white sm:min-h-[680px]">
-                    {galleryEntries[0] && (
-                        <img
-                            src={galleryEntries[0].image}
-                            alt={galleryEntries[0].imageAlt}
-                            fetchPriority="high"
-                            decoding="async"
-                            className="absolute inset-0 -z-20 h-full w-full object-cover"
-                        />
-                    )}
+                <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#091729] text-white">
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(199,151,65,0.14),transparent_32%)]" />
 
-                    <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#081323]/95 via-[#081323]/75 to-[#081323]/20" />
-                    <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#081323]/80 via-transparent to-[#081323]/20" />
+                    <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 pb-12 pt-[calc(76px+2rem)] sm:px-8 sm:pb-14 sm:pt-[calc(76px+2.5rem)] md:grid-cols-2 md:gap-10 md:py-0 md:pt-[calc(76px+2.5rem)] lg:gap-16 lg:px-10 lg:pt-[calc(76px+3rem)]">
+                        {/* HERO TEXT */}
+                        <div className="relative z-10 min-w-0">
+                            <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-brand-gold">
+                                <span className="h-px w-8 bg-brand-gold" />
+                                Tribus TSG / Our portfolio
+                            </div>
 
-                    <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] border-l border-white/10 lg:block" />
-                    <div className="pointer-events-none absolute right-[14%] top-0 hidden h-full w-px bg-white/10 lg:block" />
-
-                    <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-36 sm:px-8 sm:pb-20 lg:pb-24">
-                        <div className="max-w-4xl">
-                            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-brand-gold">
-                                <span className="h-px w-9 bg-brand-gold" />
-                                Tribus TSG / Visual portfolio
-                            </p>
-
-                            <h1 className="mt-8 max-w-4xl font-heading text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-8xl">
-                                Our work.
-                                <span className="mt-2 block text-white/65">
-                                    In focus.
+                            <h1 className="mt-6 max-w-xl font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl xl:text-7xl">
+                                A closer look at
+                                <span className="mt-2 block text-white/55">
+                                    what we do.
                                 </span>
                             </h1>
 
-                            <div className="mt-8 flex flex-col gap-8 border-t border-white/20 pt-6 sm:flex-row sm:items-end sm:justify-between">
-                                <p className="max-w-lg text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
-                                    Discover the people, projects and capabilities behind every department of Tribus TSG.
-                                </p>
+                            <p className="mt-7 max-w-lg text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
+                                A view of the people, projects and specialist
+                                capabilities that make Tribus an integrated
+                                safety, security and resilience partner.
+                            </p>
 
+                            <div className="mt-9 flex flex-wrap items-center gap-5">
                                 <a
                                     href="#gallery-collection"
-                                    className="inline-flex w-fit shrink-0 items-center gap-4 border-b border-brand-gold pb-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:text-brand-gold"
+                                    className="inline-flex min-h-12 items-center gap-3 bg-brand-gold px-6 py-4 text-[10px] font-bold uppercase tracking-[0.15em] text-[#091729] transition hover:bg-white"
                                 >
-                                    Explore our work
+                                    Explore the gallery
                                     <ArrowRight size={16} />
                                 </a>
+
+                                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                                    People. Expertise. Delivery.
+                                </span>
                             </div>
                         </div>
-                    </div>
 
-                    <div className="absolute bottom-8 right-8 hidden items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/55 lg:flex">
-                        <span>01</span>
-                        <span className="h-px w-12 bg-white/40" />
-                        <span>Our capabilities</span>
+                        {/* HERO IMAGE */}
+                        <div className="relative min-w-0 md:self-center">
+                            <div className="absolute -right-4 -top-4 h-20 w-20 border-r border-t border-brand-gold/60" />
+
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#14263B]">
+                                <img
+                                    src={galleryImagePath('IMG_1917.JPG')}
+                                    alt="Tribus security officers at work"
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    className="h-full w-full object-cover"
+                                />
+
+                                <div className="absolute inset-0 bg-linear-to-t from-[#071323]/75 via-transparent to-transparent" />
+
+                                <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-3 p-5 sm:p-7">
+                                    <div>
+                                        <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-gold">
+                                            In the field
+                                        </p>
+
+                                        <p className="mt-2 max-w-xs font-heading text-lg font-semibold text-white sm:text-xl">
+                                            Professionalism in every detail.
+                                        </p>
+                                    </div>
+
+                                    <span className="grid h-10 w-10 shrink-0 place-items-center border border-white/35 text-white">
+                                        <ArrowUpRight size={18} />
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="absolute -bottom-4 -left-4 h-16 w-16 border-b border-l border-brand-gold/60" />
+                        </div>
                     </div>
                 </section>
 
-                {/* INTRODUCTION AND DEPARTMENT FILTERS */}
+                {/* INTRODUCTION */}
                 <section
                     id="gallery-collection"
-                    className="scroll-mt-20 px-5 pb-8 pt-16 sm:px-8 sm:pt-20 lg:pt-24"
+                    className="scroll-mt-24 px-5 pb-5 pt-14 sm:px-8 sm:pt-16 lg:px-10 lg:pt-20"
                 >
                     <div className="mx-auto max-w-7xl">
-                        <div className="grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
+                        <div className="grid gap-7 border-b border-slate-200 pb-9 lg:grid-cols-[1fr_0.65fr] lg:items-end">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-700">
-                                    The portfolio
+                                <p className="text-[10px] font-bold uppercase tracking-[0.23em] text-amber-700">
+                                    The Tribus portfolio
                                 </p>
 
-                                <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold leading-tight tracking-[-0.035em] text-brand-navy sm:text-4xl lg:text-5xl">
-                                    One organisation.
+                                <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-[2.8rem]">
+                                    Different capabilities.
                                     <span className="block text-slate-400">
-                                        Multiple capabilities.
+                                        One integrated approach.
                                     </span>
                                 </h2>
                             </div>
 
-                            <div className="flex items-end justify-between gap-5 border-t border-slate-300 pt-5 lg:justify-end lg:border-t-0 lg:pt-0">
-                                <p className="max-w-sm text-xs leading-6 text-slate-600 sm:text-sm">
-                                    Explore our work across every department, from security operations and technology to training and consultancy.
+                            <div className="flex items-end justify-between gap-5 lg:justify-end">
+                                <p className="max-w-sm text-xs leading-6 text-slate-600 sm:text-sm sm:leading-7">
+                                    Explore selected views of our work across
+                                    security operations, technology, training
+                                    and specialist services.
                                 </p>
 
-                                <div className="shrink-0 text-right">
-                                    <span className="block font-heading text-3xl font-semibold tracking-tight text-brand-navy">
+                                <div className="shrink-0 border-l border-slate-300 pl-4">
+                                    <span className="block font-heading text-3xl font-semibold leading-none tabular-nums text-brand-navy">
                                         {String(visibleEntries.length).padStart(2, '0')}
                                     </span>
-                                    <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500">
+
+                                    <span className="mt-2 block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500">
                                         Images
                                     </span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="mt-12 border-y border-slate-300">
+                        {/* FILTERS */}
+                        <div className="-mx-5 mt-7 overflow-x-auto px-5 sm:mx-0 sm:px-0">
                             <div
-                                className="flex gap-7 overflow-x-auto"
+                                className="flex min-w-max items-center gap-2 sm:flex-wrap"
                                 role="group"
                                 aria-label="Filter gallery by department"
                             >
@@ -304,21 +303,23 @@ export default function Gallery() {
                                                 setActiveFilter(filter.slug)
                                                 setSelectedIndex(null)
                                             }}
-                                            className={`relative flex shrink-0 items-center gap-2 py-5 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${
+                                            className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-[9px] font-bold uppercase tracking-[0.12em] transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:text-[10px] ${
                                                 isActive
-                                                    ? 'text-brand-navy'
-                                                    : 'text-slate-500 hover:text-brand-navy'
+                                                    ? 'border-brand-navy bg-brand-navy text-white'
+                                                    : 'border-slate-200 bg-white text-slate-600 hover:border-brand-gold hover:text-brand-navy'
                                             }`}
                                         >
                                             {filter.label}
 
-                                            <span className="text-[9px] font-medium text-slate-400">
+                                            <span
+                                                className={`text-[9px] ${
+                                                    isActive
+                                                        ? 'text-brand-gold'
+                                                        : 'text-slate-400'
+                                                }`}
+                                            >
                                                 {String(filter.count).padStart(2, '0')}
                                             </span>
-
-                                            {isActive && (
-                                                <span className="absolute bottom-0 left-0 h-[2px] w-full bg-brand-gold" />
-                                            )}
                                         </button>
                                     )
                                 })}
@@ -327,95 +328,75 @@ export default function Gallery() {
                     </div>
                 </section>
 
-                {/* ALL DEPARTMENTS GALLERY */}
-                <section className="px-5 pb-20 pt-5 sm:px-8 sm:pb-24">
+                {/* GALLERY GRID */}
+                <section className="px-5 pb-16 pt-7 sm:px-8 sm:pb-20 lg:px-10">
                     <div className="mx-auto max-w-7xl">
                         {visibleEntries.length > 0 ? (
-                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:auto-rows-[105px] lg:grid-cols-12 lg:gap-5">
-                                {visibleEntries.map(
-                                    (
-                                        {
-                                            service,
-                                            image,
-                                            imageAlt,
-                                            position,
-                                        },
-                                        index,
-                                    ) => {
-                                        const Icon = service.icon
-                                        const featured = index === 0
+                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                                {visibleEntries.map((entry, index) => {
+                                    const Icon = entry.service.icon
 
-                                        return (
-                                            <button
-                                                key={`${service.slug}-${image}`}
-                                                type="button"
-                                                onClick={() =>
-                                                    setSelectedIndex(index)
-                                                }
-                                                aria-label={`View ${service.title}: ${imageAlt}`}
-                                                className={`group relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden border border-slate-200/70 bg-white text-left transition duration-500 hover:border-brand-gold/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600 sm:min-h-[320px] lg:min-h-0 ${getGalleryLayout(index)}`}
-                                            >
-                                                <div className="absolute inset-0 -z-20 overflow-hidden bg-slate-200">
-                                                    <img
-                                                        src={image}
-                                                        alt={imageAlt}
-                                                        loading={index < services.length ? 'eager' : 'lazy'}
-                                                        decoding="async"
-                                                        style={{
-                                                            objectPosition: position,
-                                                        }}
-                                                        className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.035]"
-                                                    />
-                                                </div>
+                                    return (
+                                        <button
+                                            key={`${entry.service.slug}-${entry.image}`}
+                                            type="button"
+                                            onClick={() =>
+                                                setSelectedIndex(index)
+                                            }
+                                            aria-label={`View ${entry.service.title}: ${entry.imageAlt}`}
+                                            className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
+                                        >
+                                            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                                                <img
+                                                    src={entry.image}
+                                                    alt={entry.imageAlt}
+                                                    loading={index < 2 ? 'eager' : 'lazy'}
+                                                    decoding="async"
+                                                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                />
 
-                                                <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#081323]/90 via-[#081323]/15 to-transparent transition-colors duration-500 group-hover:from-[#081323]/80" />
+                                                <div className="absolute inset-0 bg-linear-to-t from-[#071323]/75 via-transparent to-[#071323]/10" />
 
-                                                <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
-                                                    <span className="border border-white/35 bg-[#081323]/40 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
-                                                        {service.title}
-                                                    </span>
-
-                                                    <span className="grid h-10 w-10 shrink-0 place-items-center border border-white/45 text-white transition-all duration-300 group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy">
-                                                        <ArrowUpRight size={17} />
+                                                <div className="absolute left-4 top-4">
+                                                    <span className="inline-flex max-w-full items-center rounded-sm border border-white/30 bg-[#091729]/65 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                                                        {entry.service.title}
                                                     </span>
                                                 </div>
 
-                                                <div className="p-5 sm:p-6 lg:p-7">
-                                                    <div className="mb-3 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.18em] text-brand-gold">
-                                                        <Icon size={14} />
-                                                        <span>{service.number}</span>
-                                                        <span className="h-px w-6 bg-brand-gold/60" />
-                                                        <span>Tribus TSG</span>
-                                                    </div>
+                                                <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/50 bg-black/15 text-white transition group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy">
+                                                    <ArrowUpRight size={16} />
+                                                </span>
+                                            </div>
 
-                                                    <h3
-                                                        className={`max-w-xl font-heading font-semibold leading-tight tracking-tight text-white ${
-                                                            featured
-                                                                ? 'text-3xl sm:text-4xl lg:text-5xl'
-                                                                : 'text-2xl sm:text-3xl'
-                                                        }`}
-                                                    >
-                                                        {service.title}
-                                                    </h3>
-
-                                                    <p className="mt-3 max-w-lg text-xs leading-6 text-white/75">
-                                                        {imageAlt}
-                                                    </p>
-
-                                                    <div className="mt-5 flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.18em] text-white/90">
-                                                        View photograph
-                                                        <span className="h-px w-8 bg-brand-gold transition-all duration-300 group-hover:w-14" />
-                                                    </div>
+                                            <div className="flex flex-1 flex-col p-5 sm:p-5 lg:p-6">
+                                                <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.17em] text-amber-700">
+                                                    <Icon size={14} />
+                                                    <span>{entry.service.number}</span>
+                                                    <span className="h-px w-6 bg-amber-500" />
+                                                    <span>Tribus TSG</span>
                                                 </div>
-                                            </button>
-                                        )
-                                    },
-                                )}
+
+                                                <h3 className="mt-3 font-heading text-lg font-semibold leading-snug text-brand-navy">
+                                                    {entry.service.title}
+                                                </h3>
+
+                                                <p className="mt-2 flex-1 text-xs leading-6 text-slate-600">
+                                                    {entry.imageAlt}
+                                                </p>
+
+                                                <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4 text-[9px] font-bold uppercase tracking-[0.15em] text-slate-700 transition-colors group-hover:text-amber-700">
+                                                    View photograph
+                                                    <span className="h-px w-7 bg-amber-500 transition-all group-hover:w-12" />
+                                                </div>
+                                            </div>
+                                        </button>
+                                    )
+                                })}
                             </div>
                         ) : (
-                            <div className="border-y border-slate-300 py-20 text-center">
+                            <div className="border-y border-slate-200 py-20 text-center">
                                 <Images
-                                    size={30}
+                                    size={32}
                                     className="mx-auto text-slate-400"
                                 />
 
@@ -424,46 +405,53 @@ export default function Gallery() {
                                 </p>
 
                                 <p className="mt-2 text-sm text-slate-500">
-                                    Photographs for this department will be added as projects are documented.
+                                    Photographs for this department will be
+                                    added as projects are documented.
                                 </p>
                             </div>
                         )}
 
-                        <div className="mt-8 flex items-center justify-between border-t border-slate-300 pt-5">
-                            <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-slate-500">
-                                Tribus TSG / All departments
+                        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+                            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                                Tribus TSG / Visual portfolio
                             </p>
 
-                            <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-slate-500">
-                                {visibleEntries.length} {visibleEntries.length === 1 ? 'image' : 'images'}
+                            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                                Showing {visibleEntries.length}{' '}
+                                {visibleEntries.length === 1 ? 'image' : 'images'}
                             </p>
                         </div>
                     </div>
                 </section>
 
                 {/* CONTACT CTA */}
-                <section className="bg-brand-navy px-5 py-16 text-white sm:px-8 sm:py-20">
-                    <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+                <section className="relative overflow-hidden bg-[#091729] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+                    <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/7" />
+                    <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-brand-gold/15" />
+
+                    <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
                         <div className="max-w-3xl">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-gold">
-                                The next project
+                            <p className="text-[10px] font-bold uppercase tracking-[0.23em] text-brand-gold">
+                                Start a conversation
                             </p>
 
-                            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-                                Every great outcome
+                            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+                                What can we help
                                 <span className="text-brand-gold">
-                                    {' '}starts with a conversation.
+                                    {' '}you achieve?
                                 </span>
                             </h2>
 
                             <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300">
-                                Tell us what your organisation needs. Let's explore how our expertise can support your next step.
+                                Tell us about your organisation's needs and
+                                discover how our integrated capabilities can
+                                help protect what matters most.
                             </p>
                         </div>
 
                         <Link
                             to="/contact"
-                            className="inline-flex w-fit items-center gap-5 border border-brand-gold px-6 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-gold transition hover:bg-brand-gold hover:text-brand-navy"
+                            className="inline-flex min-h-12 w-fit items-center justify-center gap-5 border border-brand-gold px-6 py-4 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-gold transition duration-300 hover:bg-brand-gold hover:text-brand-navy"
                         >
                             Talk to our team
                             <ArrowUpRight size={17} />
@@ -474,10 +462,15 @@ export default function Gallery() {
 
             {/* FULL-SCREEN IMAGE VIEWER */}
             {selectedEntry && (
-                <div className="fixed inset-0 z-[60] flex flex-col bg-[#070D18]/[0.98] px-4 py-5 text-white backdrop-blur-xl sm:px-8 sm:py-7">
-                    <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-5">
+                <div
+                    className="fixed inset-0 z-60 flex flex-col bg-[#070D18]/98 px-3 py-4 text-white backdrop-blur-xl sm:px-6 sm:py-6 lg:px-8"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="gallery-preview-title"
+                >
+                    <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
                         <div className="min-w-0">
-                            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-gold">
+                            <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-brand-gold sm:text-[9px]">
                                 Tribus TSG / {selectedEntry.service.title}
                             </p>
 
@@ -493,25 +486,18 @@ export default function Gallery() {
                             type="button"
                             aria-label="Close image preview"
                             onClick={() => setSelectedIndex(null)}
-                            className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 text-white transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-brand-gold"
+                            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-brand-gold sm:h-11 sm:w-11"
                         >
                             <X size={19} />
                         </button>
                     </div>
 
-                    <div className="relative mx-auto my-5 flex min-h-0 w-full max-w-7xl flex-1 items-center justify-center">
-                        <div
-                            className="flex h-full w-full items-center justify-center"
-                            role="dialog"
-                            aria-modal="true"
-                            aria-labelledby="gallery-preview-title"
-                        >
-                            <img
-                                src={selectedEntry.image}
-                                alt={selectedEntry.imageAlt}
-                                className="max-h-full max-w-full object-contain"
-                            />
-                        </div>
+                    <div className="relative mx-auto my-4 flex min-h-0 w-full max-w-7xl flex-1 items-center justify-center sm:my-6">
+                        <img
+                            src={selectedEntry.image}
+                            alt={selectedEntry.imageAlt}
+                            className="max-h-full max-w-full object-contain"
+                        />
 
                         {visibleEntries.length > 1 && (
                             <>
@@ -519,7 +505,7 @@ export default function Gallery() {
                                     type="button"
                                     aria-label="Previous image"
                                     onClick={() => moveImage(-1)}
-                                    className="absolute left-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/25 bg-black/30 text-white backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:left-3"
+                                    className="absolute left-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:left-3 sm:h-12 sm:w-12"
                                 >
                                     <ArrowLeft size={19} />
                                 </button>
@@ -528,7 +514,7 @@ export default function Gallery() {
                                     type="button"
                                     aria-label="Next image"
                                     onClick={() => moveImage(1)}
-                                    className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/25 bg-black/30 text-white backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:right-3"
+                                    className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:right-3 sm:h-12 sm:w-12"
                                 >
                                     <ArrowRight size={19} />
                                 </button>
@@ -536,8 +522,8 @@ export default function Gallery() {
                         )}
                     </div>
 
-                    <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 border-t border-white/15 pt-4">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                    <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 border-t border-white/15 pt-4">
+                        <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.15em] text-white/55 sm:text-[10px]">
                             {String((selectedIndex ?? 0) + 1).padStart(2, '0')}
                             {' / '}
                             {String(visibleEntries.length).padStart(2, '0')}
@@ -546,7 +532,7 @@ export default function Gallery() {
                         <Link
                             to={`/services/${selectedEntry.service.slug}`}
                             onClick={() => setSelectedIndex(null)}
-                            className="inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.16em] text-brand-gold transition hover:text-amber-200"
+                            className="inline-flex items-center gap-2 text-right text-[8px] font-bold uppercase tracking-[0.12em] text-brand-gold transition hover:text-amber-200 sm:text-[9px]"
                         >
                             Explore this department
                             <ArrowUpRight size={14} />
