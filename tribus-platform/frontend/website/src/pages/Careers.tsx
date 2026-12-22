@@ -33,6 +33,8 @@ const benefits = [
     },
 ]
 
+const careersImage = `${import.meta.env.BASE_URL}images/terence.jpg`
+
 export default function Careers() {
     const [openings, setOpenings] = useState<CareerOpeningSummary[]>([])
     const [loading, setLoading] = useState(true)
@@ -128,13 +130,14 @@ export default function Careers() {
                             </div>
                         </div>
 
+                        {/* LOCAL CAREERS IMAGE */}
                         <div className="relative min-w-0 md:self-center">
                             <div className="absolute -right-3 -top-3 h-20 w-20 border-r border-t border-amber-400/60 sm:-right-5 sm:-top-5" />
 
                             <div className="relative aspect-[5/4] w-full overflow-hidden bg-[#1a2c40]">
                                 <img
-                                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
-                                    alt="Professionals collaborating in a workplace"
+                                    src={careersImage}
+                                    alt="Tribus TSG"
                                     loading="eager"
                                     fetchPriority="high"
                                     decoding="async"

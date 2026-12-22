@@ -54,31 +54,33 @@ export default function ServicesPage() {
 
             <main id="main-content" className="overflow-hidden bg-white">
                 {/* HERO */}
-                <section className="relative isolate flex min-h-[480px] overflow-hidden bg-[#101c30] text-white sm:min-h-[520px] lg:min-h-[560px]">
-                    <div className="absolute inset-0 -z-10">
+                <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#091729] text-white lg:h-[100svh] lg:min-h-[680px] lg:max-h-[900px]">
+                    <div className="absolute inset-0 -z-20">
                         <img
                             src={`${import.meta.env.BASE_URL}images/security-systems.jpg`}
                             alt="Integrated security and technology operations"
-                            className="h-full w-full object-cover object-center opacity-30"
+                            className="h-full w-full object-cover object-center opacity-35"
                         />
-
-                        <div className="absolute inset-0 bg-linear-to-r from-[#101c30] via-[#101c30]/90 to-[#101c30]/55" />
-                        <div className="absolute inset-0 bg-linear-to-t from-[#101c30]/80 via-transparent to-[#101c30]/20" />
                     </div>
 
-                    <div className="mx-auto flex w-full max-w-7xl flex-col justify-center px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:px-12 lg:pt-36">
+                    <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#091729] via-[#091729]/90 to-[#091729]/50" />
+                    <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#091729]/85 via-transparent to-[#091729]/25" />
+
+                    <div className="pointer-events-none absolute -right-40 top-1/4 -z-10 size-[540px] rounded-full border border-white/[0.07]" />
+                    <div className="pointer-events-none absolute -right-20 top-[30%] -z-10 size-[380px] rounded-full border border-brand-gold/15" />
+
+                    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-8 pt-[100px] sm:px-8 sm:pt-[110px] lg:px-12 lg:pb-5 lg:pt-[76px]">
                         <div className="max-w-4xl">
                             <div className="flex items-center gap-3">
-                                <span className="h-px w-8 bg-amber-400" />
-
-                                <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-amber-300 sm:text-[10px]">
-                                    What we do / Tribus TSG
+                                <span className="h-px w-9 bg-brand-gold" />
+                                <span className="text-[9px] font-bold uppercase tracking-[0.23em] text-brand-gold sm:text-[10px]">
+                                    Our services / Tribus TSG
                                 </span>
                             </div>
 
-                            <h1 className="mt-6 max-w-4xl font-heading text-[clamp(2.25rem,6vw,5rem)] font-bold leading-[1.06] tracking-[-0.04em]">
+                            <h1 className="mt-5 font-heading text-[clamp(2.25rem,5.5vw,5.2rem)] font-bold leading-[1.03] tracking-[-0.045em]">
                                 Specialist capabilities.
-                                <span className="mt-1 block text-amber-400">
+                                <span className="mt-1 block text-brand-gold">
                                     One integrated approach.
                                 </span>
                             </h1>
@@ -90,116 +92,41 @@ export default function ServicesPage() {
                                 resiliently in complex environments.
                             </p>
 
-                            <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
+                            <div className="mt-7 flex flex-wrap items-center gap-5">
                                 <a
                                     href="#integrated-model"
-                                    className="inline-flex min-h-11 items-center justify-center gap-3 bg-amber-400 px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-[#101c30] transition hover:bg-amber-300 sm:px-6 sm:text-xs"
+                                    className="group inline-flex min-h-11 items-center gap-3 rounded-sm bg-brand-gold px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-[#091729] transition hover:bg-amber-300 sm:text-xs"
                                 >
-                                    Discover our model
-                                    <ArrowDown size={16} />
+                                    Explore our capabilities
+                                    <ArrowDown
+                                        size={16}
+                                        className="transition group-hover:translate-y-1"
+                                    />
                                 </a>
 
                                 <Link
                                     to="/contact"
-                                    className="inline-flex min-h-11 items-center gap-2 border-b border-white/40 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition hover:border-amber-400 hover:text-amber-300 sm:text-xs"
+                                    className="group inline-flex items-center gap-2 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition hover:text-brand-gold sm:text-xs"
                                 >
                                     Talk to our team
                                     <ArrowUpRight size={15} />
                                 </Link>
                             </div>
                         </div>
-                    </div>
-                </section>
 
-                {/* INTRODUCTION */}
-                <section className="bg-[#f6f7f8] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
-                    <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
-                        <div>
-                            <div className="flex items-center gap-3">
-                                <span className="h-px w-8 bg-amber-500" />
-
-                                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
-                                    Our approach
-                                </span>
-                            </div>
-
-                            <h2 className="mt-5 max-w-md font-heading text-3xl font-bold leading-tight tracking-tight text-[#142238] sm:text-4xl">
-                                Different capabilities.
-                                <span className="block text-amber-600">
-                                    One trusted partner.
-                                </span>
-                            </h2>
-                        </div>
-
-                        <div>
-                            <p className="text-base leading-8 text-slate-600">
-                                Tribus is an integrated safety, security and
-                                resilience partner for organisations operating
-                                in high-risk and regulated environments.
-                            </p>
-
-                            <p className="mt-4 text-sm leading-7 text-slate-500">
-                                Our model brings together physical security,
-                                technology, specialist training, facilities
-                                management and manufacturing. By coordinating
-                                these capabilities, we help clients reduce
-                                complexity, strengthen compliance and protect
-                                what matters most.
-                            </p>
-
-                            <div className="mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#142238]">
-                                <ShieldCheck
-                                    size={19}
-                                    className="text-amber-600"
-                                />
-                                Integrated protection. Operational resilience.
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* SIGNATURE INTEGRATED MODEL */}
-                <IntegratedCapabilities />
-
-                {/* TRIBE VALUES */}
-                <section className="bg-[#f5f6f8] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-                    <div className="mx-auto max-w-7xl">
-                        <div className="max-w-2xl">
-                            <div className="flex items-center gap-3">
-                                <span className="h-px w-8 bg-amber-500" />
-
-                                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
-                                    What guides us
-                                </span>
-                            </div>
-
-                            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#142238] sm:text-4xl">
-                                The values behind our work.
-                            </h2>
-
-                            <p className="mt-4 text-sm leading-7 text-slate-500">
-                                Our TRIBE values shape how we work, how we
-                                serve our clients and how we deliver on our
-                                commitments.
-                            </p>
-                        </div>
-
-                        <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-                            {values.map((value) => (
-                                <div
-                                    key={value.letter}
-                                    className="border-t border-slate-300 pt-5"
-                                >
-                                    <span className="font-heading text-4xl font-bold text-amber-600">
-                                        {value.letter}
+                        <div className="mt-9 grid max-w-3xl grid-cols-2 gap-x-5 gap-y-3 border-t border-white/15 pt-4 sm:grid-cols-4 sm:gap-6 lg:mt-8">
+                            {[
+                                ['01', 'Specialist training'],
+                                ['02', 'Integrated technology'],
+                                ['03', 'Facilities & HR'],
+                                ['04', 'Branding & manufacturing'],
+                            ].map(([number, title]) => (
+                                <div key={number}>
+                                    <span className="text-[9px] font-bold tracking-wider text-brand-gold">
+                                        {number}
                                     </span>
-
-                                    <h3 className="mt-3 text-sm font-bold text-[#142238]">
-                                        {value.title}
-                                    </h3>
-
-                                    <p className="mt-3 text-xs leading-6 text-slate-500">
-                                        {value.description}
+                                    <p className="mt-1 text-xs font-semibold leading-5 text-slate-200">
+                                        {title}
                                     </p>
                                 </div>
                             ))}
@@ -207,23 +134,149 @@ export default function ServicesPage() {
                     </div>
                 </section>
 
+                {/* INTRODUCTION */}
+                <section className="relative bg-[#F7F7F5] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
+                    <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-24">
+                        <div>
+                            <div className="flex items-center gap-3">
+                                <span className="h-px w-9 bg-brand-gold" />
+                                <span className="text-[10px] font-bold uppercase tracking-[0.23em] text-slate-500">
+                                    The Tribus approach
+                                </span>
+                            </div>
+
+                            <h2 className="mt-6 max-w-lg font-heading text-3xl font-bold leading-[1.15] tracking-tight text-[#10223A] sm:text-4xl lg:text-5xl">
+                                Different capabilities.
+                                <span className="mt-2 block text-amber-700">
+                                    One trusted partner.
+                                </span>
+                            </h2>
+
+                            <div className="mt-8 flex items-center gap-3">
+                                <span className="h-px w-12 bg-brand-gold" />
+                                <span className="text-xs font-bold uppercase tracking-wider text-[#10223A]">
+                                    Integrated protection
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="lg:border-l lg:border-slate-200 lg:pl-12">
+                            <p className="text-lg font-medium leading-8 text-[#10223A] sm:text-xl sm:leading-9">
+                                Tribus is an integrated safety, security and
+                                resilience partner for organisations operating
+                                in high-risk and regulated environments.
+                            </p>
+
+                            <p className="mt-6 text-sm leading-8 text-slate-600">
+                                We coordinate physical security, technology,
+                                specialist training, facilities management,
+                                workforce services and manufacturing through
+                                one connected operating model.
+                            </p>
+
+                            <p className="mt-4 text-sm leading-8 text-slate-600">
+                                This enables organisations to reduce
+                                operational complexity, strengthen compliance
+                                and protect what matters most across physical,
+                                digital and operational environments.
+                            </p>
+
+                            <div className="mt-8 flex items-center gap-3 border-t border-slate-200 pt-6">
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#10223A] text-brand-gold">
+                                    <ShieldCheck size={19} />
+                                </span>
+                                <div>
+                                    <p className="text-sm font-bold text-[#10223A]">
+                                        One coordinated partner
+                                    </p>
+                                    <p className="mt-1 text-xs text-slate-500">
+                                        Connected expertise. Practical delivery.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* INTEGRATED MODEL */}
+                <div id="integrated-model">
+                    <IntegratedCapabilities />
+                </div>
+
+                {/* TRIBE VALUES */}
+                <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
+                    <div className="mx-auto max-w-7xl">
+                        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                            <div className="max-w-2xl">
+                                <div className="flex items-center gap-3">
+                                    <span className="h-px w-9 bg-brand-gold" />
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.23em] text-slate-500">
+                                        What guides us
+                                    </span>
+                                </div>
+
+                                <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight text-[#10223A] sm:text-4xl lg:text-5xl">
+                                    The values behind our work.
+                                </h2>
+
+                                <p className="mt-4 max-w-xl text-sm leading-7 text-slate-500">
+                                    Our TRIBE values shape our decisions,
+                                    relationships and commitment to delivering
+                                    dependable solutions.
+                                </p>
+                            </div>
+
+                            <p className="max-w-xs text-xs leading-6 text-slate-400 md:text-right">
+                                Five principles. One standard of delivery.
+                            </p>
+                        </div>
+
+                        <div className="mt-12 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-5">
+                            {values.map((value) => (
+                                <article
+                                    key={value.letter}
+                                    className="group bg-[#FAFAF8] p-6 transition duration-300 hover:bg-[#10223A] sm:p-7 lg:min-h-64"
+                                >
+                                    <span className="font-heading text-5xl font-bold text-amber-600 transition group-hover:text-brand-gold">
+                                        {value.letter}
+                                    </span>
+
+                                    <h3 className="mt-7 text-sm font-bold leading-5 text-[#10223A] transition group-hover:text-white">
+                                        {value.title}
+                                    </h3>
+
+                                    <p className="mt-3 text-xs leading-6 text-slate-500 transition group-hover:text-slate-300">
+                                        {value.description}
+                                    </p>
+
+                                    <div className="mt-6 h-px w-8 bg-brand-gold transition-all duration-300 group-hover:w-14" />
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* CONTACT CTA */}
-                <section className="relative overflow-hidden bg-[#101c30] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12">
-                    <div className="absolute -right-24 -top-32 size-96 rounded-full border border-white/5" />
-                    <div className="absolute -right-12 -top-20 size-72 rounded-full border border-white/5" />
+                <section className="relative isolate overflow-hidden bg-[#091729] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+                    <div className="pointer-events-none absolute -right-24 -top-40 -z-10 size-[480px] rounded-full border border-white/[0.06]" />
+                    <div className="pointer-events-none absolute -right-8 -top-24 -z-10 size-[320px] rounded-full border border-brand-gold/15" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-brand-gold/40 to-transparent" />
 
-                    <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
+                    <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-9 md:flex-row md:items-center">
                         <div className="max-w-2xl">
-                            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
-                                Work with Tribus
-                            </span>
+                            <div className="flex items-center gap-3">
+                                <span className="h-px w-9 bg-brand-gold" />
+                                <span className="text-[10px] font-bold uppercase tracking-[0.23em] text-brand-gold">
+                                    Work with Tribus
+                                </span>
+                            </div>
 
-                            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                            <h2 className="mt-6 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                                 Let's build a more secure and resilient
                                 operation.
                             </h2>
 
-                            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
+                            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300">
                                 Speak to our team about your organisation's
                                 security, technology, training or operational
                                 requirements.
@@ -232,10 +285,13 @@ export default function ServicesPage() {
 
                         <Link
                             to="/contact"
-                            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-[#101c30] transition hover:bg-amber-300 sm:text-xs"
+                            className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-4 self-start rounded-sm bg-brand-gold px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#091729] transition hover:bg-amber-300 md:self-center"
                         >
-                            Contact our team
-                            <ArrowRight size={17} />
+                            Discuss your requirements
+                            <ArrowRight
+                                size={17}
+                                className="transition group-hover:translate-x-1"
+                            />
                         </Link>
                     </div>
                 </section>
