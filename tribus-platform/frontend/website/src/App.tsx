@@ -28,39 +28,6 @@ import NewsArticle from './pages/NewsArticle'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
 
-const values = [
-    {
-        letter: 'T',
-        title: 'Trust',
-        description:
-            'We earn trust through discretion, reliability, professionalism and consistent delivery in environments where safety and security are critical.',
-    },
-    {
-        letter: 'R',
-        title: 'Resilience',
-        description:
-            'We strengthen readiness, continuity and confidence so our clients can sustain performance in complex and high-pressure environments.',
-    },
-    {
-        letter: 'I',
-        title: 'Integration',
-        description:
-            'We combine trusted people, specialist expertise, technology and equipment into coordinated, practical and effective solutions.',
-    },
-    {
-        letter: 'B',
-        title: 'Beyond Client Expectations',
-        description:
-            'We anticipate needs, understand risk and shape solutions that go beyond expectations.',
-    },
-    {
-        letter: 'E',
-        title: 'Excellence',
-        description:
-            'We pursue high standards, strong performance, professionalism and continuous improvement in everything we do.',
-    },
-]
-
 function Home() {
     return (
         <>
@@ -330,7 +297,7 @@ function Home() {
                     </div>
                 </section>
 
-                {/* TRIBE values */}
+                {/* Our values */}
                 <section className="bg-brand-navy py-16 text-white sm:py-20 lg:py-24">
                     <div className="mx-auto max-w-7xl px-5 lg:px-8">
                         <div className="max-w-2xl">
@@ -342,8 +309,7 @@ function Home() {
                             </div>
 
                             <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-                                The values behind
-                                <span className="text-brand-gold"> TRIBE.</span>
+                                The values behind our work.
                             </h2>
 
                             <p className="mt-4 text-sm leading-7 text-slate-300">
@@ -354,13 +320,44 @@ function Home() {
                         </div>
 
                         <div className="mt-12 grid gap-0 border-t border-white/15 sm:grid-cols-2 lg:grid-cols-5">
-                            {values.map((value) => (
+                            {[
+                                {
+                                    number: '01',
+                                    title: 'Trust',
+                                    description:
+                                        'We earn trust through discretion, reliability, professionalism and consistent delivery.',
+                                },
+                                {
+                                    number: '02',
+                                    title: 'Resilience',
+                                    description:
+                                        'We strengthen readiness, continuity and confidence in complex environments.',
+                                },
+                                {
+                                    number: '03',
+                                    title: 'Integration',
+                                    description:
+                                        'We bring together people, specialist expertise, technology and equipment.',
+                                },
+                                {
+                                    number: '04',
+                                    title: 'Client Commitment',
+                                    description:
+                                        'We anticipate needs and develop practical solutions that deliver lasting value.',
+                                },
+                                {
+                                    number: '05',
+                                    title: 'Excellence',
+                                    description:
+                                        'We pursue high standards, accountability and continuous improvement.',
+                                },
+                            ].map((value) => (
                                 <div
-                                    key={value.letter}
-                                    className="group border-b border-white/15 py-7 sm:px-5 lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0"
+                                    key={value.number}
+                                    className="border-b border-white/15 py-7 sm:px-5 lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0"
                                 >
-                                    <span className="font-heading text-5xl font-bold text-brand-gold transition-transform group-hover:-translate-y-1">
-                                        {value.letter}
+                                    <span className="font-heading text-sm font-bold tracking-widest text-brand-gold">
+                                        {value.number}
                                     </span>
 
                                     <h3 className="mt-5 text-sm font-bold">
@@ -544,7 +541,12 @@ export default function App() {
                 />
                 <Route
                     path="/services/training-development"
-                    element={<Navigate to="/services/edtech-training" replace />}
+                    element={
+                        <Navigate
+                            to="/services/edtech-training"
+                            replace
+                        />
+                    }
                 />
                 <Route
                     path="/services/manufacturing"

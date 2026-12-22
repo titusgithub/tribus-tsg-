@@ -81,31 +81,32 @@ export default function Careers() {
                 className="min-w-0 overflow-hidden bg-[#f7f6f2] text-[#13243a]"
             >
                 {/* HERO */}
-                <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#091729] text-white">
+                <section className="relative overflow-hidden bg-[#091729] text-white">
                     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(199,151,65,0.15),transparent_34%)]" />
 
-                    <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 pb-14 pt-[calc(76px+2rem)] sm:px-8 sm:pb-16 sm:pt-[calc(76px+2.5rem)] md:grid-cols-2 md:gap-10 md:py-0 md:pt-[calc(76px+2.5rem)] lg:gap-16 lg:px-10 lg:pt-[calc(76px+3rem)]">
-                        <div className="relative z-10">
-                            <div className="mb-9 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.23em] text-amber-400">
+                    <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-9 px-5 pb-12 pt-[calc(76px+2rem)] sm:grid-cols-[1.05fr_0.95fr] sm:px-8 sm:pb-14 sm:pt-[calc(76px+2rem)] lg:min-h-[650px] lg:gap-14 lg:px-14 lg:py-16 xl:px-20">
+                        {/* TEXT CONTENT */}
+                        <div className="relative z-10 max-w-2xl">
+                            <div className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.23em] text-amber-400">
                                 <span className="h-px w-9 bg-amber-400" />
                                 People / Careers
                             </div>
 
-                            <h1 className="max-w-2xl font-heading text-[clamp(3.2rem,6.5vw,6.2rem)] font-semibold leading-[0.99] tracking-[-0.055em]">
+                            <h1 className="font-heading text-[clamp(2.8rem,5.5vw,5.8rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
                                 Work with
                                 <span className="mt-2 block text-amber-400">
                                     purpose.
                                 </span>
                             </h1>
 
-                            <p className="mt-8 max-w-lg text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
+                            <p className="mt-7 max-w-xl text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
                                 Great work starts with great people. Join a
                                 team bringing together technology, security,
                                 training and innovation to deliver solutions
                                 that matter.
                             </p>
 
-                            <div className="mt-9 flex flex-wrap items-center gap-5">
+                            <div className="mt-8 flex flex-wrap items-center gap-5">
                                 <a
                                     href="#opportunities"
                                     className="inline-flex min-h-12 items-center gap-3 bg-amber-500 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#091729] transition hover:bg-white"
@@ -119,7 +120,7 @@ export default function Careers() {
                                 </span>
                             </div>
 
-                            <div className="mt-14 hidden items-center gap-5 border-t border-white/15 pt-6 sm:flex">
+                            <div className="mt-10 hidden items-center gap-5 border-t border-white/15 pt-6 sm:flex">
                                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-400">
                                     Tribus TSG
                                 </span>
@@ -130,21 +131,21 @@ export default function Careers() {
                             </div>
                         </div>
 
-                        {/* LOCAL CAREERS IMAGE */}
-                        <div className="relative min-w-0 md:self-center">
-                            <div className="absolute -right-3 -top-3 h-20 w-20 border-r border-t border-amber-400/60 sm:-right-5 sm:-top-5" />
+                        {/* CAREERS IMAGE */}
+                        <div className="relative mx-auto w-full max-w-[680px] sm:ml-auto">
+                            <div className="absolute -right-2 -top-2 h-full w-full border border-amber-400/60 sm:-right-3 sm:-top-3" />
 
-                            <div className="relative aspect-[5/4] w-full overflow-hidden bg-[#1a2c40]">
+                            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1a2c40]">
                                 <img
                                     src={careersImage}
                                     alt="Tribus TSG"
                                     loading="eager"
                                     fetchPriority="high"
                                     decoding="async"
-                                    className="h-full w-full object-cover"
+                                    className="h-full w-full object-cover object-center"
                                 />
 
-                                <div className="absolute inset-0 bg-linear-to-t from-[#091729]/80 via-transparent to-[#091729]/5" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#091729]/85 via-transparent to-[#091729]/5" />
 
                                 <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7 lg:p-8">
                                     <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-amber-400">
@@ -160,14 +161,16 @@ export default function Careers() {
                                 </div>
                             </div>
 
-                            <div className="absolute -bottom-4 -left-4 hidden h-16 w-16 border-b border-l border-amber-400/60 sm:block lg:-left-5" />
+                            <div className="absolute -bottom-3 -left-3 hidden h-16 w-16 border-b border-l border-amber-400/60 sm:block" />
                         </div>
                     </div>
+
+                    <div className="h-1 w-full bg-gradient-to-r from-amber-400 via-amber-300 to-transparent" />
                 </section>
 
                 {/* INTRODUCTION */}
                 <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-                    <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+                    <div className="mx-auto grid w-full max-w-[1500px] gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
                         <div>
                             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800">
                                 More than a workplace
@@ -216,7 +219,7 @@ export default function Careers() {
                     id="opportunities"
                     className="scroll-mt-24 bg-[#f0efe9] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
                 >
-                    <div className="mx-auto max-w-7xl">
+                    <div className="mx-auto w-full max-w-[1500px]">
                         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                             <div>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800">
@@ -337,7 +340,7 @@ export default function Careers() {
                     <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/7" />
                     <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-amber-400/15" />
 
-                    <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
+                    <div className="relative mx-auto flex w-full max-w-[1500px] flex-col justify-between gap-8 md:flex-row md:items-center">
                         <div className="max-w-2xl">
                             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
                                 Your journey starts here
